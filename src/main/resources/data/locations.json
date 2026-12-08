@@ -1,0 +1,100 @@
+[
+  {
+    "id": "lodni_mustek",
+    "name": "Lodní můstek",
+    "description": "Nacházíš se na můstku poškozené průzkumné lodě. Před tebou jsou ovládací pulty, galaktická mapa a ukazatel stavu paliva a poškozeného superpohonu.",
+    "planet": false,
+    "requiresProtection": false,
+    "hazardDeathMessage": "",
+    "exits": ["atlantlis", "amazon", "pyros", "cryonis", "brrakis"],
+    "initialItemIds": [],
+    "npcIds": [],
+    "inspectables": {
+      "mapa": "Galaktická mapa zobrazuje pět planet v okolí: Atlantlis a Amazon jsou přístupné hned, zatímco Pyros, Cryonis a Brrakis mají extrémní klima a vyžadují Termoizolační plášť.",
+      "pohon": "Superpohon je kriticky poškozený. Chybí mu čtyři klíčové součástky: Kvantový kondenzátor, Jádro, Tepelný regulátor a Fázový stabilizátor.",
+      "palivo": "Hlavní nádrž ukazuje zbývající zásobu paliva. Každý let z můstku na planetu spotřebuje 1 jednotku paliva."
+    },
+    "aliases": ["mustek", "lodni mustek", "lod"]
+  },
+  {
+    "id": "atlantlis",
+    "name": "Atlantlis",
+    "description": "Vodní planeta s nekonečným tichým oceánem bez života. Nad hladinu ční rozlomená příď prastaré nákladní lodi a pod vodou pokračuje zatopená část trupu směrem ke strojovně.",
+    "planet": true,
+    "requiresProtection": false,
+    "hazardDeathMessage": "",
+    "exits": ["lodni_mustek"],
+    "initialItemIds": ["kvantovy_kondenzator"],
+    "npcIds": [],
+    "inspectables": {
+      "prid": "Na vyčnívající části trupu je vyryté nouzové schéma lodi. Zřetelně ukazuje bezpečnou trasu zatopenými chodbami ke strojovně: vlevo -> vpravo -> vlevo.",
+      "vrak": "Prastará nákladní loď je z větší části pod vodou. K prohledání strojovny bude nutné se ponořit a zadržet dech."
+    },
+    "aliases": ["atlantlis", "vodni planeta"]
+  },
+  {
+    "id": "amazon",
+    "name": "Amazon",
+    "description": "Hustý prales skrývající opevněnou osadu Amazonek. Místní kmen decimuje smrtící virus a u vstupu stojí chýše s léky.",
+    "planet": true,
+    "requiresProtection": false,
+    "hazardDeathMessage": "",
+    "exits": ["lodni_mustek"],
+    "initialItemIds": ["ohnivy_odvar", "stribrna_mast", "bylinny_extrakt", "termoizolacni_plast"],
+    "npcIds": ["nacelnice", "nemocna_bojovnice", "kmenova_lecitelka"],
+    "inspectables": {
+      "chyse": "V chýši s léky jsou připraveny tři přípravky: Ohnivý odvar, Stříbrná mast a Bylinný extrakt. Kmenová léčitelka ti může napovědět, které z nich nefungují.",
+      "osada": "Opevněná osada je tichá a napjatá. Amazonky tě po přistání drží pod dohledem, dokud jim nepomůžeš najít lék na nákazu."
+    },
+    "aliases": ["amazon", "pralesni planeta"]
+  },
+  {
+    "id": "pyros",
+    "name": "Pyros",
+    "description": "Vulkanická pláň s lávovými proudy a oblaky sopečného popela. V kráteru u zbytků těžební rampy stojí polorozpadlá výzkumná stanice s energetickým jádrem.",
+    "planet": true,
+    "requiresProtection": true,
+    "hazardDeathMessage": "Extrémní vulkanický žár na planetě Pyros tě bez Termoizolačního pláště okamžitě zabil.",
+    "exits": ["lodni_mustek"],
+    "initialItemIds": ["jadro", "palivo_pyros", "opravna_sada"],
+    "npcIds": ["jarmila", "dron"],
+    "inspectables": {
+      "cidlo": "Teplotní čidlo stanice bliká zeleně a hlásí stabilní tlak v jádru – kód pro servisní režim dronu je 482.",
+      "stanice": "Polorozpadlá stanice ukrývá energetické jádro, náhradní kanystr paliva i opravnou sadu. Přístup k nim však hlídá bezpečnostní dron."
+    },
+    "aliases": ["pyros", "vulkanicka planeta"]
+  },
+  {
+    "id": "cryonis",
+    "name": "Cryonis",
+    "description": "Ledová pustina se zasněženými kamennými ruinami neznámé civilizace. V centru stojí chrám se záhadnými symboly na zdech a kamenným golemem.",
+    "planet": true,
+    "requiresProtection": true,
+    "hazardDeathMessage": "Ledový vichr a extrémní mráz na planetě Cryonis tě bez Termoizolačního pláště zahubily.",
+    "exits": ["lodni_mustek"],
+    "initialItemIds": ["tepelny_regulator"],
+    "npcIds": ["nix"],
+    "inspectables": {
+      "chram": "Kamenný chrám chrání masivní zavřené dveře. Na stěně vedle nich jsou tři stisknutelné kamenné desky: Slunce, Led a Vítr.",
+      "desky": "Tři kamenné desky se symboly Slunce, Led a Vítr. Správné pořadí jejich stisku otevře dveře do komnaty s Tepelným regulátorem.",
+      "symboly": "Vytesané znaky popisují koloběh živlů: nejprve mráz (Led), pak proudění vzduchu (Vítr) a nakonec teplo (Slunce)."
+    },
+    "aliases": ["cryonis", "ledova planeta"]
+  },
+  {
+    "id": "brrakis",
+    "name": "Brrakis",
+    "description": "Rozlehlá poušť s teplotami přes 50 °C, skalnatými výběžky a zrádnými písečnými dunami. V dálce leží opuštěný vrak mezihvězdného tankeru.",
+    "planet": true,
+    "requiresProtection": true,
+    "hazardDeathMessage": "Extrémní pouštní vedro na planetě Brrakis tě bez Termoizolačního pláště zabilo.",
+    "exits": ["lodni_mustek"],
+    "initialItemIds": ["fazovy_stabilizator", "palivo_brrakis_1", "palivo_brrakis_2"],
+    "npcIds": ["spargar", "poustni_cervi"],
+    "inspectables": {
+      "vrak": "Vrak mezihvězdného tankeru je napůl zasypaný pískem. Uvnitř se nachází Fázový stabilizátor hyperpohonu a dvě jednotky paliva.",
+      "pisek": "Pod vrstvou jemného písku jsou cítit otřesy obřích pouštních červů. Bez znalosti písečné chůze by krok na písek znamenal jistou smrt."
+    },
+    "aliases": ["brrakis", "poustni planeta"]
+  }
+]

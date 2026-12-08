@@ -1,0 +1,56 @@
+[
+  {
+    "id": "amazon_lecba",
+    "name": "Vyléčení kmene Amazonek",
+    "description": "Vyslechni všechny tři ženy v osadě, urči diagnózu a aplikuj správný lék z chýše, abys získal Termoizolační plášť.",
+    "locationId": "amazon",
+    "completionFlag": "amazon_cured",
+    "hint": "Mluv s náčelnicí, nemocnou bojovnicí i léčitelkou a pak použij správný lék.",
+    "rewardItemId": "termoizolacni_plast"
+  },
+  {
+    "id": "atlantlis_ponor",
+    "name": "Ponor ve vraku na Atlantlis",
+    "description": "Prohlédni schéma na vyčnívající přídi lodi, ponoř se do zatopeného vraku a získej ze strojovny Kvantový kondenzátor.",
+    "locationId": "atlantlis",
+    "completionFlag": "atlantlis_solved",
+    "hint": "Nejprve prozkoumej příď vraku pro nápovědu k trase pod vodou.",
+    "rewardItemId": "kvantovy_kondenzator"
+  },
+  {
+    "id": "pyros_dron",
+    "name": "Odklonění dronu na Pyrosu",
+    "description": "Promluv s inženýrkou Jarmilou, ověř stav čidla a zadej dronu správný kód, abys získal Jádro a zásoby.",
+    "locationId": "pyros",
+    "completionFlag": "pyros_drone_diverted",
+    "hint": "Prohlédni čidlo na stanici a získej kód od Jarmily.",
+    "rewardItemId": "jadro"
+  },
+  {
+    "id": "cryonis_chram",
+    "name": "Hádanka chrámu na Cryonisu",
+    "description": "Promluv s golemem Nixem a stiskni kamenné desky ve správném pořadí, aby se otevřely dveře k Tepelnému regulátoru.",
+    "locationId": "cryonis",
+    "completionFlag": "cryonis_door_open",
+    "hint": "Požádej golema Nixe o nápovědu k pořadí kamenných desek.",
+    "rewardItemId": "tepelny_regulator"
+  },
+  {
+    "id": "brrakis_pisek",
+    "name": "Přechod pouště na Brrakisu",
+    "description": "Nauč se od Spargara písečnou chůzi, vyhni se pouštním červům a prozkoumej vrak tankeru pro Fázový stabilizátor a palivo.",
+    "locationId": "brrakis",
+    "completionFlag": "brrakis_wreck_reached",
+    "hint": "Promluv se Spargarem dřív, než vstoupíš na písek.",
+    "rewardItemId": "fazovy_stabilizator"
+  },
+  {
+    "id": "oprava_pohonu",
+    "name": "Oprava superpohonu a únik",
+    "description": "Shromáždi všechny čtyři součástky superpohonu, vrať se na Lodní můstek, oprav pohon a odleť ze soustavy.",
+    "locationId": "lodni_mustek",
+    "completionFlag": "drive_repaired",
+    "hint": "Potřebuješ Kvantový kondenzátor, Jádro, Tepelný regulátor, Fázový stabilizátor a dostatek paliva.",
+    "rewardItemId": null
+  }
+]
