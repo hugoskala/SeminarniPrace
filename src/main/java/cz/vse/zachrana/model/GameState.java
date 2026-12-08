@@ -21,6 +21,7 @@ public class GameState {
     private final Set<String> flags = new HashSet<>();
     private final Set<String> collectedItemIds = new HashSet<>();
     private final Set<String> consumedItemIds = new HashSet<>();
+    private final Inventory inventory = new Inventory();
 
     public GameState() {
         this.currentLocationId = START_LOCATION_ID;
@@ -159,5 +160,9 @@ public class GameState {
 
     public Set<String> getConsumedItemIds() {
         return Collections.unmodifiableSet(consumedItemIds);
+    }
+
+    public Inventory getInventory() {
+        return inventory;
     }
 }
