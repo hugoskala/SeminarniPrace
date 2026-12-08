@@ -1,0 +1,122 @@
+[
+  {
+    "id": "termoizolacni_plast",
+    "name": "Termoizolační plášť",
+    "description": "Odolný ochranný oblek kmene Amazonek. Automaticky chrání před extrémním žárem i mrazem na planetách Pyros, Cryonis a Brrakis.",
+    "type": "PROTECTION",
+    "consumable": false,
+    "targetId": null,
+    "fuelAmount": 0,
+    "aliases": ["plast", "termoizolacni plast"]
+  },
+  {
+    "id": "kvantovy_kondenzator",
+    "name": "Kvantový kondenzátor",
+    "description": "Klíčová součástka superpohonu ze zatopené strojovny vraku na planetě Atlantlis.",
+    "type": "DRIVE_PART",
+    "consumable": true,
+    "targetId": "lodni_mustek",
+    "fuelAmount": 0,
+    "aliases": ["kondenzator", "kvantovy kondenzator"]
+  },
+  {
+    "id": "jadro",
+    "name": "Jádro",
+    "description": "Hlavní energetická součástka superpohonu ze stanice v kráteru na planetě Pyros.",
+    "type": "DRIVE_PART",
+    "consumable": true,
+    "targetId": "lodni_mustek",
+    "fuelAmount": 0,
+    "aliases": ["jadro", "energeticke jadro"]
+  },
+  {
+    "id": "tepelny_regulator",
+    "name": "Tepelný regulátor",
+    "description": "Součástka motoru ukrytá za chrámovými dveřmi na ledové planetě Cryonis.",
+    "type": "DRIVE_PART",
+    "consumable": true,
+    "targetId": "lodni_mustek",
+    "fuelAmount": 0,
+    "aliases": ["regulator", "tepelny regulator"]
+  },
+  {
+    "id": "fazovy_stabilizator",
+    "name": "Fázový stabilizátor",
+    "description": "Součástka hyperpohonu zachráněná z vraku mezihvězdného tankeru na planetě Brrakis.",
+    "type": "DRIVE_PART",
+    "consumable": true,
+    "targetId": "lodni_mustek",
+    "fuelAmount": 0,
+    "aliases": ["stabilizator", "fazovy stabilizator"]
+  },
+  {
+    "id": "palivo_pyros",
+    "name": "Palivo (Pyros)",
+    "description": "Kanystr se zkoncentrovaným palivem ze stanice na Pyrosu. Doplní 1 jednotku paliva.",
+    "type": "FUEL",
+    "consumable": true,
+    "targetId": "lodni_mustek",
+    "fuelAmount": 1,
+    "aliases": ["palivo", "kanystr paliva"]
+  },
+  {
+    "id": "palivo_brrakis_1",
+    "name": "Palivo z tankeru (1)",
+    "description": "První nádrž paliva z vraku mezihvězdného tankeru na planetě Brrakis. Doplní 1 jednotku paliva.",
+    "type": "FUEL",
+    "consumable": true,
+    "targetId": "lodni_mustek",
+    "fuelAmount": 1,
+    "aliases": ["palivo", "palivo 1"]
+  },
+  {
+    "id": "palivo_brrakis_2",
+    "name": "Palivo z tankeru (2)",
+    "description": "Druhá nádrž paliva z vraku mezihvězdného tankeru na planetě Brrakis. Doplní 1 jednotku paliva.",
+    "type": "FUEL",
+    "consumable": true,
+    "targetId": "lodni_mustek",
+    "fuelAmount": 1,
+    "aliases": ["palivo", "palivo 2"]
+  },
+  {
+    "id": "opravna_sada",
+    "name": "Opravná sada",
+    "description": "Doplňkový nástroj z vulkanické stanice pro údržbu poškozeného vybavení a pohonu.",
+    "type": "REPAIR_KIT",
+    "consumable": true,
+    "targetId": "lodni_mustek",
+    "fuelAmount": 0,
+    "aliases": ["sada", "opravna sada"]
+  },
+  {
+    "id": "ohnivy_odvar",
+    "name": "Ohnivý odvar",
+    "description": "Silně hřejivý nápoj z pralesních kořenů používaný proti podchlazení.",
+    "type": "MEDICINE",
+    "consumable": true,
+    "targetId": "amazon_kmen",
+    "fuelAmount": 0,
+    "aliases": ["odvar", "ohnivy odvar"]
+  },
+  {
+    "id": "stribrna_mast",
+    "name": "Stříbrná mast",
+    "description": "Hustá hojivá mast určená na povrchové rány a popáleniny kůže.",
+    "type": "MEDICINE",
+    "consumable": true,
+    "targetId": "amazon_kmen",
+    "fuelAmount": 0,
+    "aliases": ["mast", "stribrna mast"]
+  },
+  {
+    "id": "bylinny_extrakt",
+    "name": "Bylinný extrakt",
+    "description": "Čistý výtažek z pralesních listů tlumící horečku a záněty nervového systému.",
+    "type": "MEDICINE",
+    "consumable": true,
+    "targetId": "amazon_kmen",
+    "fuelAmount": 0,
+    "aliases": ["extrakt", "bylinny extrakt"]
+  }
+]
