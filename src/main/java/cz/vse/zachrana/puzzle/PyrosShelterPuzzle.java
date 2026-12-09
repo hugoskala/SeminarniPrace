@@ -9,26 +9,26 @@ import cz.vse.zachrana.model.GameStatus;
  * Při 3. chybném pokusu spustí bezpečnostní systém smrtící tepelnou čistku chodby.
  * Akce: mluv (jarmila), prohledni (cidlo/dvere), zadej (kód).
  */
-public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
+public class PyrosShelterPuzzle extends AbstractPlanetPuzzle {
 
     public static final String PLANET_ID = "pyros";
     public static final String FLAG_TALKED_JARMILA = "pyros_talked_jarmila";
     public static final String FLAG_SENSOR_CHECKED = "pyros_sensor_checked";
     public static final String FLAG_DOOR_CHECKED = "pyros_door_checked";
-    public static final String FLAG_DRONE_DIVERTED = "pyros_drone_diverted";
+    public static final String FLAG_SHELTER_OPEN = "pyros_shelter_open";
 
     public static final int MAX_ATTEMPTS = 3;
     private static final String CODE = "7652";
 
     private int failedAttempts = 0;
 
-    public PyrosDronePuzzle() {
+    public PyrosShelterPuzzle() {
         super(PLANET_ID);
     }
 
     @Override
     public boolean isSolved(GameState state) {
-        return state.hasFlag(FLAG_DRONE_DIVERTED);
+        return state.hasFlag(FLAG_SHELTER_OPEN);
     }
 
     @Override
@@ -122,7 +122,7 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
         }
         if (digits.equals(CODE)) {
             failedAttempts = 0;
-            state.addFlag(FLAG_DRONE_DIVERTED);
+            state.addFlag(FLAG_SHELTER_OPEN);
             return "Klávesnice zapípala zeleně! Těžké západky povolily a pancéřové dveře krytu se se zasyčením otevřely.\n"
                     + "Inženýrka Jarmila si zhluboka oddechla: \"Díky, zachránil jsi mi krk! Zásoby uvnitř jsou tvoje - "
                     + "já se odsud přes vnitřní servisní tunel dostanu ke svému záchrannému modulu.\"\n"

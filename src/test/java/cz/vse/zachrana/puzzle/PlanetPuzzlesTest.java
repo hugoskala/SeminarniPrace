@@ -113,7 +113,7 @@ class PlanetPuzzlesTest {
 
     @Test
     void pyrosCorrectCodeOpensSafeDoor() {
-        PyrosDronePuzzle puzzle = new PyrosDronePuzzle();
+        PyrosShelterPuzzle puzzle = new PyrosShelterPuzzle();
         GameState state = at("pyros");
         puzzle.handleAction("mluv", "Jarmila", state);
         puzzle.handleAction("prozkoumat", "čidlo", state);
@@ -128,7 +128,7 @@ class PlanetPuzzlesTest {
 
     @Test
     void pyrosWrongCodeCountsAttemptsAndKillsOnThirdMistake() {
-        PyrosDronePuzzle puzzle = new PyrosDronePuzzle();
+        PyrosShelterPuzzle puzzle = new PyrosShelterPuzzle();
         GameState state = at("pyros");
         puzzle.handleAction("zadej", "abc", state);
         assertEquals(3, puzzle.getRemainingAttempts());
@@ -196,7 +196,7 @@ class PlanetPuzzlesTest {
 
     @Test
     void actionOnWrongPlanetIsIgnored() {
-        PyrosDronePuzzle puzzle = new PyrosDronePuzzle();
+        PyrosShelterPuzzle puzzle = new PyrosShelterPuzzle();
         GameState state = at("lodni_mustek");
         puzzle.handleAction("zadej", "4721", state);
         assertFalse(puzzle.isSolved(state));
@@ -227,15 +227,38 @@ class PlanetPuzzlesTest {
 
     @Test
     void pyrosNonFourDigitCodeDoesNotConsumeAttempt() {
-        PyrosDronePuzzle puzzle = new PyrosDronePuzzle();
+        PyrosShelterPuzzle puzzle = new PyrosShelterPuzzle();
         GameState state = at("pyros");
 
         String shortOut = puzzle.handleAction("zadej", "123", state);
         assertTrue(shortOut.contains("4 číslice"));
-        assertEquals(PyrosDronePuzzle.MAX_ATTEMPTS, puzzle.getRemainingAttempts());
+        assertEquals(PyrosShelterPuzzle.MAX_ATTEMPTS, puzzle.getRemainingAttempts());
 
         String longOut = puzzle.handleAction("zadej", "12345", state);
         assertTrue(longOut.contains("4 číslice"));
-        assertEquals(PyrosDronePuzzle.MAX_ATTEMPTS, puzzle.getRemainingAttempts());
+        assertEquals(PyrosShelterPuzzle.MAX_ATTEMPTS, puzzle.getRemainingAttempts());
+    }
+
+    @Test
+    void cryonisAcceptsCzechAccusativeForms() {
+        CryonisTemplePuzzle puzzle = new CryonisTemplePuzzle();
+        GameState state = at("cryonis");
+        puzzle.handleAction("stiskni", "měsíc", state);
+        puzzle.handleAction("stiskni", "slunce", state);
+        puzzle.handleAction("stiskni", "hvězdu", state);
+        puzzle.handleAction("stiskni", "kometu", state);
+        assertTrue(puzzle.isSolved(state));
+    }
+
+    @Test
+    void atlantisFreshDiveRefillsOxygenAfterReload() {
+        AtlantisDivePuzzle puzzle = new AtlantisDivePuzzle();
+        GameState state = at("atlantis");
+        state.setOxygen(1);
+        puzzle.resetRuntimeState();
+
+        String out = puzzle.handleAction("ponor", "", state);
+        assertEquals(GameState.MAX_OXYGEN, state.getOxygen());
+        assertTrue(out.contains(GameState.MAX_OXYGEN + "/" + GameState.MAX_OXYGEN));
     }
 }

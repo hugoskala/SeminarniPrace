@@ -24,7 +24,7 @@ class WorldDefinitionTest {
         Item fuel = new Item("palivo_pyros", "Palivo (Pyros)", "", ItemType.FUEL, 1, List.of());
         Npc jarmila = new Npc(
                 "jarmila", "Inženýrka Jarmila", "", "pyros",
-                "Ahoj", "Hotovo", "pyros_drone_diverted", false, List.of("jarmila")
+                "Ahoj", "Hotovo", "pyros_shelter_open", false, List.of("jarmila")
         );
 
         WorldDefinition world = new WorldDefinition(

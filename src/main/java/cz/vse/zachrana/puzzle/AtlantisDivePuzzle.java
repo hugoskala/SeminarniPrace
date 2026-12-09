@@ -72,6 +72,7 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
                 }
                 diving = true;
                 step = 0;
+                state.setOxygen(GameState.MAX_OXYGEN);
                 return "Zapnul jsi nouzovou kyslíkovou bombu a ponořil ses do zatopeného trupu lodi Kormorán (kyslík: "
                         + state.getOxygen() + "/" + GameState.MAX_OXYGEN + ").\n"
                         + "Před tebou se chodba dělí na dvě větve: vlevo a vpravo.";

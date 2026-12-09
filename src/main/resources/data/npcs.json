@@ -6,7 +6,7 @@
     "locationId": "pyros",
     "greeting": "Konečně živý člověk! Při velké lávové bouři jsem se musela schovat do krytu, ale výpadek proudu spustil nouzový reset dveří a nové heslo neznám. První číslice je číslo našeho sektoru (7) a součet všech čtyř číslic dává přesně 20. Zbytek pravidel najdeš na čidle a displeji dveří - pozor, máš jen 3 pokusy, pak se spustí tepelná čistka chodby!",
     "solvedDialogue": "Díky, zachránil jsi mi krk! Vezmi si z krytu Jádro, palivo i opravnou sadu. Já se přes vnitřní servisní tunel dostanu ke svému záchrannému modulu.",
-    "solvedFlag": "pyros_drone_diverted",
+    "solvedFlag": "pyros_shelter_open",
     "hostile": false,
     "aliases": ["jarmila", "jarmilou", "inzenyrka", "inzenyrkou", "inzenyrka jarmila", "interkom"]
   },

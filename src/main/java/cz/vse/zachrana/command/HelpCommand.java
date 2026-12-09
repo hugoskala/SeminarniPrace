@@ -10,7 +10,7 @@ import cz.vse.zachrana.puzzle.BrrakisDesertPuzzle;
 import cz.vse.zachrana.puzzle.CryonisTemplePuzzle;
 import cz.vse.zachrana.puzzle.PlanetPuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
-import cz.vse.zachrana.puzzle.PyrosDronePuzzle;
+import cz.vse.zachrana.puzzle.PyrosShelterPuzzle;
 
 import java.util.List;
 import java.util.Map;
@@ -139,7 +139,7 @@ public class HelpCommand implements Command {
                     String.format("  %-15s - %s", "vlevo/vpravo", "Volba odbočky při ponoru ve vraku.");
             case AmazonVirusPuzzle.PLANET_ID ->
                     String.format("  %-15s - %s", "pouzij <ampule>", "Spustí vybranou ampuli z lékárničky (kryogel / serum / pyroxin).");
-            case PyrosDronePuzzle.PLANET_ID ->
+            case PyrosShelterPuzzle.PLANET_ID ->
                     String.format("  %-15s - %s", "zadej <kod>", "Zadá 4místný kód do klávesnice dveří krytu (max. 3 pokusy).");
             case CryonisTemplePuzzle.PLANET_ID ->
                     String.format("  %-15s - %s", "stiskni <deska>", "Zatlačí nebeskou desku v chrámu (alias: mackni).");

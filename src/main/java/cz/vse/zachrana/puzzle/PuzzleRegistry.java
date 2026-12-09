@@ -15,7 +15,7 @@ public class PuzzleRegistry {
         PuzzleRegistry registry = new PuzzleRegistry();
         registry.register(new AtlantisDivePuzzle());
         registry.register(new AmazonVirusPuzzle());
-        registry.register(new PyrosDronePuzzle());
+        registry.register(new PyrosShelterPuzzle());
         registry.register(new CryonisTemplePuzzle());
         registry.register(new BrrakisDesertPuzzle());
         return registry;

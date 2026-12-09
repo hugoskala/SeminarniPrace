@@ -1,36 +1,36 @@
 [
   {
     "id": "amazon_lecba",
-    "name": "Záchrana na Amazonu",
-    "description": "Nákaza v osadě Amazonek zasáhla i tebe. Prozkoumej nalezenou lidskou lékárničku, vyslechni náčelnici i léčitelku a vyvoď jedinou bezpečnou ampuli do bio-rozprašovače.",
+    "name": "Výbava na Amazonu",
+    "description": "Skenery na pralesní planetě Amazon zachytily ochrannou výbavu ze staré výpravy. Prozkoumej planetu a získej Termoizolační plášť.",
     "locationId": "amazon",
     "completionFlag": "amazon_cured"
   },
   {
     "id": "atlantis_ponor",
     "name": "Vrak Kormoránu na Atlantis",
-    "description": "Najdi schéma chodeb na vyčnívající přídi lodi, ponoř se do zatopeného trupu a vyzvedni ze strojovny Kvantový kondenzátor.",
+    "description": "Skenery v zatopeném vraku lodi Kormorán na Atlantis hlásí Kvantový kondenzátor. Prozkoumej vrak a vyzvedni součástku.",
     "locationId": "atlantis",
     "completionFlag": "atlantis_solved"
   },
   {
-    "id": "pyros_dron",
-    "name": "Záchrana Jarmily na Pyrosu",
-    "description": "Promluv s uvězněnou inženýrkou Jarmilou přes interkom, prozkoumej čidlo bouře i displej pancéřových dveří a zadej resetovaný 4místný kód dřív, než dojdou 3 pokusy.",
+    "id": "pyros_kryt",
+    "name": "Stanice na Pyrosu",
+    "description": "V geotermální stanici na vulkanické planetě Pyros skenery hlásí energetické Jádro, palivo i nářadí. Prozkoumej stanici a získej zásoby.",
     "locationId": "pyros",
-    "completionFlag": "pyros_drone_diverted"
+    "completionFlag": "pyros_shelter_open"
   },
   {
     "id": "cryonis_chram",
     "name": "Chrám nebes na Cryonisu",
-    "description": "Vyslechni hádanku kamenného golema Nixe a zatlač čtyři nebeské desky ve správném pořadí pro přístup k Tepelnému regulátoru.",
+    "description": "Na ledové planetě Cryonis stojí prastarý chrám, odkud vychází gravitační anomálie a kde skener detekuje Tepelný regulátor. Prozkoumej chrám a získej součástku.",
     "locationId": "cryonis",
     "completionFlag": "cryonis_door_open"
   },
   {
     "id": "brrakis_pisek",
     "name": "Cesta k tankeru na Brrakisu",
-    "description": "Nauč se od poutníka Spargara písečnou chůzi, přejdi přes duny s červy a vyzvedni z vraku tankeru Fázový stabilizátor i palivo.",
+    "description": "V pouštních dunách na Brrakisu leží vrak tankeru s Fázovým stabilizátorem a dvěma nádržemi paliva. Najdi bezpečnou cestu k vraku a zásoby vyzvedni.",
     "locationId": "brrakis",
     "completionFlag": "brrakis_wreck_reached"
   },

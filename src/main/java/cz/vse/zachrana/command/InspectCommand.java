@@ -12,7 +12,7 @@ import cz.vse.zachrana.puzzle.AtlantisDivePuzzle;
 import cz.vse.zachrana.puzzle.BrrakisDesertPuzzle;
 import cz.vse.zachrana.puzzle.CryonisTemplePuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
-import cz.vse.zachrana.puzzle.PyrosDronePuzzle;
+import cz.vse.zachrana.puzzle.PyrosShelterPuzzle;
 
 import java.util.List;
 import java.util.Optional;
@@ -109,7 +109,7 @@ public class InspectCommand implements Command {
                     .map(p -> p.handleAction("prozkoumat", norm, state))
                     .orElse(null);
         }
-        if (PyrosDronePuzzle.PLANET_ID.equals(locationId)
+        if (PyrosShelterPuzzle.PLANET_ID.equals(locationId)
                 && (norm.contains("cidl") || norm.contains("senzor") || norm.contains("bour")
                 || norm.contains("dver") || norm.contains("sejf") || norm.contains("kryt")
                 || norm.contains("klavesnic") || norm.contains("displej") || norm.contains("zamek"))) {
@@ -178,10 +178,10 @@ public class InspectCommand implements Command {
                     return "Nákaza ustoupila a stráže tě volně pouští zpět k lodi.";
                 }
                 return state.hasFlag(AmazonVirusPuzzle.FLAG_CAPTURED)
-                        ? "Tělem ti projíždí ledová zimnice - nákaza zasáhla i tebe. Stráže tě nepustí k lodi, dokud nevyléčíš sebe i kmen."
+                        ? "Stráže hlídají palisádu a k lodi tě nepustí, dokud nevyléčíš kmen i sebe."
                         : "";
-            case PyrosDronePuzzle.PLANET_ID:
-                return state.hasFlag(PyrosDronePuzzle.FLAG_DRONE_DIVERTED)
+            case PyrosShelterPuzzle.PLANET_ID:
+                return state.hasFlag(PyrosShelterPuzzle.FLAG_SHELTER_OPEN)
                         ? "Pancéřové dveře krytu jsou dokořán a Jarmila je v bezpečí."
                         : "Pancéřové dveře krytu jsou zablokované nouzovým resetem (3 pokusy na zadání kódu).";
             case CryonisTemplePuzzle.PLANET_ID:

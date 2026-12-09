@@ -51,11 +51,11 @@ public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
         if (!state.hasFlag(FLAG_CAPTURED) && !isSolved(state)) {
             state.addFlag(FLAG_CAPTURED);
             return "Sotva se rampa tvé lodi dotkla vlhké země, z pralesní mlhy vyrazily ozbrojené Amazonky "
-                    + "a spěšně tě odvedly za palisádu osady. Ve vzduchu visí těžký, nasládlý pach.\n"
-                    + "Než tě dovedly na náves, přejel ti po zádech ledový mráz a v hrdle tě ostře zabolelo - "
-                    + "nákaza se právě dostala i do tebe!\n"
-                    + "Stráže před tebe na kámen položily otlučenou kovovou lékárničku s logem staré lidské výpravy. "
-                    + "Jejímu písmu nerozumí, ale vědí, že bez ní zemřou - a teď i ty.";
+                    + "a spěšně tě odvedly za palisádu své osady. Na první pohled je vidět, že kmen sužuje záhadná "
+                    + "nemoc - kolem chýší leží zesláblé bojovnice a ve vzduchu visí těžký, nasládlý pach.\n"
+                    + "Než tě stráže dovedly na náves, přejel po zádech ledový mráz i tobě a v hrdle tě ostře zabolelo.\n"
+                    + "Před tebe na kámen položily otlučenou kovovou lékárničku s logem staré lidské výpravy. "
+                    + "Jejímu písmu nerozumí a k lodi tě nepustí, dokud jim nepomůžeš najít lék.";
         }
         switch (action) {
             case "pristani":

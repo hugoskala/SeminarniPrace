@@ -60,7 +60,7 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
                 return "Písek mezi skalami a tankerem se občas zachvěje, jako by pod ním plavalo něco obrovského. "
                         + (state.isHasSandwalk()
                         ? "S písečnou chůzí od Spargara už přes něj dokážeš bezpečně přejít."
-                        : "Vkročit tam běžným krokem by znamenalo jistou smrt - raději se nejdřív poraď se Spargarem.");
+                        : "Vkročit tam bez přípravy by znamenalo jistou smrt - raději se nejdřív poraď se Spargarem.");
             case "prejdi":
             case "jdi":
                 return cross(target, state);

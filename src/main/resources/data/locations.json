@@ -31,7 +31,7 @@
   {
     "id": "amazon",
     "name": "Amazon",
-    "description": "Neprostupný vlhký prales obklopuje dřevěnou palisádu osady Amazonek. Mezi chýšemi doutnají očistné ohně, ve vzduchu visí těžký pach spor a uprostřed návsi před tebou leží nalezená lidská lékárnička staré výpravy.",
+    "description": "Neprostupný vlhký prales obklopuje dřevěnou palisádu osady Amazonek. Mezi chýšemi doutnají očistné ohně a uprostřed návsi před tebou leží nalezená lidská lékárnička staré výpravy.",
     "planet": true,
     "requiresProtection": false,
     "initialItemIds": ["termoizolacni_plast"],
@@ -45,7 +45,7 @@
   {
     "id": "pyros",
     "name": "Pyros",
-    "description": "Rozpukaná čedičová pláň protkaná lávovými proudy. Díky Termoizolačnímu plášti ses dostal dovnitř poničené geotermální stanice, kde v temné hale bliká červené nouzové světlo. Za tlustým sklem pancéřových dveří krytu na tebe klepe živý člověk - inženýrka Jarmila.",
+    "description": "Rozpukaná čedičová pláň protkaná lávovými proudy. Díky Termoizolačnímu plášti ses dostal dovnitř poničené geotermální stanice, kde v temné hale bliká červené nouzové světlo. Za tlustým sklem pancéřových dveří krytu na tebe klepe živý člověk - podle jmenovky na skafandru inženýrka Jarmila.",
     "planet": true,
     "requiresProtection": true,
     "initialItemIds": ["jadro", "palivo_pyros", "opravna_sada"],
@@ -75,14 +75,14 @@
   {
     "id": "brrakis",
     "name": "Brrakis",
-    "description": "Žár na povrchu je tak ohromný, že je cítit i skrz skafandr.\nZe skalnatého výběžku hledíš na nekonečné duny.\nV dálce z písku trčí vrak tankeru a pod nohama se ozývá hluboké dunění.\nNa skalách poblíž stojí domorodec, který ti možná poradí, jak duny překonat.",
+    "description": "Žár na povrchu je tak ohromný, že je cítit i skrz skafandr. Ze skalnatého výběžku hledíš na nekonečné duny, v dálce z písku trčí vrak tankeru a pod nohama se ozývá hluboké dunění. Na skalách poblíž stojí domorodec, který ti možná poradí, jak duny překonat.",
     "planet": true,
     "requiresProtection": true,
     "initialItemIds": ["fazovy_stabilizator", "palivo_brrakis_1", "palivo_brrakis_2"],
     "npcIds": ["spargar", "poustni_cervi"],
     "inspectables": {
       "vrak": "Dalekohledem z výběžku vidíš rozlomený trup mezihvězdného tankeru staré výpravy. Skener v něm hlásí Fázový stabilizátor a dvě neporušené nádrže paliva. Mezi skalami a vrakem ale leží otevřený písek.",
-      "pisek": "Písek mezi skalami a tankerem se občas zachvěje, jako by pod ním plavalo něco obrovského. Vkročit tam běžným krokem by znamenalo jistou smrt - raději se nejdřív poraď se Spargarem na skalách."
+      "pisek": "Písek mezi skalami a tankerem se občas zachvěje, jako by pod ním plavalo něco obrovského. Vkročit tam bez přípravy by znamenalo jistou smrt - raději se nejdřív poraď se Spargarem na skalách."
     },
     "aliases": ["brrakis", "poustni planeta"]
   }

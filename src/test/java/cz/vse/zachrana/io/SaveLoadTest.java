@@ -11,7 +11,7 @@ import cz.vse.zachrana.puzzle.AtlantisDivePuzzle;
 import cz.vse.zachrana.puzzle.BrrakisDesertPuzzle;
 import cz.vse.zachrana.puzzle.CryonisTemplePuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
-import cz.vse.zachrana.puzzle.PyrosDronePuzzle;
+import cz.vse.zachrana.puzzle.PyrosShelterPuzzle;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -42,7 +42,7 @@ class SaveLoadTest {
 
         state.addFlag(AtlantisDivePuzzle.FLAG_SOLVED);
         state.addFlag(AmazonVirusPuzzle.FLAG_CURED);
-        state.addFlag(PyrosDronePuzzle.FLAG_DRONE_DIVERTED);
+        state.addFlag(PyrosShelterPuzzle.FLAG_SHELTER_OPEN);
         state.addFlag(CryonisTemplePuzzle.FLAG_DOOR_OPEN);
         state.addFlag(BrrakisDesertPuzzle.FLAG_WRECK_REACHED);
 

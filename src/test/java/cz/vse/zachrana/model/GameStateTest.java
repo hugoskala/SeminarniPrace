@@ -35,10 +35,10 @@ class GameStateTest {
     void flagsAndItemsTracking() {
         GameState state = new GameState();
 
-        state.addFlag("pyros_drone_diverted");
-        assertTrue(state.hasFlag("pyros_drone_diverted"));
-        state.removeFlag("pyros_drone_diverted");
-        assertFalse(state.hasFlag("pyros_drone_diverted"));
+        state.addFlag("pyros_shelter_open");
+        assertTrue(state.hasFlag("pyros_shelter_open"));
+        state.removeFlag("pyros_shelter_open");
+        assertFalse(state.hasFlag("pyros_shelter_open"));
 
         state.markItemCollected("kvantovy_kondenzator");
         assertTrue(state.isItemCollected("kvantovy_kondenzator"));
