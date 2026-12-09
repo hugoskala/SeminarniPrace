@@ -26,7 +26,7 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
     @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {
-            return "Dron je v doku a sklad je otevřený - nezapomeň sebrat vybavení ('vezmi vse') a vrátit se na loď ('let mustek').";
+            return "Dron je v doku a vybavení skladu máš v inventáři - můžeš se vrátit na loď ('let mustek').";
         }
         if (!state.hasFlag(FLAG_SENSOR_CHECKED)) {
             return "Promluv s Jarmilou ('mluv jarmila') a zkontroluj venkovní čidlo stanice ('prozkoumat cidlo').";
@@ -40,7 +40,7 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
             case "mluv":
                 if (matches(target, "jarmil", "inzenyr")) {
                     if (isSolved(state)) {
-                        return "Inženýrka Jarmila: Paráda, dron zajel do doku! Vezmi si ze skladu Jádro, palivo i opravnou sadu. "
+                        return "Inženýrka Jarmila: Paráda, dron zajel do doku! Vybavení skladu už máš v inventáři. "
                                 + "Já tu v krytu počkám na evakuační loď - až odletíš ze soustavy, pošli záchranářům moje souřadnice.";
                     }
                     if (state.hasFlag(FLAG_SENSOR_CHECKED)) {
@@ -79,7 +79,7 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
         if (digits.equals(CODE)) {
             state.addFlag(FLAG_DRONE_DIVERTED);
             return "Servisní konzole zapípala zeleně! Strážný dron sklopil zbraň, odletěl do nabíjecího doku a vrata skladu se otevřela.\n"
-                    + "Uvnitř leží Jádro, Palivo (Pyros) a Opravná sada.";
+                    + "Jádro, Palivo (Pyros) a Opravná sada byly automaticky přidány do inventáře.";
         }
         return "Konzole zabzučela červeně - neplatný kód.";
     }
