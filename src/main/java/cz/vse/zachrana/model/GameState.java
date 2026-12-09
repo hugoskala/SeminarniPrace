@@ -9,7 +9,7 @@ public class GameState {
 
     public static final String START_LOCATION_ID = "lodni_mustek";
     public static final int INITIAL_FUEL = 3;
-    public static final int MAX_OXYGEN = 3;
+    public static final int MAX_OXYGEN = 2;
     public static final int REQUIRED_DRIVE_PARTS = 4;
 
     private String currentLocationId;
