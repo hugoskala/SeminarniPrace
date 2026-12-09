@@ -2,30 +2,16 @@
   {
     "id": "jarmila",
     "name": "Inženýrka Jarmila",
-    "description": "Poslední technička geotermální stanice ze ztracené výpravy na Pyrosu.",
+    "description": "Poslední technička geotermální stanice uvězněná za pancéřovými dveřmi krytu na Pyrosu.",
     "locationId": "pyros",
     "role": "Inženýrka",
-    "greeting": "Konečně živý člověk! Po otřesech se náš strážný dron přepnul do karantény a odřízl mě od skladu s náhradním Jádrem i palivem. Konzole po mně chce servisní PIN z venkovního čidla - prohlédni ho a zadej kód.",
-    "hint": "Čidlo ukazuje hodnotu 472.1. Zadej číslo bez tečky příkazem 'zadej 4721'.",
-    "solvedDialogue": "Paráda, dron zajel do doku! Vezmi si ze skladu Jádro, palivo i opravnou sadu. Já tu v krytu počkám na evakuační loď - až se odsud dostaneš, pošli záchranářům moje souřadnice.",
+    "greeting": "Konečně živý člověk! Při velké lávové bouři jsem se musela schovat do krytu, ale výpadek proudu spustil nouzový reset dveří a nové heslo neznám. První číslice je číslo našeho sektoru (7) a součet všech čtyř číslic dává přesně 20. Zbytek pravidel najdeš na čidle a displeji dveří - pozor, máš jen 3 pokusy, pak se spustí tepelná čistka chodby!",
+    "hint": "Spoj pravidla od Jarmily (sektor 7, součet všech 4 číslic = 20), z čidla ('prozkoumat cidlo') a z displeje dveří ('prozkoumat dvere'), pak napiš 'zadej <kód>'.",
+    "solvedDialogue": "Díky, zachránil jsi mi krk! Vezmi si z krytu Jádro, palivo i opravnou sadu. Já se přes vnitřní servisní tunel dostanu ke svému záchrannému modulu.",
     "solvedFlag": "pyros_drone_diverted",
-    "grantsFlag": null,
+    "grantsFlag": "pyros_talked_jarmila",
     "hostile": false,
-    "aliases": ["jarmila", "jarmilou", "inzenyrka", "inzenyrkou", "inzenyrka jarmila"]
-  },
-  {
-    "id": "dron",
-    "name": "Dron",
-    "description": "Ozbrojený bezpečnostní automat hlídající vstup do skladu stanice.",
-    "locationId": "pyros",
-    "role": "Strážný dron",
-    "greeting": "KARANTÉNNÍ REŽIM AKTIVNÍ. Vstup do skladu energetického jádra zamítnut. Zadejte čtyřmístný servisní kód na konzoli.",
-    "hint": "Servisní kód zjistíš na venkovním čidle stanice ('prozkoumat cidlo') po domluvě s Jarmilou.",
-    "solvedDialogue": "SERVISNÍ REŽIM POTVRZEN. Dron vyčkává v nabíjecím doku, vstup do skladu je volný.",
-    "solvedFlag": "pyros_drone_diverted",
-    "grantsFlag": null,
-    "hostile": false,
-    "aliases": ["dron", "dronem", "strazny dron"]
+    "aliases": ["jarmila", "jarmilou", "inzenyrka", "inzenyrkou", "inzenyrka jarmila", "interkom"]
   },
   {
     "id": "nix",

@@ -138,7 +138,7 @@ public class TakeCommand implements Command {
             case "opravna_sada":
                 return state.hasFlag(PyrosDronePuzzle.FLAG_DRONE_DIVERTED)
                         ? null
-                        : "Vstup do skladu blokuje ozbrojený strážný dron. Nejdřív ho musíš odstavit servisním kódem.";
+                        : "Zásoby jsou zamčené za pancéřovými dveřmi krytu s Jarmilou. Nejdřív odemkni dveře čtyřmístným kódem.";
             case "tepelny_regulator":
                 return state.hasFlag(CryonisTemplePuzzle.FLAG_DOOR_OPEN)
                         ? null

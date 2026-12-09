@@ -19,11 +19,11 @@
   },
   {
     "id": "pyros_dron",
-    "name": "Karanténní sklad na Pyrosu",
-    "description": "Domluv se s inženýrkou Jarmilou, zjisti hodnotu na venkovním čidle a odstav strážného drona kódem, abys získal Jádro a palivo.",
+    "name": "Záchrana Jarmily na Pyrosu",
+    "description": "Promluv s uvězněnou inženýrkou Jarmilou přes interkom, prozkoumej čidlo bouře i displej pancéřových dveří a zadej resetovaný 4místný kód dřív, než dojdou 3 pokusy.",
     "locationId": "pyros",
     "completionFlag": "pyros_drone_diverted",
-    "hint": "Prohlédni čidlo ('prozkoumat cidlo') a zadej čtyřmístné číslo bez desetinné tečky ('zadej <kód>').",
+    "hint": "Promluv s Jarmilou ('mluv jarmila'), prozkoumej čidlo ('prozkoumat cidlo') i dveře ('prozkoumat dvere') a zadej kód ('zadej <kód>').",
     "rewardItemId": "jadro"
   },
   {

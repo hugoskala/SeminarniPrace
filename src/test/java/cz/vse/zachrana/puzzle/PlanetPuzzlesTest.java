@@ -108,24 +108,36 @@ class PlanetPuzzlesTest {
     // ---------- Pyros ----------
 
     @Test
-    void pyrosCorrectCodeDivertsDrone() {
+    void pyrosCorrectCodeOpensSafeDoor() {
         PyrosDronePuzzle puzzle = new PyrosDronePuzzle();
         GameState state = at("pyros");
         puzzle.handleAction("mluv", "Jarmila", state);
         puzzle.handleAction("prozkoumat", "čidlo", state);
+        puzzle.handleAction("prozkoumat", "dveře", state);
+        assertTrue(state.hasFlag("pyros_talked_jarmila"));
         assertTrue(state.hasFlag("pyros_sensor_checked"));
-        puzzle.handleAction("zadej", "4721", state);
+        assertTrue(state.hasFlag("pyros_door_checked"));
+        puzzle.handleAction("zadej", "7652", state);
         assertTrue(puzzle.isSolved(state));
+        assertEquals(GameStatus.RUNNING, state.getStatus());
     }
 
     @Test
-    void pyrosWrongCodeKeepsDroneActive() {
+    void pyrosWrongCodeCountsAttemptsAndKillsOnThirdMistake() {
         PyrosDronePuzzle puzzle = new PyrosDronePuzzle();
         GameState state = at("pyros");
-        puzzle.handleAction("zadej", "0000", state);
         puzzle.handleAction("zadej", "abc", state);
-        assertFalse(puzzle.isSolved(state));
+        assertEquals(3, puzzle.getRemainingAttempts());
+        puzzle.handleAction("zadej", "0000", state);
+        assertEquals(2, puzzle.getRemainingAttempts());
         assertEquals(GameStatus.RUNNING, state.getStatus());
+        puzzle.handleAction("zadej", "1111", state);
+        assertEquals(1, puzzle.getRemainingAttempts());
+        assertEquals(GameStatus.RUNNING, state.getStatus());
+        puzzle.handleAction("zadej", "2222", state);
+        assertEquals(0, puzzle.getRemainingAttempts());
+        assertFalse(puzzle.isSolved(state));
+        assertEquals(GameStatus.DEFEAT_DEAD, state.getStatus());
     }
 
     // ---------- Cryonis ----------

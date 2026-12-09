@@ -88,7 +88,7 @@ public class HelpCommand implements Command {
         return "Všechny příkazy ve hře:\n" + list
                 + "\n\nAkce pro překážky na planetách:\n"
                 + String.format("  %-15s - %s\n", "vlevo/vpravo", "Směr pohybu při ponoru na planetě Atlantis.")
-                + String.format("  %-15s - %s\n", "zadej <kod>", "Zadá servisní kód konzole na planetě Pyros.")
+                + String.format("  %-15s - %s\n", "zadej <kod>", "Zadá 4místný kód nouzového resetu dveří krytu na planetě Pyros.")
                 + String.format("  %-15s - %s", "stiskni <deska>", "Stiskne kamennou desku v chrámu na planetě Cryonis (alias: mackni).");
     }
 
@@ -143,7 +143,7 @@ public class HelpCommand implements Command {
             case AmazonVirusPuzzle.PLANET_ID ->
                     String.format("  %-15s - %s", "pouzij <ampule>", "Spustí vybranou ampuli z lékárničky (kryogel / serum / pyroxin).");
             case PyrosDronePuzzle.PLANET_ID ->
-                    String.format("  %-15s - %s", "zadej <kod>", "Zadá servisní kód pro odklonění drona.");
+                    String.format("  %-15s - %s", "zadej <kod>", "Zadá 4místný kód do klávesnice dveří krytu (max. 3 pokusy).");
             case CryonisTemplePuzzle.PLANET_ID ->
                     String.format("  %-15s - %s", "stiskni <deska>", "Zatlačí nebeskou desku v chrámu (alias: mackni).");
             default -> "";

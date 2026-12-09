@@ -32,7 +32,7 @@ class WorldDataJsonTest {
         assertEquals(6, world.getLocations().size());
         assertEquals(5, world.getPlanets().size());
         assertEquals(9, world.getItems().size());
-        assertEquals(7, world.getNpcs().size());
+        assertEquals(6, world.getNpcs().size());
         assertEquals(6, world.getQuests().size());
 
         long drivePartsCount = items.stream().filter(i -> i.getType() == ItemType.DRIVE_PART).count();

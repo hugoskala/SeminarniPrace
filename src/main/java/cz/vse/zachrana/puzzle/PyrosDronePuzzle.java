@@ -1,18 +1,26 @@
 package cz.vse.zachrana.puzzle;
 
 import cz.vse.zachrana.model.GameState;
+import cz.vse.zachrana.model.GameStatus;
 
 /**
- * Pyros: rozhovor s Jarmilou, kontrola čidla (odhalí kód) a zadání kódu pro odklonění drona.
- * Akce: mluv (jarmila), prozkoumat (cidlo), zadej (kód).
+ * Pyros: Jarmila je uvězněná za bezpečnostními dveřmi krytu po nouzovém resetu hesla.
+ * Hráč musí složit 4místný kód ze stop od Jarmily, z čidla a ze dveří (7652).
+ * Při 3. chybném pokusu spustí bezpečnostní systém smrtící tepelnou čistku chodby.
+ * Akce: mluv (jarmila), prohledni (cidlo/dvere), zadej (kód).
  */
 public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
 
     public static final String PLANET_ID = "pyros";
+    public static final String FLAG_TALKED_JARMILA = "pyros_talked_jarmila";
     public static final String FLAG_SENSOR_CHECKED = "pyros_sensor_checked";
+    public static final String FLAG_DOOR_CHECKED = "pyros_door_checked";
     public static final String FLAG_DRONE_DIVERTED = "pyros_drone_diverted";
 
-    private static final String CODE = "4721";
+    public static final int MAX_ATTEMPTS = 3;
+    private static final String CODE = "7652";
+
+    private int failedAttempts = 0;
 
     public PyrosDronePuzzle() {
         super(PLANET_ID);
@@ -23,44 +31,36 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
         return state.hasFlag(FLAG_DRONE_DIVERTED);
     }
 
+    public int getRemainingAttempts() {
+        return Math.max(0, MAX_ATTEMPTS - failedAttempts);
+    }
+
     @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {
-            return "Dron je v doku a sklad je otevřený - nezapomeň sebrat vybavení ('vezmi vse') a vrátit se na loď ('let mustek').";
+            return "Dveře krytu jsou otevřené - nezapomeň sebrat vybavení ('vezmi vse') a vrátit se na loď ('let mustek').";
+        }
+        if (!state.hasFlag(FLAG_TALKED_JARMILA)) {
+            return "Promluv s Jarmilou přes interkom ('mluv jarmila') - zná základní pravidlo nouzového resetu dveří.";
         }
         if (!state.hasFlag(FLAG_SENSOR_CHECKED)) {
-            return "Promluv s Jarmilou ('mluv jarmila') a zkontroluj venkovní čidlo stanice ('prozkoumat cidlo').";
+            return "Prozkoumej čidlo bouře ('prozkoumat cidlo'), odhalí pravidlo pro druhou číslici.";
         }
-        return "Čidlo ukazovalo 472.1 - zadej čtyřmístný kód bez tečky příkazem 'zadej 4721'.";
+        if (!state.hasFlag(FLAG_DOOR_CHECKED)) {
+            return "Prozkoumej bezpečnostní dveře krytu ('prozkoumat dvere'), na displeji je pravidlo pro třetí číslici.";
+        }
+        return "Spoj si 4 stopy: 1. číslice = sektor 7, 2. číslice = dvojnásobek stupně bouře (3), "
+                + "3. číslice = o 1 menší než druhá, a součet všech čtyř číslic je 20. Zadej kód příkazem 'zadej <kód>'.";
     }
 
     @Override
     protected String process(String action, String target, GameState state) {
         switch (action) {
             case "mluv":
-                if (matches(target, "jarmil", "inzenyr")) {
-                    if (isSolved(state)) {
-                        return "Inženýrka Jarmila: Paráda, dron zajel do doku! Vezmi si ze skladu Jádro, palivo i opravnou sadu. "
-                                + "Já tu v krytu počkám na evakuační loď - až odletíš ze soustavy, pošli záchranářům moje souřadnice.";
-                    }
-                    if (state.hasFlag(FLAG_SENSOR_CHECKED)) {
-                        return "Inženýrka Jarmila: Už jsi viděl hodnotu na čidle? Stačí vynechat desetinnou tečku "
-                                + "a zadat čtyřmístný kód do servisní konzole dronu.";
-                    }
-                    return "Inženýrka Jarmila: Konečně živý člověk! Po otřesech se náš strážný dron přepnul do karantény "
-                            + "a odřízl mě od skladu s náhradním Jádrem i palivem. Můj únikový modul shořel, takže ti zásoby "
-                            + "klidně přenechám, když po úniku pošleš záchranářům moje souřadnice.\n"
-                            + "Servisní PIN dronu se bere z hodnoty tlaku na venkovním čidle bez desetinné tečky - zkontroluj ho a zadej kód konzoli.";
-                }
-                return "S kým chceš mluvit? (jarmila / dron)";
+                return talk(target, state);
             case "prozkoumat":
             case "prohledni":
-                if (matches(target, "cidl", "senzor")) {
-                    state.addFlag(FLAG_SENSOR_CHECKED);
-                    return "Venkovní tlakové čidlo stanice ukazuje na displeji hodnotu 472.1.\n"
-                            + "Pod displejem je štítek: Servisní PIN dronu = hodnota tlaku bez desetinné tečky.";
-                }
-                return "Nic zajímavého jsi nenašel.";
+                return inspect(target, state);
             case "zadej":
                 return enterCode(target, state);
             default:
@@ -68,19 +68,71 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
         }
     }
 
+    private String talk(String target, GameState state) {
+        if (matches(target, "jarmil", "inzenyr", "interkom")) {
+            if (isSolved(state)) {
+                return "Inženýrka Jarmila: Díky, zachránil jsi mi krk! Vezmi si z krytu Jádro, palivo i opravnou sadu. "
+                        + "Já se odsud přes vnitřní servisní tunel dostanu ke svému záchrannému modulu.";
+            }
+            state.addFlag(FLAG_TALKED_JARMILA);
+            return "Inženýrka Jarmila (přes interkom): Konečně živý člověk! Při té velké lávové bouři jsem se musela "
+                    + "schovat dovnitř krytu, ale výpadek proudu spustil nouzový reset dveří. Nové heslo neznám!\n"
+                    + "Pamatuju si ale základ našeho protokolu: první číslice je vždy číslo našeho sektoru (7) "
+                    + "a součet všech čtyř číslic dává přesně 20. Zbytek pravidel je venku na čidle a na displeji dveří.\n"
+                    + "Dej si pozor - klávesnice má jen 3 pokusy, při třetím omylu spustí tepelnou čistku chodby a zabije tě! "
+                    + "Jestli mě pustíš ven, Jádro, palivo i opravná sada uvnitř jsou tvoje.";
+        }
+        return "S kým chceš mluvit? (jarmila)";
+    }
+
+    private String inspect(String target, GameState state) {
+        if (matches(target, "cidl", "senzor", "bour")) {
+            state.addFlag(FLAG_SENSOR_CHECKED);
+            return "Čidlo bouře na stěně haly bliká oranžově: STUPEŇ BOUŘE: 3.\n"
+                    + "Pod displejem je štítek nouzového resetu: Druhá číslice kódu = dvojnásobek aktuálního stupně bouře.";
+        }
+        if (matches(target, "dver", "sejf", "kryt", "klavesnic", "displej", "zamek")) {
+            state.addFlag(FLAG_DOOR_CHECKED);
+            if (isSolved(state)) {
+                return "Masivní pancéřové dveře krytu jsou otevřené. Uvnitř je volný přístup k zásobám stanice.";
+            }
+            return "Masivní pancéřové dveře krytu s rozsvícenou klávesnicí. Za tlustým sklem vidíš uvězněnou Jarmilu.\n"
+                    + "Na nouzovém displeji bliká hlášení:\n"
+                    + "  NOUZOVÝ RESET AKTIVNÍ - ZADEJTE 4MÍSTNÝ KÓD\n"
+                    + "  PRAVIDLO PROTOKOLU: Třetí číslice je přesně o 1 menší než druhá.\n"
+                    + "  ZBÝVAJÍCÍ POKUSY: " + getRemainingAttempts() + "/" + MAX_ATTEMPTS
+                    + " (při 0 se spustí tepelná čistka chodby!)\n"
+                    + "Kód zadáš příkazem: 'zadej <4místný kód>' (např. 'zadej 1234').";
+        }
+        return "Nic takového tady nevidíš.";
+    }
+
     private String enterCode(String target, GameState state) {
         if (isSolved(state)) {
-            return "Dron už vyčkává v nabíjecím doku a sklad je otevřený.";
+            return "Pancéřové dveře krytu už jsou otevřené.";
         }
         String digits = target.replaceAll("\\D", "");
         if (digits.isEmpty()) {
-            return "Zadej číselný servisní kód, například: zadej 1234.";
+            return "Zadej čtyřmístný číselný kód, například: zadej 1234.";
         }
         if (digits.equals(CODE)) {
+            failedAttempts = 0;
             state.addFlag(FLAG_DRONE_DIVERTED);
-            return "Servisní konzole zapípala zeleně! Strážný dron sklopil zbraň, odletěl do nabíjecího doku a vrata skladu se otevřela.\n"
-                    + "Uvnitř leží Jádro, Palivo (Pyros) a Opravná sada.";
+            return "Klávesnice zapípala zeleně! Těžké západky povolily a pancéřové dveře krytu se se zasyčením otevřely.\n"
+                    + "Inženýrka Jarmila si zhluboka oddechla: \"Díky, zachránil jsi mi krk! Vezmi si ze skladu Jádro, "
+                    + "palivo i opravnou sadu - já se odsud přes vnitřní servisní tunel dostanu ke svému záchrannému modulu.\"\n"
+                    + "Uvnitř krytu leží Jádro, Palivo (Pyros) a Opravná sada (sebereš je příkazem 'vezmi vse').";
         }
-        return "Konzole zabzučela červeně - neplatný kód.";
+        failedAttempts++;
+        int remaining = getRemainingAttempts();
+        if (remaining == 0) {
+            state.setStatus(GameStatus.DEFEAT_DEAD);
+            return "Třetí neplatný kód! Bezpečnostní systém krytu se trvale uzamkl a ze stropních trysek chodby "
+                    + "se vyvalila smrtící vlna přehřáté sopečné páry. Ani Termoizolační plášť tenhle žár nevydržel - "
+                    + "tepelná čistka tě zabila.";
+        }
+        String attemptWord = remaining == 1 ? "poslední 1 pokus" : "ještě " + remaining + " pokusy";
+        return "Klávesnice zabzučela červeně - neplatný kód! Nad stropem varovně zasyčely parní trysky tepelné čistky. "
+                + "Zbývá ti " + attemptWord + " z " + MAX_ATTEMPTS + ".";
     }
 }

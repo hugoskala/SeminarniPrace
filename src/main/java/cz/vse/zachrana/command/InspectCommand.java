@@ -110,7 +110,9 @@ public class InspectCommand implements Command {
                     .orElse(null);
         }
         if (PyrosDronePuzzle.PLANET_ID.equals(locationId)
-                && (norm.contains("cidl") || norm.contains("senzor"))) {
+                && (norm.contains("cidl") || norm.contains("senzor") || norm.contains("bour")
+                || norm.contains("dver") || norm.contains("sejf") || norm.contains("kryt")
+                || norm.contains("klavesnic") || norm.contains("displej") || norm.contains("zamek"))) {
             return puzzles.find(locationId)
                     .map(p -> p.handleAction("prozkoumat", norm, state))
                     .orElse(null);
@@ -190,8 +192,8 @@ public class InspectCommand implements Command {
                         : "";
             case PyrosDronePuzzle.PLANET_ID:
                 return state.hasFlag(PyrosDronePuzzle.FLAG_DRONE_DIVERTED)
-                        ? "Strážný dron vyčkává v doku a vrata skladu jsou dokořán."
-                        : "";
+                        ? "Pancéřové dveře krytu jsou dokořán a Jarmila je v bezpečí."
+                        : "Pancéřové dveře krytu jsou zablokované nouzovým resetem (3 pokusy na zadání kódu).";
             case CryonisTemplePuzzle.PLANET_ID:
                 return state.hasFlag(CryonisTemplePuzzle.FLAG_DOOR_OPEN)
                         ? "Kamenné dveře vnitřní svatyně jsou otevřené."

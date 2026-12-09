@@ -66,8 +66,7 @@ public class TalkCommand implements Command {
                 .filter(npc -> npc.matchesName(finalTarget))
                 .findFirst();
 
-        if (matchedNpc.isPresent()
-                && (matchedNpc.get().isHostile() || "dron".equals(matchedNpc.get().getId()))) {
+        if (matchedNpc.isPresent() && matchedNpc.get().isHostile()) {
             return matchedNpc.get().getName() + ": " + matchedNpc.get().getDialogueFor(state);
         }
 

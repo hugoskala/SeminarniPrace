@@ -51,16 +51,17 @@
   {
     "id": "pyros",
     "name": "Pyros",
-    "description": "Rozpukaná čedičová pláň protkaná lávovými proudy. Termoizolační plášť tě drží naživu v dusivém žáru. Na hraně kráteru stojí poničená geotermální stanice staré výpravy, u jejíhož skladu krouží ozbrojený strážný dron.",
+    "description": "Rozpukaná čedičová pláň protkaná lávovými proudy. Díky Termoizolačnímu plášti ses dostal dovnitř poničené geotermální stanice, kde v temné hale bliká červené nouzové světlo. Za tlustým sklem pancéřových dveří krytu na tebe klepe živý člověk - inženýrka Jarmila.",
     "planet": true,
     "requiresProtection": true,
     "hazardDeathMessage": "Extrémní vulkanický žár na planetě Pyros tě bez Termoizolačního pláště okamžitě zabil.",
     "exits": ["lodni_mustek"],
     "initialItemIds": ["jadro", "palivo_pyros", "opravna_sada"],
-    "npcIds": ["jarmila", "dron"],
+    "npcIds": ["jarmila"],
     "inspectables": {
-      "cidlo": "Venkovní tlakové čidlo stanice svítí oranžově a na displeji ukazuje hodnotu 472.1. Pod displejem je štítek: Servisní PIN dronu = hodnota tlaku bez desetinné tečky.",
-      "stanice": "V hlavní budově přežívá inženýrka Jarmila. Vedlejší sklad ukrývá náhradní energetické Jádro, kanystr paliva a opravnou sadu, ale dveře blokuje bezpečnostní dron napojený na servisní konzoli."
+      "dvere": "Masivní pancéřové dveře bezpečnostního krytu s nouzovou klávesnicí. Za sklem je uvězněná Jarmila i zásoby stanice.",
+      "cidlo": "Čidlo bouře na stěně haly bliká oranžově: STUPEŇ BOUŘE: 3. Pod displejem je štítek nouzového resetu: Druhá číslice kódu = dvojnásobek aktuálního stupně bouře.",
+      "stanice": "Geotermální stanice staré výpravy přečkala lávovou bouři jen tak tak. V hale před krytem bliká čidlo bouře a nouzový displej pancéřových dveří, za kterými je Jarmila i zásoby: Jádro, palivo a opravná sada."
     },
     "aliases": ["pyros", "vulkanicka planeta"]
   },
