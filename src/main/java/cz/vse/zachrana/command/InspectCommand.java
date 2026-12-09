@@ -101,6 +101,14 @@ public class InspectCommand implements Command {
                     .map(p -> p.handleAction("prohledni", "pride", state))
                     .orElse(null);
         }
+        if (AmazonVirusPuzzle.PLANET_ID.equals(locationId)
+                && (norm.contains("lekarnick") || norm.contains("medikit") || norm.contains("bedn")
+                || norm.contains("skrink") || norm.contains("ampul") || norm.contains("lek")
+                || norm.contains("manual") || norm.contains("rozprasovac"))) {
+            return puzzles.find(locationId)
+                    .map(p -> p.handleAction("prohledni", norm, state))
+                    .orElse(null);
+        }
         if (PyrosDronePuzzle.PLANET_ID.equals(locationId)
                 && (norm.contains("cidl") || norm.contains("senzor"))) {
             return puzzles.find(locationId)
@@ -149,10 +157,7 @@ public class InspectCommand implements Command {
             String itemNames = unlockedItems.stream()
                     .map(Item::getName)
                     .collect(Collectors.joining(", "));
-            String label = AmazonVirusPuzzle.PLANET_ID.equals(location.getId()) && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)
-                    ? "\nLéky v chýši: "
-                    : "\nK sebrání: ";
-            sb.append(label).append(itemNames);
+            sb.append("\nK sebrání: ").append(itemNames);
         }
 
         return sb.toString();
@@ -177,8 +182,11 @@ public class InspectCommand implements Command {
                         ? "Ponor do zatopené strojovny Kormoránu už máš úspěšně za sebou."
                         : "";
             case AmazonVirusPuzzle.PLANET_ID:
-                return state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)
-                        ? "Nákaza v osadě ustupuje a stráže tě volně pouští zpět k lodi."
+                if (state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)) {
+                    return "Nákaza ustoupila a stráže tě volně pouští zpět k lodi.";
+                }
+                return state.hasFlag(AmazonVirusPuzzle.FLAG_CAPTURED)
+                        ? "Tělem ti projíždí ledová zimnice - nákaza zasáhla i tebe. Stráže tě nepustí k lodi, dokud nevyléčíš sebe i kmen."
                         : "";
             case PyrosDronePuzzle.PLANET_ID:
                 return state.hasFlag(PyrosDronePuzzle.FLAG_DRONE_DIVERTED)

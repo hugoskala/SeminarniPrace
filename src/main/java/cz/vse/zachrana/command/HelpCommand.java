@@ -140,6 +140,8 @@ public class HelpCommand implements Command {
         return switch (locationId) {
             case AtlantisDivePuzzle.PLANET_ID ->
                     String.format("  %-15s - %s", "vlevo/vpravo", "Volba odbočky při ponoru ve vraku.");
+            case AmazonVirusPuzzle.PLANET_ID ->
+                    String.format("  %-15s - %s", "pouzij <ampule>", "Spustí vybranou ampuli z lékárničky (kryogel / serum / pyroxin).");
             case PyrosDronePuzzle.PLANET_ID ->
                     String.format("  %-15s - %s", "zadej <kod>", "Zadá servisní kód pro odklonění drona.");
             case CryonisTemplePuzzle.PLANET_ID ->

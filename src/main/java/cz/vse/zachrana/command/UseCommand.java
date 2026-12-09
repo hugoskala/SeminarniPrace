@@ -35,18 +35,23 @@ public class UseCommand implements Command {
 
     @Override
     public String getDescription() {
-        return "Použije předmět z inventáře (např. pouzij palivo, pouzij bylinny extrakt).";
+        return "Použije předmět z inventáře nebo ampuli z lékárničky (např. pouzij palivo, pouzij serum).";
     }
 
     @Override
     public String execute(String[] args, GameState state) {
         String raw = CommandParser.joinArgs(args);
+        boolean onAmazonUncured = AmazonVirusPuzzle.PLANET_ID.equals(state.getCurrentLocationId())
+                && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED);
+
         if (raw.isEmpty()) {
-            if (state.getInventory().isEmpty()) {
-                if (AmazonVirusPuzzle.PLANET_ID.equals(state.getCurrentLocationId())
-                        && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)) {
-                    return "Který lék z chýše chceš podat? K dispozici jsou: Ohnivý odvar, Stříbrná mast, Bylinný extrakt.";
+            if (onAmazonUncured) {
+                if (!state.hasFlag(AmazonVirusPuzzle.FLAG_INSPECTED_KIT)) {
+                    return "Nejdřív prohlédni lékárničku ('prohledni lekarnicka'), abys věděl, jaké ampule jsou uvnitř.";
                 }
+                return "Kterou ampuli z lékárničky chceš spustit? Zadej: 'pouzij kryogel', 'pouzij serum' nebo 'pouzij pyroxin'.";
+            }
+            if (state.getInventory().isEmpty()) {
                 return "Tvůj inventář je zatím prázdný.";
             }
             return "Který předmět chceš použít? V inventáři máš: " + state.getInventory().formatContents() + ".";
@@ -55,16 +60,8 @@ public class UseCommand implements Command {
         String itemName = stripTargetSuffix(raw);
 
         Optional<Item> itemOpt = state.getInventory().findByName(itemName);
-        if (itemOpt.isEmpty() && AmazonVirusPuzzle.PLANET_ID.equals(state.getCurrentLocationId())) {
-            Optional<Item> hutMedicine = world.getAvailableItemsAt(AmazonVirusPuzzle.PLANET_ID, state).stream()
-                    .filter(item -> item.getType() == ItemType.MEDICINE && item.matchesName(itemName))
-                    .findFirst();
-            if (hutMedicine.isPresent()) {
-                Item med = hutMedicine.get();
-                state.getInventory().addItem(med);
-                state.markItemCollected(med.getId());
-                itemOpt = Optional.of(med);
-            }
+        if (itemOpt.isEmpty() && onAmazonUncured) {
+            return useAmazonAmpoule(itemName, state);
         }
 
         if (itemOpt.isEmpty()) {
@@ -76,7 +73,7 @@ public class UseCommand implements Command {
             case FUEL:
                 return useFuel(item, state);
             case MEDICINE:
-                return useMedicine(item, state);
+                return useAmazonAmpoule(item.getId(), state);
             case PROTECTION:
                 return "Termoizolační plášť tě chrání automaticky, stačí ho mít u sebe v inventáři.";
             case DRIVE_PART:
@@ -111,24 +108,17 @@ public class UseCommand implements Command {
                 + "Aktuální stav nádrže: " + state.getFuel() + "." + extra;
     }
 
-    private String useMedicine(Item item, GameState state) {
+    private String useAmazonAmpoule(String target, GameState state) {
         if (!AmazonVirusPuzzle.PLANET_ID.equals(state.getCurrentLocationId())) {
-            return "Přípravek " + item.getName() + " má smysl použít jen při léčbě kmene na planetě Amazon.";
+            return "Lékárničku s ampulemi můžeš použít jen na planetě Amazon.";
         }
 
         Optional<PlanetPuzzle> amazonPuzzle = puzzles.find(AmazonVirusPuzzle.PLANET_ID);
         if (amazonPuzzle.isEmpty()) {
-            return "Přípravek " + item.getName() + " tady teď použít nejde.";
+            return "Tady teď žádnou ampuli použít nejde.";
         }
 
-        boolean wasAlreadyCured = state.hasFlag(AmazonVirusPuzzle.FLAG_CURED);
-        boolean hadHealerTalk = state.hasFlag(AmazonVirusPuzzle.FLAG_TALKED_HEALER);
-        String result = amazonPuzzle.get().handleAction("pouzij", item.getId(), state);
-
-        if (!wasAlreadyCured && hadHealerTalk) {
-            state.getInventory().removeItem(item.getId());
-            state.markItemConsumed(item.getId());
-        }
+        String result = amazonPuzzle.get().handleAction("pouzij", target, state);
 
         if (state.hasFlag(AmazonVirusPuzzle.FLAG_CURED) && !state.getInventory().hasProtection()) {
             Optional<Item> cloak = world.getItem("termoizolacni_plast");

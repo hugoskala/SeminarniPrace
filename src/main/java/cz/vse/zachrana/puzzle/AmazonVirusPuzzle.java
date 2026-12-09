@@ -1,21 +1,24 @@
 package cz.vse.zachrana.puzzle;
 
 import cz.vse.zachrana.model.GameState;
+import cz.vse.zachrana.model.GameStatus;
 
 /**
- * Amazon: po přistání jsi zajat, rozhovory se 3 NPC a podání správného léku.
- * Akce: pristani, mluv (nacelnice/bojovnice/lecitelka), pouzij/podej (název léku).
+ * Amazon: po přistání tě Amazonky zadrží a nákaza zasáhne i tebe.
+ * Musíš prozkoumat nalezenou lidskou lékárničku, vyslechnout náčelnici a léčitelku
+ * a vyvodit jedinou bezpečnou ampuli do bio-rozprašovače. Špatná volba zabije tebe i kmen.
+ * Akce: pristani, prohledni (lekarnicka), mluv (nacelnice/lecitelka), pouzij/podej (ampule).
  */
 public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
 
     public static final String PLANET_ID = "amazon";
     public static final String FLAG_CAPTURED = "amazon_captured";
+    public static final String FLAG_INSPECTED_KIT = "amazon_inspected_kit";
     public static final String FLAG_TALKED_CHIEF = "amazon_talked_nacelnice";
-    public static final String FLAG_TALKED_WARRIOR = "amazon_talked_bojovnice";
     public static final String FLAG_TALKED_HEALER = "amazon_talked_lecitelka";
     public static final String FLAG_CURED = "amazon_cured";
 
-    public static final String CORRECT_MEDICINE = "bylinny_extrakt";
+    public static final String CORRECT_MEDICINE = "serum";
 
     public AmazonVirusPuzzle() {
         super(PLANET_ID);
@@ -29,90 +32,125 @@ public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
     @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {
-            return "Kmen je vyléčený a Termoizolační plášť máš u sebe. Můžeš se vrátit na loď ('let mustek').";
+            return "Nákaza je zažehnána a Termoizolační plášť máš u sebe. Můžeš se vrátit na loď ('let mustek').";
+        }
+        if (!state.hasFlag(FLAG_INSPECTED_KIT)) {
+            return "Prohlédni lidskou lékárničku ('prohledni lekarnicka'), kterou před tebe Amazonky položily.";
         }
         if (!state.hasFlag(FLAG_TALKED_CHIEF)) {
-            return "Promluv si s Náčelnicí ('mluv nacelnice'), rozhoduje o tvém propuštění.";
-        }
-        if (!state.hasFlag(FLAG_TALKED_WARRIOR)) {
-            return "Zeptej se Nemocné bojovnice ('mluv bojovnice') na přesné příznaky nákazy.";
+            return "Promluv si s Náčelnicí ('mluv nacelnice') a zjisti, odkud se nákaza vzala.";
         }
         if (!state.hasFlag(FLAG_TALKED_HEALER)) {
-            return "Promluv si s Kmenovou léčitelkou ('mluv lecitelka') o účincích léků v chýši.";
+            return "Zeptej se Kmenové léčitelky ('mluv lecitelka') na přesné příznaky nemocných.";
         }
-        return "Prohlédni léky v chýši ('prohledni chyse'), vyřaď nevhodné a správný podej příkazem 'pouzij <lék>'.";
+        return "Spoj si zjištěné stopy (původce: houbové spory; příznaky: prudká zimnice, ale čistá kůže bez ran) "
+                + "s varováními v lékárničce a spusť správnou ampuli příkazem 'pouzij <název>' "
+                + "(kryogel / serum / pyroxin). Pozor, máš jen jeden pokus!";
     }
 
     @Override
     protected String process(String action, String target, GameState state) {
         if (!state.hasFlag(FLAG_CAPTURED) && !isSolved(state)) {
             state.addFlag(FLAG_CAPTURED);
-            return "Sotva se rampa tvé lodi dotkla země, z pralesa vystoupily ozbrojené Amazonky a odvedly tě do osady. "
-                    + "Cestu zpět k lodi hlídají stráže.";
+            return "Sotva se rampa tvé lodi dotkla vlhké země, z pralesní mlhy vyrazily ozbrojené Amazonky "
+                    + "a spěšně tě odvedly za palisádu osady. Ve vzduchu visí těžký, nasládlý pach.\n"
+                    + "Než tě dovedly na náves, přejel ti po zádech ledový mráz a v hrdle tě ostře zabolelo - "
+                    + "nákaza se právě dostala i do tebe!\n"
+                    + "Stráže před tebe na kámen položily otlučenou kovovou lékárničku s logem staré lidské výpravy. "
+                    + "Jejímu písmu nerozumí, ale vědí, že bez ní zemřou - a teď i ty.";
         }
         switch (action) {
             case "pristani":
                 return "Už jsi v osadě na Amazonu.";
+            case "prohledni":
+                return inspectKit(target, state);
             case "mluv":
                 return talk(target, state);
             case "pouzij":
             case "podej":
-                return useMedicine(target, state);
+                return useAmpoule(target, state);
             default:
                 return unknownAction(action);
         }
     }
 
+    private String inspectKit(String target, GameState state) {
+        if (!matches(target, "lekarnick", "medikit", "bedn", "skrink", "ampul", "lek", "manual", "rozprasovac")) {
+            return "Nic takového tady nevidíš.";
+        }
+        state.addFlag(FLAG_INSPECTED_KIT);
+        if (isSolved(state)) {
+            return "V otevřené expediční lékárničce je prázdný slot bio-rozprašovače po použité ampuli Séra V-9. "
+                    + "Lék zafungoval na tebe i celou osadu.";
+        }
+        return "Expediční lékárnička staré lidské výpravy. Uvnitř je jednorázový bio-rozprašovač, který během vteřiny "
+                + "rozptýlí jednu ampuli pro tebe i celou osadu, a tři zapečetěné kapsle s polním manuálem:\n"
+                + "  1) Kryogel-7 (kryogel) - Ničí bakterie i spory v dýchacích cestách. "
+                + "VAROVÁNÍ: Prudce sráží tělesnou teplotu - při zimnici nebo podchlazení je okamžitě smrtelný!\n"
+                + "  2) Sérum V-9 (serum)   - Neutralizátor organických spor a plísní. "
+                + "VAROVÁNÍ: Nesmí přijít do styku s otevřenou krví - při kožních ranách, puchýřích či krvácení zabíjí!\n"
+                + "  3) Pyroxin (pyroxin)   - Silný stabilizátor proti tropickým jedům a horečkám. "
+                + "VAROVÁNÍ: S houbovými sporami prudce reaguje - aplikace na spory je okamžitě smrtelná!\n\n"
+                + "Máš jen JEDEN pokus - špatná ampule zabije tebe i celý kmen.\n"
+                + "Až si budeš jistý, spusť rozprašovač příkazem: 'pouzij kryogel', 'pouzij serum' nebo 'pouzij pyroxin'.";
+    }
+
     private String talk(String target, GameState state) {
         if (matches(target, "nacelnic", "velitel")) {
             if (isSolved(state)) {
-                return "Náčelnice: Držíš slovo, cizinče. Nákaza ustupuje. Jsi volný a Termoizolační plášť ti patří právem.";
+                return "Náčelnice: Zachránil jsi náš kmen i sebe, cizinče. Jsi volný a Termoizolační plášť ti patří právem.";
             }
             state.addFlag(FLAG_TALKED_CHIEF);
-            return "Náčelnice: Před lety tu přistáli lidé z nebe jako ty a nechali nám tenhle stříbrný plášť do žáru i mrazu. "
-                    + "Teď ale naši vesnici kosí nákaza ze spor pralesních hub. Dokud nám nenajdeš lék, neodletíš. "
-                    + "Vyslechni nemocnou bojovnici i naši léčitelku - když nás zachráníš, plášť i svoboda jsou tvoje.";
-        }
-        if (matches(target, "bojovnic", "nemocn")) {
-            if (isSolved(state)) {
-                return "Nemocná bojovnice: Horečka konečně opadla a hlava se mi přestala točit. Děkuju za záchranu!";
-            }
-            state.addFlag(FLAG_TALKED_WARRIOR);
-            return "Nemocná bojovnice: Sotva stojím na nohou... Hořím vnitřní horečkou, třeští mi hlava a motá se se mnou "
-                    + "celý svět, div neomdlím. Kůži mám přitom úplně čistou, žádné rány ani popáleniny.";
+            return "Náčelnice: Před lety tu ztroskotali lidé z nebe a nechali nám tenhle stříbrný plášť do žáru i mrazu "
+                    + "- a tuhle železnou lékárničku. Pak po bouři v údolí obřích hub přivanul vítr mrak zlatých "
+                    + "houbových spor. Kdo je vdechl, do večera padl.\n"
+                    + "Vidím, že se ti už třesou ruce stejně jako mým bojovnicím. Naše byliny jsou bezmocné a tvému písmu "
+                    + "nerozumíme. Prohlédni lékárničku, promluv si s naší léčitelkou o příznacích a vyber správný lék "
+                    + "- dokud nás nezachráníš, k lodi tě nepustíme.";
         }
         if (matches(target, "lecitel", "kmenov", "bylink")) {
             if (isSolved(state)) {
-                return "Kmenová léčitelka: Bylinný extrakt zabral přesně na kořen té horečky. Zachránil jsi celou osadu.";
+                return "Kmenová léčitelka: Ta modrá mlha z vašeho přístroje zastavila zimnici během pár nádechů. "
+                        + "Děkuju za záchranu celé osady!";
             }
             state.addFlag(FLAG_TALKED_HEALER);
-            return "Kmenová léčitelka: V chýši mám tři hotové přípravky, ale bojím se vybrat špatně. "
-                    + "Ohnivý odvar prudce zahřívá krev při podchlazení, takže u vysoké horečky by nemocným jen přitížil. "
-                    + "Stříbrná mast zase léčí výhradně vnější rány na kůži. Vyber z chýše správný lék a podej ho nemocným.";
+            return "Kmenová léčitelka: Zkoušela jsem všechny naše odvary, ale nic nezabírá. Tahle nákaza je zákeřná - "
+                    + "nemocní vůbec nemají horečku, naopak jim prudce klesá tělesná teplota a zmítá jimi ledová zimnice, "
+                    + "přesně jak už začíná třást tebou.\n"
+                    + "Prohlédla jsem všechny od hlavy až k patě: kůži mají úplně čistou, bez jediného puchýře, rány "
+                    + "nebo krvácení. Nemoc sedí čistě uvnitř, v dechu.";
         }
-        return "S kým chceš mluvit? (nacelnice / bojovnice / lecitelka)";
+        return "S kým chceš mluvit? (nacelnice / lecitelka)";
     }
 
-    private String useMedicine(String target, GameState state) {
+    private String useAmpoule(String target, GameState state) {
         if (isSolved(state)) {
-            return "Kmen je už vyléčený.";
+            return "Bio-rozprašovač už jsi použil a nákaza v osadě i v tobě je zažehnána.";
         }
-        if (!state.hasFlag(FLAG_TALKED_HEALER)) {
-            return "Amazonky ti nedovolí podávat léky naslepo. Nejdřív se poraď s Kmenovou léčitelkou.";
-        }
-        String normalized = target.replace('_', ' ');
-        if (normalized.contains("bylinny") || normalized.contains("extrakt") || normalized.contains("bylink")) {
+        String normalized = target.replace('_', ' ').replace('-', ' ').trim();
+        if (matches(normalized, "serum", "v9", "v 9")) {
             state.addFlag(FLAG_CURED);
-            return "Podal jsi nemocné bojovnici Bylinný extrakt. Během chvíle jí klesla horečka a závrať ustoupila - "
-                    + "léčitelka okamžitě začíná rozdávat lék ostatním.\n"
-                    + "Náčelnice ti s úklonou předává Termoizolační plášť (přidán do inventáře) a stráže uvolňují cestu zpět k lodi.";
+            return "Zacvakl jsi ampuli Séra V-9 do bio-rozprašovače a stiskl spoušť. Osadou se rozlila chladivá modrá mlha.\n"
+                    + "Zhluboka ses nadechl - ledové sevření na hrudi během chvíle povolilo a třes v rukou ustal. "
+                    + "Kolem tebe se bojovnice konečně zhluboka nadechují a nákaza ustupuje!\n"
+                    + "Náčelnice před tebe předstoupí s úklonou, předává ti Termoizolační plášť (přidán do inventáře) "
+                    + "a stráže uvolňují cestu zpět k tvé lodi.";
         }
-        if (matches(normalized, "ohnivy", "odvar")) {
-            return "Podal jsi kapku Ohnivého odvaru, ale bojovnici okamžitě stoupla horečka ještě výš. Tohle není správný lék!";
+        if (matches(normalized, "kryogel", "gel")) {
+            state.setStatus(GameStatus.DEFEAT_DEAD);
+            return "Zacvakl jsi Kryogel-7 a spustil bio-rozprašovač. Ledová mlha zasáhla tvé zimnicí prochladlé tělo "
+                    + "i celou osadu - tělesná teplota se všem okamžitě propadla pod smrtelnou hranici.\n"
+                    + "Padáš k zemi vedle nehybných bojovnic. Špatná ampule zabila tebe i celý kmen.";
         }
-        if (matches(normalized, "stribrna", "stribrnou", "mast")) {
-            return "Stříbrná mast na neporušené kůži vůbec nezabrala, vnitřní horečka ani závratě neustupují.";
+        if (matches(normalized, "pyroxin")) {
+            state.setStatus(GameStatus.DEFEAT_DEAD);
+            return "Zacvakl jsi Pyroxin a spustil bio-rozprašovač. Jakmile mlha zasáhla houbové spory v plicích, "
+                    + "vyvolala prudkou toxickou reakci. Během pár vteřin se osadou rozhostilo mrtvé ticho.\n"
+                    + "Špatná ampule zabila tebe i celý kmen.";
         }
-        return "Který lék chceš podat? V chýši jsou: ohnivy odvar, stribrna mast, bylinny extrakt.";
+        if (!state.hasFlag(FLAG_INSPECTED_KIT)) {
+            return "Nejdřív si prohlédni lékárničku ('prohledni lekarnicka'), ať víš, jaké ampule jsou uvnitř.";
+        }
+        return "Kterou ampuli chceš spustit v rozprašovači? Zadej: 'pouzij kryogel', 'pouzij serum' nebo 'pouzij pyroxin'.";
     }
 }

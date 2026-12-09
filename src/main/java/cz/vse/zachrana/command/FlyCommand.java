@@ -134,7 +134,7 @@ public class FlyCommand implements Command {
         if (AmazonVirusPuzzle.PLANET_ID.equals(currentId)
                 && state.hasFlag(AmazonVirusPuzzle.FLAG_CAPTURED)
                 && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)) {
-            return "Stráže Amazonek ti blokují cestu k lodi. Nejdřív musíš pomoct vyléčit nákazu v osadě.";
+            return "Stráže Amazonek ti blokují cestu k lodi - a bez léku bys navíc sám nepřežil. Nejdřív vyléč sebe i osadu pomocí lékárničky.";
         }
 
         List<Item> remainingEssential = world.getAvailableItemsAt(currentId, state).stream()

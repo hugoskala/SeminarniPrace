@@ -88,35 +88,5 @@
     "targetId": "lodni_mustek",
     "fuelAmount": 0,
     "aliases": ["sada", "sadu", "opravna sada", "opravnou sadu", "naradi"]
-  },
-  {
-    "id": "ohnivy_odvar",
-    "name": "Ohnivý odvar",
-    "description": "Silně hřejivý vývar z kořenů určený k zahřátí organismu při těžkém podchlazení.",
-    "type": "MEDICINE",
-    "consumable": true,
-    "targetId": "amazon_kmen",
-    "fuelAmount": 0,
-    "aliases": ["odvar", "ohnivy odvar"]
-  },
-  {
-    "id": "stribrna_mast",
-    "name": "Stříbrná mast",
-    "description": "Hustá hojivá mast určená výhradně k potírání otevřených ran a popálenin kůže.",
-    "type": "MEDICINE",
-    "consumable": true,
-    "targetId": "amazon_kmen",
-    "fuelAmount": 0,
-    "aliases": ["mast", "stribrna mast", "stribrnou mast"]
-  },
-  {
-    "id": "bylinny_extrakt",
-    "name": "Bylinný extrakt",
-    "description": "Čistý výtažek z pralesních listů srážející vysokou vnitřní horečku a závratě.",
-    "type": "MEDICINE",
-    "consumable": true,
-    "targetId": "amazon_kmen",
-    "fuelAmount": 0,
-    "aliases": ["extrakt", "bylinny extrakt", "bylinky"]
   }
 ]

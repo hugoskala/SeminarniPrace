@@ -65,40 +65,44 @@ class PlanetPuzzlesTest {
     // ---------- Amazon ----------
 
     @Test
-    void amazonLandingCapturesAndCorrectMedicineCures() {
+    void amazonLandingCapturesAndCorrectAmpouleCures() {
         AmazonVirusPuzzle puzzle = new AmazonVirusPuzzle();
         GameState state = at("amazon");
         puzzle.handleAction("pristani", "", state);
         assertTrue(state.hasFlag("amazon_captured"));
+        puzzle.handleAction("prohledni", "lekarnicka", state);
+        assertTrue(state.hasFlag("amazon_inspected_kit"));
         puzzle.handleAction("mluv", "Náčelnice", state);
-        puzzle.handleAction("mluv", "bojovnice", state);
         puzzle.handleAction("mluv", "léčitelka", state);
         assertTrue(state.hasFlag("amazon_talked_nacelnice"));
-        assertTrue(state.hasFlag("amazon_talked_bojovnice"));
         assertTrue(state.hasFlag("amazon_talked_lecitelka"));
-        puzzle.handleAction("pouzij", "bylinny_extrakt", state);
+        puzzle.handleAction("pouzij", "serum", state);
         assertTrue(puzzle.isSolved(state));
+        assertEquals(GameStatus.RUNNING, state.getStatus());
     }
 
     @Test
-    void amazonWrongMedicineDoesNotCure() {
+    void amazonKryogelKillsPlayerAndTribe() {
         AmazonVirusPuzzle puzzle = new AmazonVirusPuzzle();
         GameState state = at("amazon");
         puzzle.handleAction("pristani", "", state);
-        puzzle.handleAction("mluv", "lecitelka", state);
-        puzzle.handleAction("pouzij", "ohnivy_odvar", state);
-        puzzle.handleAction("pouzij", "stribrna_mast", state);
+        puzzle.handleAction("prohledni", "lekarnicka", state);
+        puzzle.handleAction("pouzij", "kryogel", state);
         assertFalse(puzzle.isSolved(state));
         assertFalse(state.hasFlag("amazon_cured"));
+        assertEquals(GameStatus.DEFEAT_DEAD, state.getStatus());
     }
 
     @Test
-    void amazonMedicineRequiresHealerConversation() {
+    void amazonPyroxinKillsPlayerAndTribe() {
         AmazonVirusPuzzle puzzle = new AmazonVirusPuzzle();
         GameState state = at("amazon");
         puzzle.handleAction("pristani", "", state);
-        puzzle.handleAction("pouzij", "bylinny_extrakt", state);
+        puzzle.handleAction("prohledni", "lekarnicka", state);
+        puzzle.handleAction("pouzij", "pyroxin", state);
         assertFalse(puzzle.isSolved(state));
+        assertFalse(state.hasFlag("amazon_cured"));
+        assertEquals(GameStatus.DEFEAT_DEAD, state.getStatus());
     }
 
     // ---------- Pyros ----------

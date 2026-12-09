@@ -1,11 +1,11 @@
 [
   {
     "id": "amazon_lecba",
-    "name": "Záchrana kmene na Amazonu",
-    "description": "Vyslechni náčelnici, nemocnou bojovnici i léčitelku, odvoď z příznaků správný lék z chýše a získej Termoizolační plášť.",
+    "name": "Záchrana na Amazonu",
+    "description": "Nákaza v osadě Amazonek zasáhla i tebe. Prozkoumej nalezenou lidskou lékárničku, vyslechni náčelnici i léčitelku a vyvoď jedinou bezpečnou ampuli do bio-rozprašovače.",
     "locationId": "amazon",
     "completionFlag": "amazon_cured",
-    "hint": "Promluv s ženami v osadě, prohlédni chýši a použij přípravek tlumící horečku a závratě.",
+    "hint": "Prohlédni lékárničku ('prohledni lekarnicka'), promluv s náčelnicí a léčitelkou a spusť jedinou bezpečnou ampuli ('pouzij kryogel' / 'serum' / 'pyroxin').",
     "rewardItemId": "termoizolacni_plast"
   },
   {

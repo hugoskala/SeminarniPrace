@@ -4,7 +4,6 @@ import cz.vse.zachrana.engine.CommandParser;
 import cz.vse.zachrana.model.GameState;
 import cz.vse.zachrana.model.Item;
 import cz.vse.zachrana.model.ItemType;
-import cz.vse.zachrana.puzzle.AmazonVirusPuzzle;
 
 import java.util.List;
 import java.util.Optional;
@@ -52,10 +51,6 @@ public class DropCommand implements Command {
 
     private boolean isEssentialItem(Item item, GameState state) {
         ItemType type = item.getType();
-        if (type == ItemType.DRIVE_PART || type == ItemType.PROTECTION || type == ItemType.FUEL) {
-            return true;
-        }
-        return AmazonVirusPuzzle.CORRECT_MEDICINE.equals(item.getId())
-                && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED);
+        return type == ItemType.DRIVE_PART || type == ItemType.PROTECTION || type == ItemType.FUEL;
     }
 }

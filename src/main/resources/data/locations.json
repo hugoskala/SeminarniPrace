@@ -35,16 +35,16 @@
   {
     "id": "amazon",
     "name": "Amazon",
-    "description": "Neprostupný vlhký prales obklopuje dřevěnou palisádu osady Amazonek. Mezi chýšemi panuje těžké ticho, všude hoří očistné ohně a u kraje návsi stojí bylinkářská chýše s připravenými léky.",
+    "description": "Neprostupný vlhký prales obklopuje dřevěnou palisádu osady Amazonek. Mezi chýšemi doutnají očistné ohně, ve vzduchu visí těžký pach spor a uprostřed návsi před tebou leží nalezená lidská lékárnička staré výpravy.",
     "planet": true,
     "requiresProtection": false,
     "hazardDeathMessage": "",
     "exits": ["lodni_mustek"],
-    "initialItemIds": ["ohnivy_odvar", "stribrna_mast", "bylinny_extrakt", "termoizolacni_plast"],
-    "npcIds": ["nacelnice", "nemocna_bojovnice", "kmenova_lecitelka"],
+    "initialItemIds": ["termoizolacni_plast"],
+    "npcIds": ["nacelnice", "kmenova_lecitelka"],
     "inspectables": {
-      "chyse": "V chýši léčitelky stojí na stole tři označené nádoby: Ohnivý odvar (proti podchlazení), Stříbrná mast (na povrchové rány na kůži) a Bylinný extrakt (proti vnitřní horečce a závratím). Než některý podáš, vyslechni ženy v osadě.",
-      "osada": "Stráže tě nepustí zpět k lodi, dokud kmeni nepomůžeš zastavit nákazu. U náčelnice sis všiml stříbřitého Termoizolačního pláště z výbavy staré lidské výpravy."
+      "lekarnicka": "Expediční lékárnička staré výpravy s jednorázovým bio-rozprašovačem a třemi ampulemi: Kryogel-7, Sérum V-9 a Pyroxin.",
+      "osada": "Ozbrojené stráže hlídají palisádu a nepustí tě zpět k lodi, dokud nevyléčíš sebe i celý kmen. U náčelnice sis všiml stříbřitého Termoizolačního pláště z výbavy staré lidské výpravy."
     },
     "aliases": ["amazon", "pralesni planeta"]
   },
