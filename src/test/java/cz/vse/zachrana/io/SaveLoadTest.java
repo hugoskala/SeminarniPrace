@@ -22,7 +22,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class JsonSaveManagerTest {
+class SaveLoadTest {
 
     @TempDir
     Path tempDir;
