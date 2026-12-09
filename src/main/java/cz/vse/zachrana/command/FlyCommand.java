@@ -157,7 +157,7 @@ public class FlyCommand implements Command {
 
         if (AtlantisDivePuzzle.PLANET_ID.equals(currentId)) {
             puzzles.find(AtlantisDivePuzzle.PLANET_ID)
-                    .ifPresent(puzzle -> puzzle.handleAction("vyplav", "", state));
+                    .ifPresent(PlanetPuzzle::resetRuntimeState);
         }
 
         state.setCurrentLocationId(GameState.START_LOCATION_ID);

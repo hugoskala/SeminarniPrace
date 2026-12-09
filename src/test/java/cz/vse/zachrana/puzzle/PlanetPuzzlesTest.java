@@ -43,7 +43,7 @@ class PlanetPuzzlesTest {
     }
 
     @Test
-    void atlantisOutOfOxygenReturnsToSurfaceAndRefills() {
+    void atlantisOutOfOxygenKillsPlayer() {
         AtlantisDivePuzzle puzzle = new AtlantisDivePuzzle();
         GameState state = at("atlantis");
         puzzle.handleAction("ponor", "", state);
@@ -51,11 +51,10 @@ class PlanetPuzzlesTest {
         for (int i = 0; i < GameState.MAX_OXYGEN; i++) {
             lastResponse = puzzle.handleAction("vpravo", "", state); // první krok je vlevo
         }
-        assertTrue(lastResponse.contains("Došel kyslík"));
-        assertEquals(GameState.MAX_OXYGEN, state.getOxygen());
-        assertEquals(GameStatus.RUNNING, state.getStatus());
+        assertTrue(lastResponse.contains("Došel ti kyslík"));
+        assertEquals(0, state.getOxygen());
+        assertEquals(GameStatus.DEFEAT_DEAD, state.getStatus());
         assertFalse(puzzle.isSolved(state));
-        assertTrue(puzzle.handleAction("vlevo", "", state).contains("ponor"));
     }
 
     @Test
@@ -212,17 +211,40 @@ class PlanetPuzzlesTest {
     }
 
     @Test
-    void atlantisVyplavRefillsOxygenAndResetsDive() {
+    void atlantisVyplavWorksOnlyAtStartOfDive() {
         AtlantisDivePuzzle puzzle = new AtlantisDivePuzzle();
         GameState state = at("atlantis");
+        puzzle.handleAction("ponor", "", state);
+
+        // Na samém začátku ponoru lze vyplavat zpět na hladinu
+        String surfaceOut = puzzle.handleAction("vyplav", "", state);
+        assertTrue(surfaceOut.contains("hladinu"));
+        assertTrue(puzzle.handleAction("vlevo", "", state).contains("ponor"));
+
+        // Po první volbě směru už vyplavat nejde a kyslík se nedoplní
         puzzle.handleAction("ponor", "", state);
         puzzle.handleAction("vpravo", "", state); // chyba -> 1/2 kyslíku
         assertEquals(GameState.MAX_OXYGEN - 1, state.getOxygen());
 
-        String out = puzzle.handleAction("vyplav", "", state);
-        assertTrue(out.contains("doplnil"));
-        assertEquals(GameState.MAX_OXYGEN, state.getOxygen());
-        assertTrue(puzzle.handleAction("vlevo", "", state).contains("ponor"));
+        String blockedOut = puzzle.handleAction("vyplav", "", state);
+        assertTrue(blockedOut.contains("nestihneš"));
+        assertEquals(GameState.MAX_OXYGEN - 1, state.getOxygen());
+    }
+
+    @Test
+    void atlantisDiveWithoutSchemaWarnsPlayer() {
+        AtlantisDivePuzzle puzzle = new AtlantisDivePuzzle();
+        GameState state = at("atlantis");
+
+        String blindDive = puzzle.handleAction("ponor", "", state);
+        assertTrue(blindDive.contains("VAROVÁNÍ"));
+        assertTrue(blindDive.contains("extrémně nebezpečné"));
+
+        puzzle.handleAction("vyplav", "", state);
+        puzzle.handleAction("prozkoumat", "pride", state);
+        String informedDive = puzzle.handleAction("ponor", "", state);
+        assertFalse(informedDive.contains("VAROVÁNÍ"));
+        assertTrue(informedDive.contains("bludiště"));
     }
 
     @Test

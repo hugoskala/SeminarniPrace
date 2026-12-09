@@ -17,14 +17,14 @@
   {
     "id": "atlantis",
     "name": "Atlantis",
-    "description": "Nekonečný tichý oceán pod šedou oblohou. Z klidné hladiny trčí rozlomená příď staré zásobovací lodi Kormorán z předchozí výpravy, zatímco zbytek trupu mizí šikmo pod vodou, kde skener hlásí neporušený Kvantový kondenzátor. Pokud se k němu chceš dostat, nezbude ti než se do zatopeného vraku ponořit ('ponor').",
+    "description": "Pod olověnou oblohou se do všech stran rozprostírá nekonečný, tichý oceán.\nZ temné hladiny trčí jen rozlomená příď zásobovací lodi Kormorán z minulé výpravy,\nzatímco zbytek trupu mizí šikmo pod vodou.\n\nSkener hlásí neporušený Kvantový kondenzátor hluboko v zatopené strojovně.\nChceš-li se k němu dostat, budeš se muset ponořit do vraku ('ponor').",
     "planet": true,
     "requiresProtection": false,
     "initialItemIds": ["kvantovy_kondenzator"],
     "npcIds": [],
     "inspectables": {
       "prid": "Na rezavém plášti přídě někdo z posádky Kormoránu vyryl nouzové schéma zatopených chodeb ke strojovně. Část rytiny ale zničila koroze - přečteš jen: vlevo -> vpravo -> [nečitelné] -> vlevo -> [nečitelné].",
-      "vrak": "Zásobovací loď Kormorán se při nouzovém přistání rozlomila. Chodby pod hladinou jsou zatopené a tvá nouzová kyslíková bomba ze skafandru vystačí jen na jeden ponor — při návratu na hladinu ji ale vždy doplníš. Před ponorem se vyplatí prohlédnout příď."
+      "vrak": "Rozlomený trup lodi Kormorán je zatopený a s malou zásobou kyslíku z hloubky nevyplaveš.\nNež se ponoříš, vyplatí se nejprve prohlédnout vyčnívající příď."
     },
     "aliases": ["atlantis", "vodni planeta"]
   },

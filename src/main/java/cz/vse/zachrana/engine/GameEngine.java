@@ -34,8 +34,14 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Scanner;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class GameEngine {
+
+    public static final int DEFAULT_LINE_WIDTH = 84;
+
+    private static final Pattern LIST_PREFIX_PATTERN = Pattern.compile("^(\\s*(?:-|\\d+\\))\\s+)");
 
     private static final Set<String> PUZZLE_DIRECT_ACTIONS = Set.of(
             "zadej", "mackni", "stiskni", "vlevo", "vpravo", "doleva", "doprava",
@@ -121,7 +127,7 @@ public class GameEngine {
             String line = scanner.nextLine();
             String output = processLine(line);
             if (!output.isEmpty()) {
-                out.println(output);
+                out.println(wrapText(output, DEFAULT_LINE_WIDTH));
             }
         }
 
@@ -220,9 +226,77 @@ public class GameEngine {
 
         Optional<Location> startLoc = world.getLocation(state.getCurrentLocationId());
         if (startLoc.isPresent()) {
-            out.println(InspectCommand.formatLocationOverview(world, startLoc.get(), state));
+            out.println(wrapText(InspectCommand.formatLocationOverview(world, startLoc.get(), state), DEFAULT_LINE_WIDTH));
         }
         out.println("\n(Přehled příkazů kdykoliv zobrazíš přes 'napoveda', stav lodi přes 'stav'.)");
+    }
+
+    // Zalomí dlouhé řádky podle slov pro čitelný výpis v terminálu, se zachováním odstavců a odsazení
+    public static String wrapText(String text, int maxWidth) {
+        if (text == null || text.isEmpty() || maxWidth <= 0) {
+            return text == null ? "" : text;
+        }
+        String[] lines = text.split("\n", -1);
+        StringBuilder result = new StringBuilder(text.length() + 32);
+        for (int i = 0; i < lines.length; i++) {
+            if (i > 0) {
+                result.append('\n');
+            }
+            result.append(wrapSingleLine(lines[i], maxWidth));
+        }
+        return result.toString();
+    }
+
+    private static String wrapSingleLine(String line, int maxWidth) {
+        if (line.length() <= maxWidth) {
+            return line;
+        }
+
+        String prefix = extractLinePrefix(line, maxWidth);
+        String continuationIndent = " ".repeat(prefix.length());
+        String body = line.substring(prefix.length());
+        String[] words = body.split(" ");
+
+        StringBuilder out = new StringBuilder();
+        StringBuilder current = new StringBuilder(prefix);
+        boolean hasWordOnLine = false;
+
+        for (String word : words) {
+            if (word.isEmpty()) {
+                continue;
+            }
+            if (!hasWordOnLine) {
+                current.append(word);
+                hasWordOnLine = true;
+            } else if (current.length() + 1 + word.length() <= maxWidth) {
+                current.append(' ').append(word);
+            } else {
+                out.append(current).append('\n');
+                current.setLength(0);
+                current.append(continuationIndent).append(word);
+            }
+        }
+        out.append(current);
+        return out.toString();
+    }
+
+    private static String extractLinePrefix(String line, int maxWidth) {
+        int maxPrefixLen = Math.max(0, maxWidth - 20);
+        if (line.startsWith("  ")) {
+            int dashIdx = line.indexOf(" - ");
+            if (dashIdx >= 2 && dashIdx + 3 <= maxPrefixLen) {
+                return line.substring(0, dashIdx + 3);
+            }
+        }
+        Matcher matcher = LIST_PREFIX_PATTERN.matcher(line);
+        if (matcher.find() && matcher.end(1) <= maxPrefixLen) {
+            return matcher.group(1);
+        }
+        int indent = 0;
+        while (indent < line.length() && line.charAt(indent) == ' ') {
+            indent++;
+        }
+        return indent <= maxPrefixLen ? line.substring(0, indent) : "";
     }
 
     private void printEnding(PrintStream out) {
