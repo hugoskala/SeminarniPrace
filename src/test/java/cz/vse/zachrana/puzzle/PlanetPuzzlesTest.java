@@ -1,0 +1,193 @@
+package cz.vse.zachrana.puzzle;
+
+import cz.vse.zachrana.model.GameState;
+import cz.vse.zachrana.model.GameStatus;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class PlanetPuzzlesTest {
+
+    private GameState at(String planetId) {
+        GameState state = new GameState();
+        state.setCurrentLocationId(planetId);
+        return state;
+    }
+
+    // ---------- Atlantlis ----------
+
+    @Test
+    void atlantlisCorrectRouteSolves() {
+        AtlantlisDivePuzzle puzzle = new AtlantlisDivePuzzle();
+        GameState state = at("atlantlis");
+        puzzle.handleAction("prohledni", "pride", state);
+        assertTrue(state.hasFlag("atlantlis_schema_read"));
+        puzzle.handleAction("ponor", "", state);
+        for (String dir : new String[]{"vlevo", "vpravo", "vpravo", "vlevo", "vpravo"}) {
+            puzzle.handleAction(dir, "", state);
+        }
+        assertTrue(puzzle.isSolved(state));
+        assertEquals(GameState.MAX_OXYGEN, state.getOxygen());
+    }
+
+    @Test
+    void atlantlisMistakeCostsOxygenAndRestartsDive() {
+        AtlantlisDivePuzzle puzzle = new AtlantlisDivePuzzle();
+        GameState state = at("atlantlis");
+        puzzle.handleAction("ponor", "", state);
+        puzzle.handleAction("vlevo", "", state);
+        puzzle.handleAction("vlevo", "", state); // chyba
+        assertEquals(GameState.MAX_OXYGEN - 1, state.getOxygen());
+        assertFalse(puzzle.isSolved(state));
+        assertEquals(GameStatus.RUNNING, state.getStatus());
+    }
+
+    @Test
+    void atlantlisOutOfOxygenKills() {
+        AtlantlisDivePuzzle puzzle = new AtlantlisDivePuzzle();
+        GameState state = at("atlantlis");
+        puzzle.handleAction("ponor", "", state);
+        for (int i = 0; i < GameState.MAX_OXYGEN; i++) {
+            puzzle.handleAction("vpravo", "", state); // první krok je vlevo
+        }
+        assertEquals(0, state.getOxygen());
+        assertEquals(GameStatus.DEFEAT_DEAD, state.getStatus());
+    }
+
+    @Test
+    void atlantlisChoiceWithoutDiveDoesNothing() {
+        AtlantlisDivePuzzle puzzle = new AtlantlisDivePuzzle();
+        GameState state = at("atlantlis");
+        puzzle.handleAction("vlevo", "", state);
+        assertEquals(GameState.MAX_OXYGEN, state.getOxygen());
+    }
+
+    // ---------- Amazon ----------
+
+    @Test
+    void amazonLandingCapturesAndCorrectMedicineCures() {
+        AmazonVirusPuzzle puzzle = new AmazonVirusPuzzle();
+        GameState state = at("amazon");
+        puzzle.handleAction("pristani", "", state);
+        assertTrue(state.hasFlag("amazon_captured"));
+        puzzle.handleAction("mluv", "Náčelnice", state);
+        puzzle.handleAction("mluv", "bojovnice", state);
+        puzzle.handleAction("mluv", "léčitelka", state);
+        assertTrue(state.hasFlag("amazon_talked_nacelnice"));
+        assertTrue(state.hasFlag("amazon_talked_bojovnice"));
+        assertTrue(state.hasFlag("amazon_talked_lecitelka"));
+        puzzle.handleAction("pouzij", "bylinny_extrakt", state);
+        assertTrue(puzzle.isSolved(state));
+    }
+
+    @Test
+    void amazonWrongMedicineDoesNotCure() {
+        AmazonVirusPuzzle puzzle = new AmazonVirusPuzzle();
+        GameState state = at("amazon");
+        puzzle.handleAction("pristani", "", state);
+        puzzle.handleAction("mluv", "lecitelka", state);
+        puzzle.handleAction("pouzij", "ohnivy_odvar", state);
+        puzzle.handleAction("pouzij", "stribrna_mast", state);
+        assertFalse(puzzle.isSolved(state));
+        assertFalse(state.hasFlag("amazon_cured"));
+    }
+
+    @Test
+    void amazonMedicineRequiresHealerConversation() {
+        AmazonVirusPuzzle puzzle = new AmazonVirusPuzzle();
+        GameState state = at("amazon");
+        puzzle.handleAction("pristani", "", state);
+        puzzle.handleAction("pouzij", "bylinny_extrakt", state);
+        assertFalse(puzzle.isSolved(state));
+    }
+
+    // ---------- Pyros ----------
+
+    @Test
+    void pyrosCorrectCodeDivertsDrone() {
+        PyrosDronePuzzle puzzle = new PyrosDronePuzzle();
+        GameState state = at("pyros");
+        puzzle.handleAction("mluv", "Jarmila", state);
+        puzzle.handleAction("prohledni", "čidlo", state);
+        assertTrue(state.hasFlag("pyros_sensor_checked"));
+        puzzle.handleAction("zadej", "4721", state);
+        assertTrue(puzzle.isSolved(state));
+    }
+
+    @Test
+    void pyrosWrongCodeKeepsDroneActive() {
+        PyrosDronePuzzle puzzle = new PyrosDronePuzzle();
+        GameState state = at("pyros");
+        puzzle.handleAction("zadej", "0000", state);
+        puzzle.handleAction("zadej", "abc", state);
+        assertFalse(puzzle.isSolved(state));
+        assertEquals(GameStatus.RUNNING, state.getStatus());
+    }
+
+    // ---------- Cryonis ----------
+
+    @Test
+    void cryonisCorrectOrderOpensDoor() {
+        CryonisTemplePuzzle puzzle = new CryonisTemplePuzzle();
+        GameState state = at("cryonis");
+        puzzle.handleAction("mluv", "Nix", state);
+        assertTrue(state.hasFlag("cryonis_hint_given"));
+        for (String plate : new String[]{"měsíc", "slunce", "hvězda", "kometa"}) {
+            puzzle.handleAction("mackni", plate, state);
+        }
+        assertTrue(puzzle.isSolved(state));
+    }
+
+    @Test
+    void cryonisWrongPlateResetsProgress() {
+        CryonisTemplePuzzle puzzle = new CryonisTemplePuzzle();
+        GameState state = at("cryonis");
+        puzzle.handleAction("mackni", "mesic", state);
+        puzzle.handleAction("mackni", "kometa", state); // chyba -> reset
+        puzzle.handleAction("mackni", "slunce", state); // už není správné
+        puzzle.handleAction("mackni", "hvezda", state);
+        puzzle.handleAction("mackni", "kometa", state);
+        assertFalse(puzzle.isSolved(state));
+    }
+
+    // ---------- Brrakis ----------
+
+    @Test
+    void brrakisWithoutSandwalkIsDeadly() {
+        BrrakisDesertPuzzle puzzle = new BrrakisDesertPuzzle();
+        GameState state = at("brrakis");
+        puzzle.handleAction("prejdi", "pisek", state);
+        assertEquals(GameStatus.DEFEAT_DEAD, state.getStatus());
+        assertFalse(puzzle.isSolved(state));
+    }
+
+    @Test
+    void brrakisWithSandwalkReachesWreck() {
+        BrrakisDesertPuzzle puzzle = new BrrakisDesertPuzzle();
+        GameState state = at("brrakis");
+        puzzle.handleAction("mluv", "Spargar", state);
+        assertTrue(state.isHasSandwalk());
+        puzzle.handleAction("prejdi", "písek", state);
+        assertTrue(puzzle.isSolved(state));
+        assertEquals(GameStatus.RUNNING, state.getStatus());
+    }
+
+    // ---------- Obecné ----------
+
+    @Test
+    void actionOnWrongPlanetIsIgnored() {
+        PyrosDronePuzzle puzzle = new PyrosDronePuzzle();
+        GameState state = at("lodni_mustek");
+        puzzle.handleAction("zadej", "4721", state);
+        assertFalse(puzzle.isSolved(state));
+    }
+
+    @Test
+    void registryContainsAllFivePlanets() {
+        PuzzleRegistry registry = PuzzleRegistry.createDefault();
+        for (String id : new String[]{"atlantlis", "amazon", "pyros", "cryonis", "brrakis"}) {
+            assertTrue(registry.find(id).isPresent(), id);
+        }
+        assertTrue(registry.find("lodni_mustek").isEmpty());
+    }
+}
