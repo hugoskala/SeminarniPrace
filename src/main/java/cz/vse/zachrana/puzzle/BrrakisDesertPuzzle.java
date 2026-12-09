@@ -45,7 +45,7 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
                     return "Domorodec Spargar: Viděl jsem ten váš tanker padat z nebe. Přeživší se rozběhli přes duny ke skalám, "
                             + "jenže pravidelný dusot bot přivolá červy během pár vteřin.\n"
                             + "Spargar ti na kraji písku ukazuje lámavý, klouzavý krok bez pravidelného rytmu - naučil ses písečnou chůzi! "
-                            + "Teď už můžeš bezpečně přejít přes písek k tankeru.";
+                            + "Teď už se přes písek k tankeru dostaneš bezpečně - vyraz příkazem 'jdi vrak'.";
                 }
                 return "S kým chceš mluvit? (spargar)";
             case "prozkoumat":
@@ -59,7 +59,7 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
                 }
                 return "Písek mezi skalami a tankerem se občas zachvěje, jako by pod ním plavalo něco obrovského. "
                         + (state.isHasSandwalk()
-                        ? "S písečnou chůzí od Spargara už přes něj dokážeš bezpečně přejít."
+                        ? "S písečnou chůzí od Spargara už přes něj dokážeš bezpečně přejít - vyraz příkazem 'jdi vrak'."
                         : "Vkročit tam bez přípravy by znamenalo jistou smrt - raději se nejdřív poraď se Spargarem.");
             case "prejdi":
             case "jdi":

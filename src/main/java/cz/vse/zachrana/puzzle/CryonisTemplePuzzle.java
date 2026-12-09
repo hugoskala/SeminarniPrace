@@ -76,7 +76,7 @@ public class CryonisTemplePuzzle extends AbstractPlanetPuzzle {
                     }
                     state.addFlag(FLAG_HINT_GIVEN);
                     return "Kamenný golem Nix pomalu pozvedl hlavu a zaduněl:\n\"" + RIDDLE + "\"\n"
-                            + "Na stěně vedle dveří vidíš čtyři pohyblivé kamenné desky: měsíc, slunce, hvězda a kometa.";
+                            + "Na stěně vedle dveří jsou zasazené čtyři pohyblivé kamenné desky - měsíc, slunce, hvězda a kometa ('stiskni <deska>').";
                 }
                 return "S kým chceš mluvit? (nix)";
             case "mackni":

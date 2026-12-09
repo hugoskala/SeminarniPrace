@@ -75,7 +75,7 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
                 state.setOxygen(GameState.MAX_OXYGEN);
                 return "Zapnul jsi nouzovou kyslíkovou bombu a ponořil ses do zatopeného trupu lodi Kormorán (kyslík: "
                         + state.getOxygen() + "/" + GameState.MAX_OXYGEN + ").\n"
-                        + "Před tebou se chodba dělí na dvě větve: vlevo a vpravo.";
+                        + "Před tebou se chodba větví - vyber směr 'vlevo' nebo 'vpravo', také můžeš vyplavat na hladinu ('vyplav').";
             case "vyplav":
                 if (!diving) {
                     return "Nejsi pod vodou, stojíš u hladiny vedle přídě vraku.";
@@ -164,7 +164,7 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
                 return "Vplul jsi do zatopené strojovny Kormoránu! V nouzovém lůžku jsi našel neporušený Kvantový kondenzátor, "
                         + "uvolnil ho a vyplaval s ním zpět na hladinu (přidán do inventáře).";
             }
-            return desc + " (úsek " + step + "/" + ROUTE.length() + "). Před tebou jsou další dvě odbočky: vlevo a vpravo.";
+            return desc + " (úsek " + step + "/" + ROUTE.length() + "). Před tebou se chodba znovu větví - pokračuj 'vlevo' nebo 'vpravo'.";
         }
         int oxygen = Math.max(0, state.getOxygen() - 1);
         state.setOxygen(oxygen);

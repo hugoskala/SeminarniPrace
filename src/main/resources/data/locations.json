@@ -17,7 +17,7 @@
   {
     "id": "atlantis",
     "name": "Atlantis",
-    "description": "Nekonečný tichý oceán pod šedou oblohou. Z klidné hladiny trčí rozlomená příď staré zásobovací lodi Kormorán z předchozí výpravy. Zbytek trupu mizí šikmo pod vodou, kde skener hlásí neporušený Kvantový kondenzátor.",
+    "description": "Nekonečný tichý oceán pod šedou oblohou. Z klidné hladiny trčí rozlomená příď staré zásobovací lodi Kormorán z předchozí výpravy, zatímco zbytek trupu mizí šikmo pod vodou, kde skener hlásí neporušený Kvantový kondenzátor. Pokud se k němu chceš dostat, nezbude ti než se do zatopeného vraku ponořit ('ponor').",
     "planet": true,
     "requiresProtection": false,
     "initialItemIds": ["kvantovy_kondenzator"],
@@ -67,7 +67,7 @@
     "npcIds": ["nix"],
     "inspectables": {
       "chram": "Vstup do vnitřní svatyně s Tepelným regulátorem uzavírají těžké kamenné dveře. U vchodu stojí nehybný kamenný golem Nix a do stěny jsou zasazené čtyři pohyblivé desky.",
-      "desky": "Čtyři kamenné desky nesou rytiny nebeských těles: měsíc, slunce, hvězda a kometa. Správné pořadí jejich stisknutí zná strážce chrámu Nix.",
+      "desky": "Čtyři pohyblivé kamenné desky nesou rytiny nebeských těles: měsíc, slunce, hvězda a kometa ('stiskni <deska>'). Správné pořadí zná strážce chrámu Nix.",
       "symboly": "Reliéfy na stěnách zachycují cizí lodě přitahované k planetě gravitačním majákem a čtveřici nebeských znamení, která otevírají cestu k srdci chrámového chlazení."
     },
     "aliases": ["cryonis", "ledova planeta"]

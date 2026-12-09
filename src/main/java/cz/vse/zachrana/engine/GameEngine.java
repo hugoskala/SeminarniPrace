@@ -229,7 +229,9 @@ public class GameEngine {
         out.println();
         switch (state.getStatus()) {
             case VICTORY:
-                out.println("Vítězství! Dokázal jsi opravit loď a uniknout z neznámé soustavy.");
+                out.println("============================================================");
+                out.println("  VÍTĚZSTVÍ! Opravil jsi loď a unikl z neznámé soustavy.");
+                out.println("============================================================");
                 break;
             case DEFEAT_DEAD:
                 out.println("Konec hry: Tvůj průzkum neznámé soustavy skončil smrtí.");

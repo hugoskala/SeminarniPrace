@@ -49,10 +49,13 @@ public class EscapeCommand implements Command {
 
         state.consumeFuel(1);
         state.setStatus(GameStatus.VICTORY);
-        sb.append("Zadáváš únikový vektor mimo dosah gravitační anomálie na Cryonisu a spouštíš opravený superpohon.\n")
-                .append("Hvězdy za průzorem se protáhly do světelných čar. Ještě před skokem do hyperprostoru odvysílal ")
-                .append("lodní vysílač nouzové souřadnice inženýrky Jarmily k nejbližší záchranné hlídce.\n")
-                .append("Unikl jsi z neznámé soustavy!");
+        sb.append("Zadáváš únikový vektor mimo dosah gravitačního majáku na Cryonisu a posouváš páku superpohonu na maximum.\n")
+                .append("Trup lodi se zachvěje, reaktor zaburácí a za průzorem se postupně vzdaluje pět světů, které se tě pokusily ")
+                .append("pohltit - tichý oceán Atlantis s vrakem Kormoránu, pralesní osada Amazonek, které jsi zachránil život, ")
+                .append("sopečná stanice na Pyrosu, ledový chrám na Cryonisu i rozpálené duny Brrakisu.\n\n")
+                .append("Ještě než loď skočí do hyperprostoru, palubní vysílač zachytí první signál ze zmapovaného vesmíru ")
+                .append("a okamžitě předá nouzové souřadnice inženýrky Jarmily nejbližší záchranné hlídce.\n\n")
+                .append("Hvězdy se protáhnou do zářivých světelných čar a neznámá soustava mizí v záblesku za zádí. Míříš domů.");
         return sb.toString();
     }
 }
