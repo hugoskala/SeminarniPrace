@@ -6,7 +6,7 @@ import cz.vse.zachrana.model.GameState;
 import cz.vse.zachrana.model.Location;
 import cz.vse.zachrana.model.WorldDefinition;
 import cz.vse.zachrana.puzzle.AmazonVirusPuzzle;
-import cz.vse.zachrana.puzzle.AtlantlisDivePuzzle;
+import cz.vse.zachrana.puzzle.AtlantisDivePuzzle;
 import cz.vse.zachrana.puzzle.PlanetPuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
 
@@ -42,7 +42,7 @@ public class FlyCommand implements Command {
     public String execute(String[] args, GameState state) {
         String targetQuery = CommandParser.joinArgs(args);
         if (targetQuery.isEmpty()) {
-            return "Kam chcete letět? Použijte například: let atlantlis nebo let mustek.";
+            return "Kam chcete letět? Použijte například: let atlantis nebo let mustek.";
         }
 
         Optional<Location> targetOpt = resolveLocation(targetQuery);
@@ -63,8 +63,8 @@ public class FlyCommand implements Command {
                     && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)) {
                 return "Kmen Amazonek vás drží v zajetí. Nejprve musíte vyléčit nákazu, než vás pustí zpět na loď.";
             }
-            if (AtlantlisDivePuzzle.PLANET_ID.equals(currentId)) {
-                puzzles.find(AtlantlisDivePuzzle.PLANET_ID)
+            if (AtlantisDivePuzzle.PLANET_ID.equals(currentId)) {
+                puzzles.find(AtlantisDivePuzzle.PLANET_ID)
                         .ifPresent(puzzle -> puzzle.handleAction("vyplav", "", state));
             }
             state.setCurrentLocationId(GameState.START_LOCATION_ID);
@@ -115,7 +115,7 @@ public class FlyCommand implements Command {
         }
         String normalized = TextNormalizer.normalize(query);
         if ("atlantis".equals(normalized)) {
-            return world.getLocation("atlantlis");
+            return world.getLocation("atlantis");
         }
         return Optional.empty();
     }

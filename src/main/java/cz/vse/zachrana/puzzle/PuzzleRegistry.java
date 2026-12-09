@@ -13,7 +13,7 @@ public class PuzzleRegistry {
     // Registr se všemi pěti hádankami
     public static PuzzleRegistry createDefault() {
         PuzzleRegistry registry = new PuzzleRegistry();
-        registry.register(new AtlantlisDivePuzzle());
+        registry.register(new AtlantisDivePuzzle());
         registry.register(new AmazonVirusPuzzle());
         registry.register(new PyrosDronePuzzle());
         registry.register(new CryonisTemplePuzzle());

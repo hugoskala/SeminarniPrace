@@ -7,7 +7,7 @@ import cz.vse.zachrana.model.Item;
 import cz.vse.zachrana.model.Location;
 import cz.vse.zachrana.model.Npc;
 import cz.vse.zachrana.model.WorldDefinition;
-import cz.vse.zachrana.puzzle.AtlantlisDivePuzzle;
+import cz.vse.zachrana.puzzle.AtlantisDivePuzzle;
 import cz.vse.zachrana.puzzle.BrrakisDesertPuzzle;
 import cz.vse.zachrana.puzzle.PyrosDronePuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
@@ -89,7 +89,7 @@ public class InspectCommand implements Command {
 
     private String tryPuzzleInspect(String locationId, String target, GameState state) {
         String norm = TextNormalizer.normalize(target);
-        if (AtlantlisDivePuzzle.PLANET_ID.equals(locationId)
+        if (AtlantisDivePuzzle.PLANET_ID.equals(locationId)
                 && (norm.contains("prid") || norm.contains("lod") || norm.contains("vrak") || norm.contains("schema"))) {
             String puzzleTarget = norm.contains("prid") ? "pride" : norm;
             return puzzles.find(locationId)

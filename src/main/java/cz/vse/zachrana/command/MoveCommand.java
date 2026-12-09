@@ -2,7 +2,7 @@ package cz.vse.zachrana.command;
 
 import cz.vse.zachrana.engine.CommandParser;
 import cz.vse.zachrana.model.GameState;
-import cz.vse.zachrana.puzzle.AtlantlisDivePuzzle;
+import cz.vse.zachrana.puzzle.AtlantisDivePuzzle;
 import cz.vse.zachrana.puzzle.BrrakisDesertPuzzle;
 import cz.vse.zachrana.puzzle.PlanetPuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
@@ -41,7 +41,7 @@ public class MoveCommand implements Command {
         }
 
         String locationId = state.getCurrentLocationId();
-        if (AtlantlisDivePuzzle.PLANET_ID.equals(locationId)
+        if (AtlantisDivePuzzle.PLANET_ID.equals(locationId)
                 || BrrakisDesertPuzzle.PLANET_ID.equals(locationId)) {
             Optional<PlanetPuzzle> puzzleOpt = puzzles.find(locationId);
             if (puzzleOpt.isPresent()) {
