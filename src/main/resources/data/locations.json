@@ -85,7 +85,7 @@
   {
     "id": "brrakis",
     "name": "Brrakis",
-    "description": "Rozpálená poušť s teplotou vysoko přes 50 °C. Přistál jsi na pevném skalnatém výběžku nad mořem jemného písku. V dálce za dunami ční z písku vrak zříceného palivového tankeru, ale pod povrchem pouště jsou cítit hluboké otřesy.",
+    "description": "Žár na povrchu je tak ohromný, že je cítit i skrz skafandr.\nZe skalnatého výběžku hledíš na nekonečné duny.\nV dálce z písku trčí vrak tankeru a pod nohama se ozývá hluboké dunění.\nNa skalách poblíž stojí domorodec, který ti možná poradí, jak duny překonat.",
     "planet": true,
     "requiresProtection": true,
     "hazardDeathMessage": "Extrémní pouštní vedro na planetě Brrakis tě bez Termoizolačního pláště zabilo.",
