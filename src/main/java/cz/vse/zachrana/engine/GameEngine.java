@@ -9,14 +9,18 @@ import cz.vse.zachrana.command.FlyCommand;
 import cz.vse.zachrana.command.HelpCommand;
 import cz.vse.zachrana.command.InspectCommand;
 import cz.vse.zachrana.command.InventoryCommand;
+import cz.vse.zachrana.command.LoadCommand;
 import cz.vse.zachrana.command.MapCommand;
 import cz.vse.zachrana.command.MoveCommand;
 import cz.vse.zachrana.command.QuestsCommand;
 import cz.vse.zachrana.command.RepairCommand;
+import cz.vse.zachrana.command.SaveCommand;
 import cz.vse.zachrana.command.StatusCommand;
 import cz.vse.zachrana.command.TakeCommand;
 import cz.vse.zachrana.command.TalkCommand;
 import cz.vse.zachrana.command.UseCommand;
+import cz.vse.zachrana.io.GameStorage;
+import cz.vse.zachrana.io.JsonSaveManager;
 import cz.vse.zachrana.model.GameState;
 import cz.vse.zachrana.model.GameStatus;
 import cz.vse.zachrana.model.ItemType;
@@ -41,6 +45,7 @@ public class GameEngine {
     private final WorldDefinition world;
     private final PuzzleRegistry puzzles;
     private final GameState state;
+    private final GameStorage storage;
     private final CommandParser parser = new CommandParser();
     private final Map<String, Command> commands = new LinkedHashMap<>();
 
@@ -49,9 +54,14 @@ public class GameEngine {
     }
 
     public GameEngine(WorldDefinition world, PuzzleRegistry puzzles, GameState state) {
+        this(world, puzzles, state, new JsonSaveManager(world));
+    }
+
+    public GameEngine(WorldDefinition world, PuzzleRegistry puzzles, GameState state, GameStorage storage) {
         this.world = world;
         this.puzzles = puzzles;
         this.state = state;
+        this.storage = storage;
         registerDefaultCommands();
     }
 
@@ -72,6 +82,8 @@ public class GameEngine {
         registerCommand(new QuestsCommand(world));
         registerCommand(new RepairCommand());
         registerCommand(new EscapeCommand());
+        registerCommand(new SaveCommand(storage));
+        registerCommand(new LoadCommand(storage));
         registerCommand(new ExitCommand());
     }
 
