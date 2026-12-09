@@ -10,12 +10,9 @@ import java.util.List;
 public class Npc extends GameEntity {
 
     private final String locationId;
-    private final String role;
     private final String greeting;
-    private final String hint;
     private final String solvedDialogue;
     private final String solvedFlag;
-    private final String grantsFlag;
     private final boolean hostile;
     private final List<String> aliases;
 
@@ -25,23 +22,17 @@ public class Npc extends GameEntity {
             @JsonProperty("name") String name,
             @JsonProperty("description") String description,
             @JsonProperty("locationId") String locationId,
-            @JsonProperty("role") String role,
             @JsonProperty("greeting") String greeting,
-            @JsonProperty("hint") String hint,
             @JsonProperty("solvedDialogue") String solvedDialogue,
             @JsonProperty("solvedFlag") String solvedFlag,
-            @JsonProperty("grantsFlag") String grantsFlag,
             @JsonProperty("hostile") boolean hostile,
             @JsonProperty("aliases") List<String> aliases
     ) {
         super(id, name, description);
         this.locationId = locationId != null ? locationId : "";
-        this.role = role != null ? role : "";
         this.greeting = greeting != null ? greeting : "";
-        this.hint = hint != null ? hint : "";
         this.solvedDialogue = solvedDialogue != null ? solvedDialogue : "";
         this.solvedFlag = solvedFlag;
-        this.grantsFlag = grantsFlag;
         this.hostile = hostile;
         this.aliases = aliases != null ? List.copyOf(aliases) : List.of();
     }
@@ -50,36 +41,8 @@ public class Npc extends GameEntity {
         return locationId;
     }
 
-    public String getRole() {
-        return role;
-    }
-
-    public String getGreeting() {
-        return greeting;
-    }
-
-    public String getHint() {
-        return hint;
-    }
-
-    public String getSolvedDialogue() {
-        return solvedDialogue;
-    }
-
-    public String getSolvedFlag() {
-        return solvedFlag;
-    }
-
-    public String getGrantsFlag() {
-        return grantsFlag;
-    }
-
     public boolean isHostile() {
         return hostile;
-    }
-
-    public List<String> getAliases() {
-        return aliases;
     }
 
     // Podle stavu hry vybere běžnou repliku nebo text po vyřešení úkolu

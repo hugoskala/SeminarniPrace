@@ -16,8 +16,6 @@ class InventoryTest {
                 "Kvantový kondenzátor",
                 "Součástka superpohonu",
                 ItemType.DRIVE_PART,
-                true,
-                "lodni_mustek",
                 0,
                 List.of("kondenzator")
         );
@@ -41,8 +39,6 @@ class InventoryTest {
                 "Termoizolační plášť",
                 "Ochrana před teplem a mrazem",
                 ItemType.PROTECTION,
-                false,
-                null,
                 0,
                 List.of("plast", "termoizolacni plast")
         );
@@ -60,9 +56,9 @@ class InventoryTest {
         assertFalse(inventory.hasProtection());
         assertEquals(0, inventory.countDriveParts());
 
-        inventory.addItem(new Item("jadro", "Jádro", "", ItemType.DRIVE_PART, true, "lodni_mustek", 0, List.of()));
-        inventory.addItem(new Item("tepelny_regulator", "Tepelný regulátor", "", ItemType.DRIVE_PART, true, "lodni_mustek", 0, List.of()));
-        inventory.addItem(new Item("termoizolacni_plast", "Termoizolační plášť", "", ItemType.PROTECTION, false, null, 0, List.of()));
+        inventory.addItem(new Item("jadro", "Jádro", "", ItemType.DRIVE_PART, 0, List.of()));
+        inventory.addItem(new Item("tepelny_regulator", "Tepelný regulátor", "", ItemType.DRIVE_PART, 0, List.of()));
+        inventory.addItem(new Item("termoizolacni_plast", "Termoizolační plášť", "", ItemType.PROTECTION, 0, List.of()));
 
         assertEquals(2, inventory.countDriveParts());
         assertTrue(inventory.hasProtection());

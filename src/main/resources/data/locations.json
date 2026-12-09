@@ -5,8 +5,6 @@
     "description": "Stojíš na můstku své poškozené průzkumné lodě. Tlumeně tu bliká nouzové osvětlení, na hlavním panelu svítí galaktická mapa soustavy, diagnostika rozbitého superpohonu a ukazatel stavu paliva.",
     "planet": false,
     "requiresProtection": false,
-    "hazardDeathMessage": "",
-    "exits": ["atlantis", "amazon", "pyros", "cryonis", "brrakis"],
     "initialItemIds": [],
     "npcIds": [],
     "inspectables": {
@@ -22,8 +20,6 @@
     "description": "Nekonečný tichý oceán pod šedou oblohou. Z klidné hladiny trčí rozlomená příď staré zásobovací lodi Kormorán z předchozí výpravy. Zbytek trupu mizí šikmo pod vodou, kde skener hlásí neporušený Kvantový kondenzátor.",
     "planet": true,
     "requiresProtection": false,
-    "hazardDeathMessage": "",
-    "exits": ["lodni_mustek"],
     "initialItemIds": ["kvantovy_kondenzator"],
     "npcIds": [],
     "inspectables": {
@@ -38,8 +34,6 @@
     "description": "Neprostupný vlhký prales obklopuje dřevěnou palisádu osady Amazonek. Mezi chýšemi doutnají očistné ohně, ve vzduchu visí těžký pach spor a uprostřed návsi před tebou leží nalezená lidská lékárnička staré výpravy.",
     "planet": true,
     "requiresProtection": false,
-    "hazardDeathMessage": "",
-    "exits": ["lodni_mustek"],
     "initialItemIds": ["termoizolacni_plast"],
     "npcIds": ["nacelnice", "kmenova_lecitelka"],
     "inspectables": {
@@ -54,8 +48,6 @@
     "description": "Rozpukaná čedičová pláň protkaná lávovými proudy. Díky Termoizolačnímu plášti ses dostal dovnitř poničené geotermální stanice, kde v temné hale bliká červené nouzové světlo. Za tlustým sklem pancéřových dveří krytu na tebe klepe živý člověk - inženýrka Jarmila.",
     "planet": true,
     "requiresProtection": true,
-    "hazardDeathMessage": "Extrémní vulkanický žár na planetě Pyros tě bez Termoizolačního pláště okamžitě zabil.",
-    "exits": ["lodni_mustek"],
     "initialItemIds": ["jadro", "palivo_pyros", "opravna_sada"],
     "npcIds": ["jarmila"],
     "inspectables": {
@@ -71,8 +63,6 @@
     "description": "Zmrzlá pláň bičovaná ledovým větrem. Uprostřed zasněžených ruin ční prastarý kamenný chrám neznámé civilizace - právě odsud vycházela gravitační porucha, která stáhla ze směru starou výpravu i tvou loď.",
     "planet": true,
     "requiresProtection": true,
-    "hazardDeathMessage": "Ledový vichr a extrémní mráz na planetě Cryonis tě bez Termoizolačního pláště zahubily.",
-    "exits": ["lodni_mustek"],
     "initialItemIds": ["tepelny_regulator"],
     "npcIds": ["nix"],
     "inspectables": {
@@ -88,8 +78,6 @@
     "description": "Žár na povrchu je tak ohromný, že je cítit i skrz skafandr.\nZe skalnatého výběžku hledíš na nekonečné duny.\nV dálce z písku trčí vrak tankeru a pod nohama se ozývá hluboké dunění.\nNa skalách poblíž stojí domorodec, který ti možná poradí, jak duny překonat.",
     "planet": true,
     "requiresProtection": true,
-    "hazardDeathMessage": "Extrémní pouštní vedro na planetě Brrakis tě bez Termoizolačního pláště zabilo.",
-    "exits": ["lodni_mustek"],
     "initialItemIds": ["fazovy_stabilizator", "palivo_brrakis_1", "palivo_brrakis_2"],
     "npcIds": ["spargar", "poustni_cervi"],
     "inspectables": {

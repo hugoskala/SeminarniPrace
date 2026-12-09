@@ -35,10 +35,6 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
         return state.hasFlag(FLAG_SOLVED);
     }
 
-    public boolean isDiving() {
-        return diving;
-    }
-
     @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {

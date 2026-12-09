@@ -121,9 +121,6 @@ public class HelpCommand implements Command {
                     && !isPuzzleSolved(locationId, state);
             case "ponor", "vyplav" -> AtlantisDivePuzzle.PLANET_ID.equals(locationId)
                     && !isPuzzleSolved(locationId, state);
-            case "vezmi" -> world.getAvailableItemsAt(locationId, state).stream()
-                    .anyMatch(item -> TakeCommand.getItemLockMessage(item.getId(), state) == null);
-            case "poloz" -> !state.getInventory().isEmpty();
             case "pouzij" -> !state.getInventory().isEmpty()
                     || (AmazonVirusPuzzle.PLANET_ID.equals(locationId) && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED));
             case "mluv" -> world.getNpcsAt(locationId).stream().anyMatch(npc -> !npc.isHostile());

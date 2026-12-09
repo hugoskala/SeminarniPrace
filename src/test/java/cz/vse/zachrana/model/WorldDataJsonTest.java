@@ -41,9 +41,6 @@ class WorldDataJsonTest {
         assertEquals(3, totalFuel);
 
         for (Location location : locations) {
-            for (String exitId : location.getExits()) {
-                assertTrue(world.getLocation(exitId).isPresent(), "Neplatný východ: " + exitId);
-            }
             for (String itemId : location.getInitialItemIds()) {
                 assertTrue(world.getItem(itemId).isPresent(), "Neplatný předmět v lokalitě: " + itemId);
             }
@@ -58,9 +55,6 @@ class WorldDataJsonTest {
 
         for (Quest quest : quests) {
             assertTrue(world.getLocation(quest.getLocationId()).isPresent(), "Neplatná lokalita úkolu: " + quest.getId());
-            if (quest.getRewardItemId() != null) {
-                assertTrue(world.getItem(quest.getRewardItemId()).isPresent(), "Neplatná odměna úkolu: " + quest.getId());
-            }
         }
     }
 }

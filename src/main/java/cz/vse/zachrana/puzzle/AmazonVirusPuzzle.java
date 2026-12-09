@@ -18,8 +18,6 @@ public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
     public static final String FLAG_TALKED_HEALER = "amazon_talked_lecitelka";
     public static final String FLAG_CURED = "amazon_cured";
 
-    public static final String CORRECT_MEDICINE = "serum";
-
     public AmazonVirusPuzzle() {
         super(PLANET_ID);
     }

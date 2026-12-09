@@ -2,7 +2,6 @@ package cz.vse.zachrana.engine;
 
 import cz.vse.zachrana.command.Command;
 import cz.vse.zachrana.command.DiveCommand;
-import cz.vse.zachrana.command.DropCommand;
 import cz.vse.zachrana.command.EscapeCommand;
 import cz.vse.zachrana.command.ExitCommand;
 import cz.vse.zachrana.command.FlyCommand;
@@ -16,7 +15,6 @@ import cz.vse.zachrana.command.QuestsCommand;
 import cz.vse.zachrana.command.RepairCommand;
 import cz.vse.zachrana.command.SaveCommand;
 import cz.vse.zachrana.command.StatusCommand;
-import cz.vse.zachrana.command.TakeCommand;
 import cz.vse.zachrana.command.TalkCommand;
 import cz.vse.zachrana.command.UseCommand;
 import cz.vse.zachrana.io.GameStorage;
@@ -76,9 +74,7 @@ public class GameEngine {
         registerCommand(new MoveCommand(puzzles));
         registerCommand(new DiveCommand("ponor", puzzles));
         registerCommand(new DiveCommand("vyplav", puzzles));
-        registerCommand(new TakeCommand(world));
-        registerCommand(new DropCommand());
-        registerCommand(new UseCommand(world, puzzles));
+        registerCommand(new UseCommand(puzzles));
         registerCommand(new InventoryCommand());
         registerCommand(new TalkCommand(world, puzzles));
         registerCommand(new QuestsCommand(world));

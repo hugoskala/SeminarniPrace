@@ -4,8 +4,6 @@
     "name": "Termoizolační plášť",
     "description": "Ochranný plášť z výsadkového skafandru staré výpravy. V inventáři tě automaticky chrání před žárem i mrazem na Pyrosu, Cryonisu a Brrakisu.",
     "type": "PROTECTION",
-    "consumable": false,
-    "targetId": null,
     "fuelAmount": 0,
     "aliases": ["plast", "plaste", "termoizolacni plast"]
   },
@@ -14,8 +12,6 @@
     "name": "Kvantový kondenzátor",
     "description": "Součástka superpohonu vyproštěná ze zatopené strojovny lodi Kormorán na Atlantis.",
     "type": "DRIVE_PART",
-    "consumable": true,
-    "targetId": "lodni_mustek",
     "fuelAmount": 0,
     "aliases": ["kondenzator", "kvantovy kondenzator"]
   },
@@ -24,8 +20,6 @@
     "name": "Jádro",
     "description": "Hlavní energetické jádro superpohonu ze skladu geotermální stanice na Pyrosu.",
     "type": "DRIVE_PART",
-    "consumable": true,
-    "targetId": "lodni_mustek",
     "fuelAmount": 0,
     "aliases": ["jadro", "energeticke jadro"]
   },
@@ -34,8 +28,6 @@
     "name": "Tepelný regulátor",
     "description": "Prastarý chladicí modul kompatibilní se superpohonem, získaný ze svatyně na Cryonisu.",
     "type": "DRIVE_PART",
-    "consumable": true,
-    "targetId": "lodni_mustek",
     "fuelAmount": 0,
     "aliases": ["regulator", "tepelny regulator"]
   },
@@ -44,8 +36,6 @@
     "name": "Fázový stabilizátor",
     "description": "Stabilizační modul hyperpohonu zachráněný z trosek tankeru na planetě Brrakis.",
     "type": "DRIVE_PART",
-    "consumable": true,
-    "targetId": "lodni_mustek",
     "fuelAmount": 0,
     "aliases": ["stabilizator", "fazovy stabilizator"]
   },
@@ -54,8 +44,6 @@
     "name": "Palivo (Pyros)",
     "description": "Kanystr rafinovaného paliva ze skladu na Pyrosu. Doplní 1 jednotku paliva do nádrže.",
     "type": "FUEL",
-    "consumable": true,
-    "targetId": "lodni_mustek",
     "fuelAmount": 1,
     "aliases": ["palivo", "kanystr", "kanystr paliva", "palivo pyros"]
   },
@@ -64,8 +52,6 @@
     "name": "Palivo z tankeru (1)",
     "description": "První přepravní buňka paliva z vraku tankeru na Brrakisu. Doplní 1 jednotku paliva.",
     "type": "FUEL",
-    "consumable": true,
-    "targetId": "lodni_mustek",
     "fuelAmount": 1,
     "aliases": ["palivo", "palivo 1", "nadrz", "palivo z tankeru 1"]
   },
@@ -74,8 +60,6 @@
     "name": "Palivo z tankeru (2)",
     "description": "Druhá přepravní buňka paliva z vraku tankeru na Brrakisu. Doplní 1 jednotku paliva.",
     "type": "FUEL",
-    "consumable": true,
-    "targetId": "lodni_mustek",
     "fuelAmount": 1,
     "aliases": ["palivo", "palivo 2", "nadrz", "palivo z tankeru 2"]
   },
@@ -84,8 +68,6 @@
     "name": "Opravná sada",
     "description": "Kufřík s kalibračním nářadím ze stanice na Pyrosu, který usnadní montáž superpohonu.",
     "type": "REPAIR_KIT",
-    "consumable": true,
-    "targetId": "lodni_mustek",
     "fuelAmount": 0,
     "aliases": ["sada", "sadu", "opravna sada", "opravnou sadu", "naradi"]
   }

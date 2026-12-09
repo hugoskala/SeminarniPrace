@@ -36,15 +36,6 @@ public class Inventory {
         return items.stream().anyMatch(item -> item.getId().equals(itemId));
     }
 
-    public Optional<Item> findById(String itemId) {
-        if (itemId == null) {
-            return Optional.empty();
-        }
-        return items.stream()
-                .filter(item -> item.getId().equals(itemId))
-                .findFirst();
-    }
-
     public Optional<Item> findByName(String query) {
         if (query == null || query.isBlank()) {
             return Optional.empty();

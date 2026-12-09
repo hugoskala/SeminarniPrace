@@ -4,53 +4,41 @@
     "name": "Záchrana na Amazonu",
     "description": "Nákaza v osadě Amazonek zasáhla i tebe. Prozkoumej nalezenou lidskou lékárničku, vyslechni náčelnici i léčitelku a vyvoď jedinou bezpečnou ampuli do bio-rozprašovače.",
     "locationId": "amazon",
-    "completionFlag": "amazon_cured",
-    "hint": "Prohlédni lékárničku ('prozkoumat lekarnicka'), promluv s náčelnicí a léčitelkou a spusť jedinou bezpečnou ampuli ('pouzij kryogel' / 'serum' / 'pyroxin').",
-    "rewardItemId": "termoizolacni_plast"
+    "completionFlag": "amazon_cured"
   },
   {
     "id": "atlantis_ponor",
     "name": "Vrak Kormoránu na Atlantis",
     "description": "Najdi schéma chodeb na vyčnívající přídi lodi, ponoř se do zatopeného trupu a vyzvedni ze strojovny Kvantový kondenzátor.",
     "locationId": "atlantis",
-    "completionFlag": "atlantis_solved",
-    "hint": "Prohlédni příď vraku ('prozkoumat prid'), ponoř se ('ponor') a drž se pěti směrů ze schématu.",
-    "rewardItemId": "kvantovy_kondenzator"
+    "completionFlag": "atlantis_solved"
   },
   {
     "id": "pyros_dron",
     "name": "Záchrana Jarmily na Pyrosu",
     "description": "Promluv s uvězněnou inženýrkou Jarmilou přes interkom, prozkoumej čidlo bouře i displej pancéřových dveří a zadej resetovaný 4místný kód dřív, než dojdou 3 pokusy.",
     "locationId": "pyros",
-    "completionFlag": "pyros_drone_diverted",
-    "hint": "Promluv s Jarmilou ('mluv jarmila'), prozkoumej čidlo ('prozkoumat cidlo') i dveře ('prozkoumat dvere') a zadej kód ('zadej <kód>').",
-    "rewardItemId": "jadro"
+    "completionFlag": "pyros_drone_diverted"
   },
   {
     "id": "cryonis_chram",
     "name": "Chrám nebes na Cryonisu",
     "description": "Vyslechni hádanku kamenného golema Nixe a zatlač čtyři nebeské desky ve správném pořadí pro přístup k Tepelnému regulátoru.",
     "locationId": "cryonis",
-    "completionFlag": "cryonis_door_open",
-    "hint": "Promluv s Nixem a postupně stiskni čtyři desky ('stiskni mesic', 'slunce', 'hvezda', 'kometa').",
-    "rewardItemId": "tepelny_regulator"
+    "completionFlag": "cryonis_door_open"
   },
   {
     "id": "brrakis_pisek",
     "name": "Cesta k tankeru na Brrakisu",
     "description": "Nauč se od poutníka Spargara písečnou chůzi, přejdi přes duny s červy a vyzvedni z vraku tankeru Fázový stabilizátor i palivo.",
     "locationId": "brrakis",
-    "completionFlag": "brrakis_wreck_reached",
-    "hint": "Nejdřív promluv se Spargarem ('mluv spargar') a teprve pak vyraz k tankeru ('jdi vrak').",
-    "rewardItemId": "fazovy_stabilizator"
+    "completionFlag": "brrakis_wreck_reached"
   },
   {
     "id": "oprava_pohonu",
     "name": "Oprava superpohonu a únik",
     "description": "Shromáždi všechny čtyři moduly superpohonu, namontuj je na Lodním můstku a s rezervou paliva odleť ze soustavy.",
     "locationId": "lodni_mustek",
-    "completionFlag": "drive_repaired",
-    "hint": "Na Lodním můstku použij se čtyřmi součástkami příkaz 'oprav' a poté s alespoň 1 palivem 'odlet'.",
-    "rewardItemId": null
+    "completionFlag": "drive_repaired"
   }
 ]

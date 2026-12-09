@@ -10,8 +10,6 @@ import java.util.List;
 public class Item extends GameEntity {
 
     private final ItemType type;
-    private final boolean consumable;
-    private final String targetId;
     private final int fuelAmount;
     private final List<String> aliases;
 
@@ -21,8 +19,6 @@ public class Item extends GameEntity {
             @JsonProperty("name") String name,
             @JsonProperty("description") String description,
             @JsonProperty("type") ItemType type,
-            @JsonProperty("consumable") boolean consumable,
-            @JsonProperty("targetId") String targetId,
             @JsonProperty("fuelAmount") int fuelAmount,
             @JsonProperty("aliases") List<String> aliases
     ) {
@@ -31,8 +27,6 @@ public class Item extends GameEntity {
             throw new IllegalArgumentException("Množství paliva u předmětu nesmí být záporné.");
         }
         this.type = type != null ? type : ItemType.MISC;
-        this.consumable = consumable;
-        this.targetId = targetId;
         this.fuelAmount = fuelAmount;
         this.aliases = aliases != null ? List.copyOf(aliases) : List.of();
     }
@@ -41,20 +35,8 @@ public class Item extends GameEntity {
         return type;
     }
 
-    public boolean isConsumable() {
-        return consumable;
-    }
-
-    public String getTargetId() {
-        return targetId;
-    }
-
     public int getFuelAmount() {
         return fuelAmount;
-    }
-
-    public List<String> getAliases() {
-        return aliases;
     }
 
     // Porovná zadaný název s ID, názvem nebo aliasy bez ohledu na diakritiku

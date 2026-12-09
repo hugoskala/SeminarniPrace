@@ -43,15 +43,19 @@ class PlanetPuzzlesTest {
     }
 
     @Test
-    void atlantisOutOfOxygenKills() {
+    void atlantisOutOfOxygenReturnsToSurfaceAndRefills() {
         AtlantisDivePuzzle puzzle = new AtlantisDivePuzzle();
         GameState state = at("atlantis");
         puzzle.handleAction("ponor", "", state);
+        String lastResponse = "";
         for (int i = 0; i < GameState.MAX_OXYGEN; i++) {
-            puzzle.handleAction("vpravo", "", state); // první krok je vlevo
+            lastResponse = puzzle.handleAction("vpravo", "", state); // první krok je vlevo
         }
-        assertEquals(0, state.getOxygen());
-        assertEquals(GameStatus.DEFEAT_DEAD, state.getStatus());
+        assertTrue(lastResponse.contains("Došel kyslík"));
+        assertEquals(GameState.MAX_OXYGEN, state.getOxygen());
+        assertEquals(GameStatus.RUNNING, state.getStatus());
+        assertFalse(puzzle.isSolved(state));
+        assertTrue(puzzle.handleAction("vlevo", "", state).contains("ponor"));
     }
 
     @Test

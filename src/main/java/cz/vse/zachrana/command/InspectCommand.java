@@ -152,16 +152,6 @@ public class InspectCommand implements Command {
             sb.append("\nLze prozkoumat: ").append(objects);
         }
 
-        List<Item> unlockedItems = world.getAvailableItemsAt(location.getId(), state).stream()
-                .filter(item -> TakeCommand.getItemLockMessage(item.getId(), state) == null)
-                .toList();
-        if (!unlockedItems.isEmpty()) {
-            String itemNames = unlockedItems.stream()
-                    .map(Item::getName)
-                    .collect(Collectors.joining(", "));
-            sb.append("\nK sebrání: ").append(itemNames);
-        }
-
         return sb.toString();
     }
 

@@ -28,34 +28,33 @@ class FlightAndFuelTest {
     @BeforeEach
     void setUp() {
         Location bridge = new Location(
-                "lodni_mustek", "Lodní můstek", "Můstek lodi.", false, false, "",
-                List.of("atlantis", "amazon", "pyros", "cryonis", "brrakis"),
+                "lodni_mustek", "Lodní můstek", "Můstek lodi.", false, false,
                 List.of(), List.of(), Map.of(), List.of("mustek")
         );
         Location atlantis = new Location(
-                "atlantis", "Atlantis", "Vodní planeta.", true, false, "",
-                List.of("lodni_mustek"), List.of(), List.of(), Map.of(), List.of("atlantis")
+                "atlantis", "Atlantis", "Vodní planeta.", true, false,
+                List.of(), List.of(), Map.of(), List.of("atlantis")
         );
         Location amazon = new Location(
-                "amazon", "Amazon", "Pralesní planeta.", true, false, "",
-                List.of("lodni_mustek"), List.of(), List.of(), Map.of(), List.of("amazon")
+                "amazon", "Amazon", "Pralesní planeta.", true, false,
+                List.of(), List.of(), Map.of(), List.of("amazon")
         );
         Location pyros = new Location(
-                "pyros", "Pyros", "Vulkanická planeta.", true, true, "Žár tě zabil.",
-                List.of("lodni_mustek"), List.of(), List.of(), Map.of(), List.of("pyros")
+                "pyros", "Pyros", "Vulkanická planeta.", true, true,
+                List.of(), List.of(), Map.of(), List.of("pyros")
         );
         Location cryonis = new Location(
-                "cryonis", "Cryonis", "Ledová planeta.", true, true, "Mráz tě zabil.",
-                List.of("lodni_mustek"), List.of(), List.of(), Map.of(), List.of("cryonis")
+                "cryonis", "Cryonis", "Ledová planeta.", true, true,
+                List.of(), List.of(), Map.of(), List.of("cryonis")
         );
         Location brrakis = new Location(
-                "brrakis", "Brrakis", "Pouštní planeta.", true, true, "Vedro tě zabilo.",
-                List.of("lodni_mustek"), List.of(), List.of(), Map.of(), List.of("brrakis")
+                "brrakis", "Brrakis", "Pouštní planeta.", true, true,
+                List.of(), List.of(), Map.of(), List.of("brrakis")
         );
 
         protectionCloak = new Item(
                 "termoizolacni_plast", "Termoizolační plášť", "Ochrana před extrémním klimatem.",
-                ItemType.PROTECTION, false, null, 0, List.of("plast")
+                ItemType.PROTECTION, 0, List.of("plast")
         );
 
         world = new WorldDefinition(
@@ -148,16 +147,16 @@ class FlightAndFuelTest {
     @Test
     void lastFuelJumpBlocksPlanetWithoutFuelWhenFuelExistsElsewhere() {
         Location pyrosWithFuel = new Location(
-                "pyros", "Pyros", "Vulkanická planeta.", true, true, "Žár tě zabil.",
-                List.of("lodni_mustek"), List.of("palivo_pyros"), List.of(), Map.of(), List.of("pyros")
+                "pyros", "Pyros", "Vulkanická planeta.", true, true,
+                List.of("palivo_pyros"), List.of(), Map.of(), List.of("pyros")
         );
         Location cryonisNoFuel = new Location(
-                "cryonis", "Cryonis", "Ledová planeta.", true, true, "Mráz tě zabil.",
-                List.of("lodni_mustek"), List.of(), List.of(), Map.of(), List.of("cryonis")
+                "cryonis", "Cryonis", "Ledová planeta.", true, true,
+                List.of(), List.of(), Map.of(), List.of("cryonis")
         );
         Location bridge = world.getLocation("lodni_mustek").orElseThrow();
         Item fuelCanister = new Item(
-                "palivo_pyros", "Palivo (Pyros)", "Kanystr.", ItemType.FUEL, true, "lodni_mustek", 1, List.of("palivo")
+                "palivo_pyros", "Palivo (Pyros)", "Kanystr.", ItemType.FUEL, 1, List.of("palivo")
         );
 
         WorldDefinition richWorld = new WorldDefinition(
@@ -183,7 +182,7 @@ class FlightAndFuelTest {
     @Test
     void flightAutomaticallyRefuelsFromInventoryWhenTankIsEmpty() {
         Item canister = new Item(
-                "palivo_1", "Kanystr paliva", "Doplní palivo.", ItemType.FUEL, true, "lodni_mustek", 1, List.of("palivo")
+                "palivo_1", "Kanystr paliva", "Doplní palivo.", ItemType.FUEL, 1, List.of("palivo")
         );
         state.setFuel(0);
         state.getInventory().addItem(canister);

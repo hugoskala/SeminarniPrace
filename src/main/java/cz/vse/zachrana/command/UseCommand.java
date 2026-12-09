@@ -4,22 +4,18 @@ import cz.vse.zachrana.engine.CommandParser;
 import cz.vse.zachrana.model.GameState;
 import cz.vse.zachrana.model.Item;
 import cz.vse.zachrana.model.ItemType;
-import cz.vse.zachrana.model.WorldDefinition;
 import cz.vse.zachrana.puzzle.AmazonVirusPuzzle;
 import cz.vse.zachrana.puzzle.PlanetPuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 public class UseCommand implements Command {
 
-    private final WorldDefinition world;
     private final PuzzleRegistry puzzles;
 
-    public UseCommand(WorldDefinition world, PuzzleRegistry puzzles) {
-        this.world = world;
+    public UseCommand(PuzzleRegistry puzzles) {
         this.puzzles = puzzles;
     }
 
@@ -72,8 +68,6 @@ public class UseCommand implements Command {
         switch (item.getType()) {
             case FUEL:
                 return useFuel(item, state);
-            case MEDICINE:
-                return useAmazonAmpoule(item.getId(), state);
             case PROTECTION:
                 return "Termoizolační plášť tě chrání automaticky, stačí ho mít u sebe v inventáři.";
             case DRIVE_PART:
@@ -118,16 +112,6 @@ public class UseCommand implements Command {
             return "Tady teď žádnou ampuli použít nejde.";
         }
 
-        String result = amazonPuzzle.get().handleAction("pouzij", target, state);
-
-        if (state.hasFlag(AmazonVirusPuzzle.FLAG_CURED) && !state.getInventory().hasProtection()) {
-            Optional<Item> cloak = world.getItem("termoizolacni_plast");
-            if (cloak.isPresent()) {
-                state.getInventory().addItem(cloak.get());
-                state.markItemCollected(cloak.get().getId());
-            }
-        }
-
-        return result;
+        return amazonPuzzle.get().handleAction("pouzij", target, state);
     }
 }

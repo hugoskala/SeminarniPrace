@@ -8,8 +8,6 @@ public class Quest extends GameEntity {
 
     private final String locationId;
     private final String completionFlag;
-    private final String hint;
-    private final String rewardItemId;
 
     @JsonCreator
     public Quest(
@@ -17,15 +15,11 @@ public class Quest extends GameEntity {
             @JsonProperty("name") String name,
             @JsonProperty("description") String description,
             @JsonProperty("locationId") String locationId,
-            @JsonProperty("completionFlag") String completionFlag,
-            @JsonProperty("hint") String hint,
-            @JsonProperty("rewardItemId") String rewardItemId
+            @JsonProperty("completionFlag") String completionFlag
     ) {
         super(id, name, description);
         this.locationId = locationId != null ? locationId : "";
         this.completionFlag = completionFlag;
-        this.hint = hint != null ? hint : "";
-        this.rewardItemId = rewardItemId;
     }
 
     public String getLocationId() {
@@ -34,14 +28,6 @@ public class Quest extends GameEntity {
 
     public String getCompletionFlag() {
         return completionFlag;
-    }
-
-    public String getHint() {
-        return hint;
-    }
-
-    public String getRewardItemId() {
-        return rewardItemId;
     }
 
     public boolean isCompleted(GameState state) {

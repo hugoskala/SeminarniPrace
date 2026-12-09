@@ -5,7 +5,6 @@ public enum ItemType {
     DRIVE_PART,
     FUEL,
     PROTECTION,
-    MEDICINE,
     REPAIR_KIT,
     MISC
 }

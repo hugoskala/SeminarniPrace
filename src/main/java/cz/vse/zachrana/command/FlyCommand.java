@@ -1,7 +1,6 @@
 package cz.vse.zachrana.command;
 
 import cz.vse.zachrana.engine.CommandParser;
-import cz.vse.zachrana.engine.TextNormalizer;
 import cz.vse.zachrana.model.GameState;
 import cz.vse.zachrana.model.Item;
 import cz.vse.zachrana.model.ItemType;
@@ -65,7 +64,7 @@ public class FlyCommand implements Command {
                 ? rawQuery.replaceFirst("\\s+(potvrdit|hned)$", "").trim()
                 : rawQuery;
 
-        Optional<Location> targetOpt = resolveLocation(targetQuery);
+        Optional<Location> targetOpt = world.findLocationByName(targetQuery);
         if (targetOpt.isEmpty()) {
             return "Neznámý cíl letu '" + targetQuery + "'. Zadej 'mapa' pro přehled planet (nebo 'let mustek' pro návrat na loď).";
         }
@@ -138,16 +137,8 @@ public class FlyCommand implements Command {
         }
 
         List<Item> remainingEssential = world.getAvailableItemsAt(currentId, state).stream()
-                .filter(TakeCommand::isEssentialItem)
+                .filter(FlyCommand::isEssentialItem)
                 .toList();
-        List<Item> unlockedEssential = remainingEssential.stream()
-                .filter(item -> TakeCommand.getItemLockMessage(item.getId(), state) == null)
-                .toList();
-
-        if (!forceLeave && !unlockedEssential.isEmpty()) {
-            String names = unlockedEssential.stream().map(Item::getName).collect(Collectors.joining(", "));
-            return "Pozor, na místě jsi ještě nechal důležité zásoby (" + names + "). Neodlétej s prázdnou.";
-        }
 
         String warnFlag = LEAVE_WARN_PREFIX + currentId;
         if (!forceLeave && !remainingEssential.isEmpty() && !state.hasFlag(warnFlag)) {
@@ -206,15 +197,9 @@ public class FlyCommand implements Command {
                 .anyMatch(item -> item.getType() == ItemType.FUEL);
     }
 
-    private Optional<Location> resolveLocation(String query) {
-        Optional<Location> direct = world.findLocationByName(query);
-        if (direct.isPresent()) {
-            return direct;
-        }
-        String normalized = TextNormalizer.stripPreposition(query);
-        if ("atlantis".equals(normalized)) {
-            return world.getLocation("atlantis");
-        }
-        return Optional.empty();
+    private static boolean isEssentialItem(Item item) {
+        return item.getType() == ItemType.DRIVE_PART
+                || item.getType() == ItemType.FUEL
+                || item.getType() == ItemType.PROTECTION;
     }
 }

@@ -55,10 +55,6 @@ public class WorldDefinition {
         return id == null ? Optional.empty() : Optional.ofNullable(npcs.get(id));
     }
 
-    public Optional<Quest> getQuest(String id) {
-        return id == null ? Optional.empty() : Optional.ofNullable(quests.get(id));
-    }
-
     public Map<String, Location> getLocations() {
         return locations;
     }
