@@ -1,7 +1,6 @@
 package cz.vse.zachrana.puzzle;
 
 import cz.vse.zachrana.model.GameState;
-import cz.vse.zachrana.model.GameStatus;
 
 /**
  * Atlantis: prohlédnutí přídě odhalí trasu, ponor je série voleb vlevo/vpravo.
@@ -77,6 +76,12 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
                 step = 0;
                 return "Vyplaval jsi zpět na hladinu a zhluboka se nadechl (zbývající zásoba kyslíku: "
                         + state.getOxygen() + "/" + GameState.MAX_OXYGEN + ").";
+            case "zpet":
+            case "predchozi":
+                return moveBack(state);
+            case "zacatek":
+            case "restart":
+                return returnToStart(state);
             case "vlevo":
             case "doleva":
                 return choose('L', state);
@@ -91,12 +96,53 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
                 if (target.equals("vpravo") || target.equals("doprava")) {
                     return choose('P', state);
                 }
+                if (target.equals("zpet") || target.equals("predchozi")) {
+                    return moveBack(state);
+                }
+                if (target.equals("zacatek") || target.equals("start")) {
+                    return returnToStart(state);
+                }
                 return diving
-                        ? "Pod vodou volíš odbočku: napiš 'vlevo' nebo 'vpravo' (nebo 'vyplav')."
+                        ? "Pod vodou můžeš zvolit 'vlevo', 'vpravo', 'zpet' nebo 'zacatek' (případně 'vyplav')."
                         : "Nejdřív se musíš ponořit do vraku příkazem 'ponor'.";
             default:
                 return unknownAction(action);
         }
+    }
+
+    private String moveBack(GameState state) {
+        if (!diving) {
+            return "Nejdřív se musíš ponořit do vraku příkazem 'ponor'.";
+        }
+        if (step == 0) {
+            return "Jsi už na začátku ponoru; můžeš pokračovat vlevo/vpravo nebo vyplavat.";
+        }
+        step--;
+        return "Vrátil ses o jeden úsek zpět. Kyslík: " + state.getOxygen() + "/" + GameState.MAX_OXYGEN + ".";
+    }
+
+    private String returnToStart(GameState state) {
+        if (!diving) {
+            return "Nejdřív se musíš ponořit do vraku příkazem 'ponor'.";
+        }
+        if (step == 0) {
+            return "Jsi už na začátku ponoru.";
+        }
+        step = 0;
+        return spendOxygenAndDescribe(state, "Vrátil ses na začátek ponoru");
+    }
+
+    private String spendOxygenAndDescribe(GameState state, String action) {
+        int oxygen = Math.max(0, state.getOxygen() - 1);
+        if (oxygen == 0) {
+            step = 0;
+            diving = false;
+            state.setOxygen(GameState.MAX_OXYGEN);
+            return action + ". Došla zásoba kyslíku, takže ses vrátil na hladinu a ponor musíš začít znovu. Přístroj byl doplněn (kyslík: "
+                    + state.getOxygen() + "/" + GameState.MAX_OXYGEN + ").";
+        }
+        state.setOxygen(oxygen);
+        return action + " a spotřeboval jsi jeden dílek kyslíku (zbývá " + oxygen + "/" + GameState.MAX_OXYGEN + ").";
     }
 
     private String inspect(String target, GameState state) {
@@ -126,14 +172,14 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
         }
         int oxygen = Math.max(0, state.getOxygen() - 1);
         state.setOxygen(oxygen);
-        step = 0;
         if (oxygen == 0) {
             diving = false;
-            state.setStatus(GameStatus.DEFEAT_DEAD);
-            return "Zabočil jsi do zavalené chodby! Došel ti poslední kyslík a v temnotě zatopeného vraku jsi utonul.";
+            step = 0;
+            state.setOxygen(GameState.MAX_OXYGEN);
+            return "Slepá zatopená chodba! Došel kyslík, vrátil ses na hladinu a ponor musíš začít znovu. Přístroj byl doplněn.";
         }
-        return "Slepá zatopená chodba! Musel ses rychle vrátit na začátek trupu k průrvě nad hladinou a ztratil jsi část sil "
-                + "(kyslík: " + oxygen + "/" + GameState.MAX_OXYGEN + "). Jsi znovu na prvním rozcestí pod vodou.";
+        return "Slepá zatopená chodba! Ztratil jsi jeden dílek kyslíku a vrátil ses na poslední rozcestí, kde můžeš zvolit druhou odbočku. Kyslík: "
+                + oxygen + "/" + GameState.MAX_OXYGEN + ".";
     }
 
     private static String describePartialRoute() {

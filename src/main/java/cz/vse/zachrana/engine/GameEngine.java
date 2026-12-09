@@ -40,7 +40,8 @@ import java.util.Set;
 public class GameEngine {
 
     private static final Set<String> PUZZLE_DIRECT_ACTIONS = Set.of(
-            "zadej", "mackni", "stiskni", "vlevo", "vpravo", "doleva", "doprava"
+            "zadej", "mackni", "stiskni", "vlevo", "vpravo", "doleva", "doprava",
+            "zpet", "predchozi", "zacatek", "restart"
     );
 
     private final WorldDefinition world;
