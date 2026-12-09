@@ -9,11 +9,11 @@
     "rewardItemId": "termoizolacni_plast"
   },
   {
-    "id": "atlantlis_ponor",
-    "name": "Ponor ve vraku na Atlantlis",
+    "id": "atlantis_ponor",
+    "name": "Ponor ve vraku na Atlantis",
     "description": "Prohlédni schéma na vyčnívající přídi lodi, ponoř se do zatopeného vraku a získej ze strojovny Kvantový kondenzátor.",
-    "locationId": "atlantlis",
-    "completionFlag": "atlantlis_solved",
+    "locationId": "atlantis",
+    "completionFlag": "atlantis_solved",
     "hint": "Nejprve prozkoumej příď vraku pro nápovědu k trase pod vodou.",
     "rewardItemId": "kvantovy_kondenzator"
   },

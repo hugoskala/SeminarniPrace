@@ -5,7 +5,7 @@ import cz.vse.zachrana.model.GameState;
 import cz.vse.zachrana.model.Location;
 import cz.vse.zachrana.model.WorldDefinition;
 import cz.vse.zachrana.puzzle.AmazonVirusPuzzle;
-import cz.vse.zachrana.puzzle.AtlantlisDivePuzzle;
+import cz.vse.zachrana.puzzle.AtlantisDivePuzzle;
 import cz.vse.zachrana.puzzle.BrrakisDesertPuzzle;
 import cz.vse.zachrana.puzzle.CryonisTemplePuzzle;
 import cz.vse.zachrana.puzzle.PlanetPuzzle;
@@ -87,7 +87,7 @@ public class HelpCommand implements Command {
                 .collect(Collectors.joining("\n"));
         return "Dostupné příkazy:\n" + list
                 + "\n\nAkce pro překážky na planetách:\n"
-                + String.format("  %-15s - %s\n", "vlevo/vpravo", "Směr pohybu při ponoru na planetě Atlantlis.")
+                + String.format("  %-15s - %s\n", "vlevo/vpravo", "Směr pohybu při ponoru na planetě Atlantis.")
                 + String.format("  %-15s - %s\n", "zadej <kod>", "Zadá servisní kód na planetě Pyros.")
                 + String.format("  %-15s - %s", "stiskni <deska>", "Stiskne kamennou desku v chrámu na planetě Cryonis (alias: mackni).");
     }
@@ -114,10 +114,10 @@ public class HelpCommand implements Command {
             case "let" -> !(AmazonVirusPuzzle.PLANET_ID.equals(locationId)
                     && state.hasFlag(AmazonVirusPuzzle.FLAG_CAPTURED)
                     && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED));
-            case "jdi" -> (AtlantlisDivePuzzle.PLANET_ID.equals(locationId)
+            case "jdi" -> (AtlantisDivePuzzle.PLANET_ID.equals(locationId)
                     || BrrakisDesertPuzzle.PLANET_ID.equals(locationId))
                     && !isPuzzleSolved(locationId, state);
-            case "ponor", "vyplav" -> AtlantlisDivePuzzle.PLANET_ID.equals(locationId)
+            case "ponor", "vyplav" -> AtlantisDivePuzzle.PLANET_ID.equals(locationId)
                     && !isPuzzleSolved(locationId, state);
             case "vezmi" -> !world.getAvailableItemsAt(locationId, state).isEmpty();
             case "poloz", "pouzij" -> !state.getInventory().isEmpty();
@@ -133,7 +133,7 @@ public class HelpCommand implements Command {
             return "";
         }
         return switch (locationId) {
-            case AtlantlisDivePuzzle.PLANET_ID ->
+            case AtlantisDivePuzzle.PLANET_ID ->
                     String.format("  %-15s - %s", "vlevo/vpravo", "Směr pohybu při ponoru.");
             case PyrosDronePuzzle.PLANET_ID ->
                     String.format("  %-15s - %s", "zadej <kod>", "Zadá servisní kód konzole pro odklonění drona.");

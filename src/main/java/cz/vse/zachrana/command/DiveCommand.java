@@ -1,7 +1,7 @@
 package cz.vse.zachrana.command;
 
 import cz.vse.zachrana.model.GameState;
-import cz.vse.zachrana.puzzle.AtlantlisDivePuzzle;
+import cz.vse.zachrana.puzzle.AtlantisDivePuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
 
 public class DiveCommand implements Command {
@@ -22,17 +22,17 @@ public class DiveCommand implements Command {
     @Override
     public String getDescription() {
         if ("vyplav".equals(actionName)) {
-            return "Vyplave zpět na hladinu (na planetě Atlantlis).";
+            return "Vyplave zpět na hladinu (na planetě Atlantis).";
         }
-        return "Ponoří se do zatopeného vraku (na planetě Atlantlis).";
+        return "Ponoří se do zatopeného vraku (na planetě Atlantis).";
     }
 
     @Override
     public String execute(String[] args, GameState state) {
-        if (!AtlantlisDivePuzzle.PLANET_ID.equals(state.getCurrentLocationId())) {
-            return "Ponořit nebo vyplavat se můžete jen na vodní planetě Atlantlis.";
+        if (!AtlantisDivePuzzle.PLANET_ID.equals(state.getCurrentLocationId())) {
+            return "Ponořit nebo vyplavat se můžete jen na vodní planetě Atlantis.";
         }
-        return puzzles.find(AtlantlisDivePuzzle.PLANET_ID)
+        return puzzles.find(AtlantisDivePuzzle.PLANET_ID)
                 .map(puzzle -> puzzle.handleAction(actionName, "", state))
                 .orElse("Na této planetě se teď nelze ponořit.");
     }

@@ -5,7 +5,7 @@ import cz.vse.zachrana.model.GameState;
 import cz.vse.zachrana.model.Item;
 import cz.vse.zachrana.model.WorldDefinition;
 import cz.vse.zachrana.puzzle.AmazonVirusPuzzle;
-import cz.vse.zachrana.puzzle.AtlantlisDivePuzzle;
+import cz.vse.zachrana.puzzle.AtlantisDivePuzzle;
 import cz.vse.zachrana.puzzle.BrrakisDesertPuzzle;
 import cz.vse.zachrana.puzzle.CryonisTemplePuzzle;
 import cz.vse.zachrana.puzzle.PyrosDronePuzzle;
@@ -66,7 +66,7 @@ public class TakeCommand implements Command {
     private String checkItemLock(String itemId, GameState state) {
         switch (itemId) {
             case "kvantovy_kondenzator":
-                return state.hasFlag(AtlantlisDivePuzzle.FLAG_SOLVED)
+                return state.hasFlag(AtlantisDivePuzzle.FLAG_SOLVED)
                         ? null
                         : "Kvantový kondenzátor je v zatopené strojovně. Nejprve musíte zvládnout ponor.";
             case "termoizolacni_plast":

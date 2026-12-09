@@ -165,4 +165,31 @@ public class GameState {
     public Inventory getInventory() {
         return inventory;
     }
+
+    // Přepíše aktuální stav hodnotami z jiného GameState (např. při načtení uložené hry)
+    public void copyFrom(GameState other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Zdrojový stav hry nesmí být null.");
+        }
+        this.currentLocationId = other.currentLocationId;
+        this.fuel = other.fuel;
+        this.oxygen = other.oxygen;
+        this.hasSandwalk = other.hasSandwalk;
+        this.driveRepaired = other.driveRepaired;
+        this.status = other.status;
+
+        this.flags.clear();
+        this.flags.addAll(other.flags);
+
+        this.collectedItemIds.clear();
+        this.collectedItemIds.addAll(other.collectedItemIds);
+
+        this.consumedItemIds.clear();
+        this.consumedItemIds.addAll(other.consumedItemIds);
+
+        this.inventory.clear();
+        for (Item item : other.inventory.getItems()) {
+            this.inventory.addItem(item);
+        }
+    }
 }

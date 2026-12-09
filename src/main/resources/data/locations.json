@@ -6,19 +6,19 @@
     "planet": false,
     "requiresProtection": false,
     "hazardDeathMessage": "",
-    "exits": ["atlantlis", "amazon", "pyros", "cryonis", "brrakis"],
+    "exits": ["atlantis", "amazon", "pyros", "cryonis", "brrakis"],
     "initialItemIds": [],
     "npcIds": [],
     "inspectables": {
-      "mapa": "Galaktická mapa zobrazuje pět planet v okolí: Atlantlis a Amazon jsou přístupné hned, zatímco Pyros, Cryonis a Brrakis mají extrémní klima a vyžadují Termoizolační plášť.",
+      "mapa": "Galaktická mapa zobrazuje pět planet v okolí: Atlantis a Amazon jsou přístupné hned, zatímco Pyros, Cryonis a Brrakis mají extrémní klima a vyžadují Termoizolační plášť.",
       "pohon": "Superpohon je kriticky poškozený. Chybí mu čtyři klíčové součástky: Kvantový kondenzátor, Jádro, Tepelný regulátor a Fázový stabilizátor.",
       "palivo": "Hlavní nádrž ukazuje zbývající zásobu paliva. Každý let z můstku na planetu spotřebuje 1 jednotku paliva."
     },
     "aliases": ["mustek", "lodni mustek", "lod"]
   },
   {
-    "id": "atlantlis",
-    "name": "Atlantlis",
+    "id": "atlantis",
+    "name": "Atlantis",
     "description": "Vodní planeta s nekonečným tichým oceánem bez života. Nad hladinu ční rozlomená příď prastaré nákladní lodi a pod vodou pokračuje zatopená část trupu směrem ke strojovně.",
     "planet": true,
     "requiresProtection": false,
@@ -30,7 +30,7 @@
       "prid": "Na vyčnívající části trupu je vyryté nouzové schéma lodi. Zřetelně ukazuje bezpečnou trasu zatopenými chodbami ke strojovně: vlevo -> vpravo -> vlevo.",
       "vrak": "Prastará nákladní loď je z větší části pod vodou. K prohledání strojovny bude nutné se ponořit a zadržet dech."
     },
-    "aliases": ["atlantlis", "vodni planeta"]
+    "aliases": ["atlantis", "vodni planeta"]
   },
   {
     "id": "amazon",

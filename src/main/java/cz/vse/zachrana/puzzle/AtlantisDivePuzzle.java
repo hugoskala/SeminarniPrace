@@ -4,15 +4,15 @@ import cz.vse.zachrana.model.GameState;
 import cz.vse.zachrana.model.GameStatus;
 
 /**
- * Atlantlis: prohlédnutí přídě odhalí trasu, ponor je série voleb vlevo/vpravo.
+ * Atlantis: prohlédnutí přídě odhalí trasu, ponor je série voleb vlevo/vpravo.
  * Akce: prohledni (pride), ponor, vlevo, vpravo (i jako jdi/plav + směr), vyplav.
  * Průběh ponoru se nikam neukládá - po načtení hry se ponor začíná znovu.
  */
-public class AtlantlisDivePuzzle extends AbstractPlanetPuzzle {
+public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
 
-    public static final String PLANET_ID = "atlantlis";
-    public static final String FLAG_SCHEMA_READ = "atlantlis_schema_read";
-    public static final String FLAG_SOLVED = "atlantlis_solved";
+    public static final String PLANET_ID = "atlantis";
+    public static final String FLAG_SCHEMA_READ = "atlantis_schema_read";
+    public static final String FLAG_SOLVED = "atlantis_solved";
 
     // L = vlevo, P = vpravo
     private static final String ROUTE = "LPPLP";
@@ -20,7 +20,7 @@ public class AtlantlisDivePuzzle extends AbstractPlanetPuzzle {
     private boolean diving = false;
     private int step = 0;
 
-    public AtlantlisDivePuzzle() {
+    public AtlantisDivePuzzle() {
         super(PLANET_ID);
     }
 
@@ -32,7 +32,7 @@ public class AtlantlisDivePuzzle extends AbstractPlanetPuzzle {
     @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {
-            return "Kvantový kondenzátor už máte, na Atlantlis tu nic nezbývá.";
+            return "Kvantový kondenzátor už máte, na Atlantis tu nic nezbývá.";
         }
         if (!state.hasFlag(FLAG_SCHEMA_READ)) {
             return "Než se ponoříte, prohlédněte si příď vraku - může tam být schéma trasy.";

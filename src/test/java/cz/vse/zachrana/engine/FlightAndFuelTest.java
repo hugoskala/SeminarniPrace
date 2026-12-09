@@ -29,12 +29,12 @@ class FlightAndFuelTest {
     void setUp() {
         Location bridge = new Location(
                 "lodni_mustek", "Lodní můstek", "Můstek lodi.", false, false, "",
-                List.of("atlantlis", "amazon", "pyros", "cryonis", "brrakis"),
+                List.of("atlantis", "amazon", "pyros", "cryonis", "brrakis"),
                 List.of(), List.of(), Map.of(), List.of("mustek")
         );
-        Location atlantlis = new Location(
-                "atlantlis", "Atlantlis", "Vodní planeta.", true, false, "",
-                List.of("lodni_mustek"), List.of(), List.of(), Map.of(), List.of("atlantlis")
+        Location atlantis = new Location(
+                "atlantis", "Atlantis", "Vodní planeta.", true, false, "",
+                List.of("lodni_mustek"), List.of(), List.of(), Map.of(), List.of("atlantis")
         );
         Location amazon = new Location(
                 "amazon", "Amazon", "Pralesní planeta.", true, false, "",
@@ -59,7 +59,7 @@ class FlightAndFuelTest {
         );
 
         world = new WorldDefinition(
-                List.of(bridge, atlantlis, amazon, pyros, cryonis, brrakis),
+                List.of(bridge, atlantis, amazon, pyros, cryonis, brrakis),
                 List.of(protectionCloak),
                 List.of(),
                 List.of()
@@ -71,8 +71,8 @@ class FlightAndFuelTest {
 
     @Test
     void flightToPlanetConsumesFuelAndReturnIsFree() {
-        flyCommand.execute(new String[]{"atlantlis"}, state);
-        assertEquals("atlantlis", state.getCurrentLocationId());
+        flyCommand.execute(new String[]{"atlantis"}, state);
+        assertEquals("atlantis", state.getCurrentLocationId());
         assertEquals(2, state.getFuel());
 
         flyCommand.execute(new String[]{"mustek"}, state);
@@ -82,11 +82,11 @@ class FlightAndFuelTest {
 
     @Test
     void directFlightBetweenPlanetsIsBlocked() {
-        flyCommand.execute(new String[]{"atlantlis"}, state);
+        flyCommand.execute(new String[]{"atlantis"}, state);
         int fuelAfterArrival = state.getFuel();
 
         String response = flyCommand.execute(new String[]{"amazon"}, state);
-        assertEquals("atlantlis", state.getCurrentLocationId());
+        assertEquals("atlantis", state.getCurrentLocationId());
         assertEquals(fuelAfterArrival, state.getFuel());
         assertTrue(response.toLowerCase().contains("můstek"));
     }
@@ -114,7 +114,7 @@ class FlightAndFuelTest {
     void flightFailsWhenOutOfFuel() {
         state.setFuel(0);
 
-        String response = flyCommand.execute(new String[]{"atlantlis"}, state);
+        String response = flyCommand.execute(new String[]{"atlantis"}, state);
         assertEquals("lodni_mustek", state.getCurrentLocationId());
         assertEquals(0, state.getFuel());
         assertTrue(response.toLowerCase().contains("paliv"));
@@ -123,7 +123,7 @@ class FlightAndFuelTest {
     @Test
     void mapFiltersAvailablePlanetsBasedOnProtection() {
         String withoutCloak = mapCommand.execute(new String[0], state);
-        assertTrue(withoutCloak.contains("Atlantlis"));
+        assertTrue(withoutCloak.contains("Atlantis"));
         assertTrue(withoutCloak.contains("Amazon"));
         assertTrue(withoutCloak.contains("Vyžadují Termoizolační plášť"));
 
@@ -140,7 +140,7 @@ class FlightAndFuelTest {
         GameEngine engine = new GameEngine(world, PuzzleRegistry.createDefault(), state);
         state.setFuel(1);
 
-        engine.processLine("let atlantlis");
+        engine.processLine("let atlantis");
         assertEquals(0, state.getFuel());
         assertEquals(GameStatus.DEFEAT_STRANDED, state.getStatus());
     }

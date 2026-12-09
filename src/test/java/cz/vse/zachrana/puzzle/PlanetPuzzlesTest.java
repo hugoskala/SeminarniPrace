@@ -14,14 +14,14 @@ class PlanetPuzzlesTest {
         return state;
     }
 
-    // ---------- Atlantlis ----------
+    // ---------- Atlantis ----------
 
     @Test
-    void atlantlisCorrectRouteSolves() {
-        AtlantlisDivePuzzle puzzle = new AtlantlisDivePuzzle();
-        GameState state = at("atlantlis");
+    void atlantisCorrectRouteSolves() {
+        AtlantisDivePuzzle puzzle = new AtlantisDivePuzzle();
+        GameState state = at("atlantis");
         puzzle.handleAction("prohledni", "pride", state);
-        assertTrue(state.hasFlag("atlantlis_schema_read"));
+        assertTrue(state.hasFlag("atlantis_schema_read"));
         puzzle.handleAction("ponor", "", state);
         for (String dir : new String[]{"vlevo", "vpravo", "vpravo", "vlevo", "vpravo"}) {
             puzzle.handleAction(dir, "", state);
@@ -31,9 +31,9 @@ class PlanetPuzzlesTest {
     }
 
     @Test
-    void atlantlisMistakeCostsOxygenAndRestartsDive() {
-        AtlantlisDivePuzzle puzzle = new AtlantlisDivePuzzle();
-        GameState state = at("atlantlis");
+    void atlantisMistakeCostsOxygenAndRestartsDive() {
+        AtlantisDivePuzzle puzzle = new AtlantisDivePuzzle();
+        GameState state = at("atlantis");
         puzzle.handleAction("ponor", "", state);
         puzzle.handleAction("vlevo", "", state);
         puzzle.handleAction("vlevo", "", state); // chyba
@@ -43,9 +43,9 @@ class PlanetPuzzlesTest {
     }
 
     @Test
-    void atlantlisOutOfOxygenKills() {
-        AtlantlisDivePuzzle puzzle = new AtlantlisDivePuzzle();
-        GameState state = at("atlantlis");
+    void atlantisOutOfOxygenKills() {
+        AtlantisDivePuzzle puzzle = new AtlantisDivePuzzle();
+        GameState state = at("atlantis");
         puzzle.handleAction("ponor", "", state);
         for (int i = 0; i < GameState.MAX_OXYGEN; i++) {
             puzzle.handleAction("vpravo", "", state); // první krok je vlevo
@@ -55,9 +55,9 @@ class PlanetPuzzlesTest {
     }
 
     @Test
-    void atlantlisChoiceWithoutDiveDoesNothing() {
-        AtlantlisDivePuzzle puzzle = new AtlantlisDivePuzzle();
-        GameState state = at("atlantlis");
+    void atlantisChoiceWithoutDiveDoesNothing() {
+        AtlantisDivePuzzle puzzle = new AtlantisDivePuzzle();
+        GameState state = at("atlantis");
         puzzle.handleAction("vlevo", "", state);
         assertEquals(GameState.MAX_OXYGEN, state.getOxygen());
     }
@@ -185,7 +185,7 @@ class PlanetPuzzlesTest {
     @Test
     void registryContainsAllFivePlanets() {
         PuzzleRegistry registry = PuzzleRegistry.createDefault();
-        for (String id : new String[]{"atlantlis", "amazon", "pyros", "cryonis", "brrakis"}) {
+        for (String id : new String[]{"atlantis", "amazon", "pyros", "cryonis", "brrakis"}) {
             assertTrue(registry.find(id).isPresent(), id);
         }
         assertTrue(registry.find("lodni_mustek").isEmpty());

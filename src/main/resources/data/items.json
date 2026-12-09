@@ -12,7 +12,7 @@
   {
     "id": "kvantovy_kondenzator",
     "name": "Kvantový kondenzátor",
-    "description": "Klíčová součástka superpohonu ze zatopené strojovny vraku na planetě Atlantlis.",
+    "description": "Klíčová součástka superpohonu ze zatopené strojovny vraku na planetě Atlantis.",
     "type": "DRIVE_PART",
     "consumable": true,
     "targetId": "lodni_mustek",

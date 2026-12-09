@@ -27,5 +27,5 @@ mvn compile exec:java
 
 - `feature/domain-model` - doménové třídy (`model/`) a JSON data
 - `feature/engine-commands` - herní smyčka (`engine/`) a příkazy (`command/`)
-- `feature/planet-puzzles` - hádanky pro Atlantlis, Amazon, Pyros, Cryonis a Brrakis (`puzzle/`)
+- `feature/planet-puzzles` - hádanky pro Atlantis, Amazon, Pyros, Cryonis a Brrakis (`puzzle/`)
 - `feature/persistence-io` - načítání světa a ukládání/načítání pozice (`io/`)
