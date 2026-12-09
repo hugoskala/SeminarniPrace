@@ -1,0 +1,202 @@
+package cz.vse.zachrana.engine;
+
+import cz.vse.zachrana.command.Command;
+import cz.vse.zachrana.command.DiveCommand;
+import cz.vse.zachrana.command.DropCommand;
+import cz.vse.zachrana.command.EscapeCommand;
+import cz.vse.zachrana.command.ExitCommand;
+import cz.vse.zachrana.command.FlyCommand;
+import cz.vse.zachrana.command.HelpCommand;
+import cz.vse.zachrana.command.InspectCommand;
+import cz.vse.zachrana.command.InventoryCommand;
+import cz.vse.zachrana.command.MapCommand;
+import cz.vse.zachrana.command.MoveCommand;
+import cz.vse.zachrana.command.QuestsCommand;
+import cz.vse.zachrana.command.RepairCommand;
+import cz.vse.zachrana.command.StatusCommand;
+import cz.vse.zachrana.command.TakeCommand;
+import cz.vse.zachrana.command.TalkCommand;
+import cz.vse.zachrana.command.UseCommand;
+import cz.vse.zachrana.model.GameState;
+import cz.vse.zachrana.model.GameStatus;
+import cz.vse.zachrana.model.ItemType;
+import cz.vse.zachrana.model.Location;
+import cz.vse.zachrana.model.WorldDefinition;
+import cz.vse.zachrana.puzzle.PlanetPuzzle;
+import cz.vse.zachrana.puzzle.PuzzleRegistry;
+
+import java.io.PrintStream;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Scanner;
+import java.util.Set;
+
+public class GameEngine {
+
+    private static final Set<String> PUZZLE_DIRECT_ACTIONS = Set.of(
+            "zadej", "mackni", "stiskni", "vlevo", "vpravo"
+    );
+
+    private final WorldDefinition world;
+    private final PuzzleRegistry puzzles;
+    private final GameState state;
+    private final CommandParser parser = new CommandParser();
+    private final Map<String, Command> commands = new LinkedHashMap<>();
+
+    public GameEngine(WorldDefinition world) {
+        this(world, PuzzleRegistry.createDefault(), new GameState());
+    }
+
+    public GameEngine(WorldDefinition world, PuzzleRegistry puzzles, GameState state) {
+        this.world = world;
+        this.puzzles = puzzles;
+        this.state = state;
+        registerDefaultCommands();
+    }
+
+    private void registerDefaultCommands() {
+        registerCommand(new HelpCommand(commands));
+        registerCommand(new StatusCommand(world));
+        registerCommand(new MapCommand(world));
+        registerCommand(new FlyCommand(world, puzzles));
+        registerCommand(new MoveCommand(puzzles));
+        registerCommand(new DiveCommand("ponor", puzzles));
+        registerCommand(new DiveCommand("vyplav", puzzles));
+        registerCommand(new InspectCommand(world, puzzles));
+        registerCommand(new TakeCommand(world));
+        registerCommand(new DropCommand());
+        registerCommand(new UseCommand(world, puzzles));
+        registerCommand(new InventoryCommand());
+        registerCommand(new TalkCommand(world, puzzles));
+        registerCommand(new QuestsCommand(world));
+        registerCommand(new RepairCommand());
+        registerCommand(new EscapeCommand());
+        registerCommand(new ExitCommand());
+    }
+
+    public void registerCommand(Command command) {
+        if (command == null) {
+            return;
+        }
+        commands.put(TextNormalizer.normalize(command.getName()), command);
+        for (String alias : command.getAliases()) {
+            commands.put(TextNormalizer.normalize(alias), command);
+        }
+    }
+
+    public GameState getState() {
+        return state;
+    }
+
+    public WorldDefinition getWorld() {
+        return world;
+    }
+
+    public void run() {
+        try (Scanner scanner = new Scanner(System.in)) {
+            run(scanner, System.out);
+        }
+    }
+
+    public void run(Scanner scanner, PrintStream out) {
+        printIntro(out);
+
+        while (state.getStatus() == GameStatus.RUNNING) {
+            out.print("\n> ");
+            if (!scanner.hasNextLine()) {
+                state.setStatus(GameStatus.EXITED);
+                break;
+            }
+            String line = scanner.nextLine();
+            String output = processLine(line);
+            if (!output.isEmpty()) {
+                out.println(output);
+            }
+        }
+
+        printEnding(out);
+    }
+
+    public String processLine(String line) {
+        CommandParser.ParsedCommand parsed = parser.parse(line);
+        if (parsed.isEmpty()) {
+            return "Zadejte příkaz. Pro přehled možností napište 'napoveda'.";
+        }
+
+        Command command = commands.get(parsed.name());
+        String response;
+        if (command != null) {
+            response = command.execute(parsed.args(), state);
+        } else {
+            String puzzleResponse = tryPuzzleAction(parsed);
+            if (puzzleResponse != null) {
+                response = puzzleResponse;
+            } else {
+                response = "Neznámý příkaz '" + parsed.name() + "'. Zadejte 'napoveda' pro seznam příkazů.";
+            }
+        }
+
+        checkStranded();
+        return response;
+    }
+
+    private String tryPuzzleAction(CommandParser.ParsedCommand parsed) {
+        if (!PUZZLE_DIRECT_ACTIONS.contains(parsed.name())) {
+            return null;
+        }
+        Optional<PlanetPuzzle> puzzle = puzzles.find(state.getCurrentLocationId());
+        if (puzzle.isEmpty()) {
+            return null;
+        }
+        return puzzle.get().handleAction(parsed.name(), CommandParser.joinArgs(parsed.args()), state);
+    }
+
+    private void checkStranded() {
+        if (state.getStatus() != GameStatus.RUNNING || state.getFuel() > 0) {
+            return;
+        }
+        boolean hasFuelInInventory = !state.getInventory().getByType(ItemType.FUEL).isEmpty();
+        if (hasFuelInInventory) {
+            return;
+        }
+        boolean fuelAvailableHere = world.getAvailableItemsAt(state.getCurrentLocationId(), state)
+                .stream()
+                .anyMatch(item -> item.getType() == ItemType.FUEL);
+        if (!fuelAvailableHere) {
+            state.setStatus(GameStatus.DEFEAT_STRANDED);
+        }
+    }
+
+    private void printIntro(PrintStream out) {
+        out.println("Záchrana z neznámé soustavy");
+        Optional<Location> startLoc = world.getLocation(state.getCurrentLocationId());
+        if (startLoc.isPresent()) {
+            out.println(startLoc.get().getDescription());
+        }
+        out.println("Palivo: " + state.getFuel()
+                + " | Součástky superpohonu: " + state.getInventory().countDriveParts()
+                + "/" + GameState.REQUIRED_DRIVE_PARTS);
+        out.println("Pro seznam příkazů napište 'napoveda'.");
+    }
+
+    private void printEnding(PrintStream out) {
+        out.println();
+        switch (state.getStatus()) {
+            case VICTORY:
+                out.println("Vítězství! Unikli jste z neznámé soustavy.");
+                break;
+            case DEFEAT_DEAD:
+                out.println("Konec hry: Zahynuli jste při průzkumu soustavy.");
+                break;
+            case DEFEAT_STRANDED:
+                out.println("Konec hry: Došlo vám palivo a nemáte ho jak doplnit. Zůstáváte uvězněni v soustavě.");
+                break;
+            case EXITED:
+                out.println("Hra ukončena.");
+                break;
+            default:
+                break;
+        }
+    }
+}
