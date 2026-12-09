@@ -56,14 +56,14 @@ public class GameEngine {
     }
 
     private void registerDefaultCommands() {
-        registerCommand(new HelpCommand(commands));
+        registerCommand(new HelpCommand(commands, world, puzzles));
         registerCommand(new StatusCommand(world));
+        registerCommand(new InspectCommand(world, puzzles));
         registerCommand(new MapCommand(world));
         registerCommand(new FlyCommand(world, puzzles));
         registerCommand(new MoveCommand(puzzles));
         registerCommand(new DiveCommand("ponor", puzzles));
         registerCommand(new DiveCommand("vyplav", puzzles));
-        registerCommand(new InspectCommand(world, puzzles));
         registerCommand(new TakeCommand(world));
         registerCommand(new DropCommand());
         registerCommand(new UseCommand(world, puzzles));
