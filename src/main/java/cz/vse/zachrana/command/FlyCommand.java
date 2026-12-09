@@ -6,6 +6,7 @@ import cz.vse.zachrana.model.GameState;
 import cz.vse.zachrana.model.Location;
 import cz.vse.zachrana.model.WorldDefinition;
 import cz.vse.zachrana.puzzle.AmazonVirusPuzzle;
+import cz.vse.zachrana.puzzle.AtlantlisDivePuzzle;
 import cz.vse.zachrana.puzzle.PlanetPuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
 
@@ -61,6 +62,10 @@ public class FlyCommand implements Command {
                     && state.hasFlag(AmazonVirusPuzzle.FLAG_CAPTURED)
                     && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)) {
                 return "Kmen Amazonek vás drží v zajetí. Nejprve musíte vyléčit nákazu, než vás pustí zpět na loď.";
+            }
+            if (AtlantlisDivePuzzle.PLANET_ID.equals(currentId)) {
+                puzzles.find(AtlantlisDivePuzzle.PLANET_ID)
+                        .ifPresent(puzzle -> puzzle.handleAction("vyplav", "", state));
             }
             state.setCurrentLocationId(GameState.START_LOCATION_ID);
             state.setOxygen(GameState.MAX_OXYGEN);

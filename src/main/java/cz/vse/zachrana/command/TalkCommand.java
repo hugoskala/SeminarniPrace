@@ -55,13 +55,15 @@ public class TalkCommand implements Command {
                 .filter(npc -> npc.matchesName(target))
                 .findFirst();
 
-        if (matchedNpc.isPresent() && matchedNpc.get().isHostile()) {
+        if (matchedNpc.isPresent()
+                && (matchedNpc.get().isHostile() || "dron".equals(matchedNpc.get().getId()))) {
             return matchedNpc.get().getName() + ": " + matchedNpc.get().getDialogueFor(state);
         }
 
         if (hasDialoguePuzzle(locationId)) {
+            String puzzleTarget = matchedNpc.map(Npc::getId).orElse(target);
             return puzzles.find(locationId)
-                    .map(puzzle -> puzzle.handleAction("mluv", target, state))
+                    .map(puzzle -> puzzle.handleAction("mluv", puzzleTarget, state))
                     .orElse("S touto postavou teď nelze mluvit.");
         }
 

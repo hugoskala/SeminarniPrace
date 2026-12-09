@@ -33,7 +33,7 @@ public class DiveCommand implements Command {
             return "Ponořit nebo vyplavat se můžete jen na vodní planetě Atlantlis.";
         }
         return puzzles.find(AtlantlisDivePuzzle.PLANET_ID)
-                .get()
-                .handleAction(actionName, "", state);
+                .map(puzzle -> puzzle.handleAction(actionName, "", state))
+                .orElse("Na této planetě se teď nelze ponořit.");
     }
 }

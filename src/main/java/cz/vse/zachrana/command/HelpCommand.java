@@ -38,6 +38,10 @@ public class HelpCommand implements Command {
                 .distinct()
                 .map(cmd -> String.format("  %-12s - %s", cmd.getName(), cmd.getDescription()))
                 .collect(Collectors.joining("\n"));
-        return "Dostupné příkazy:\n" + list;
+        return "Dostupné příkazy:\n" + list
+                + "\n\nAkce pro překážky na planetách:\n"
+                + String.format("  %-12s - %s\n", "vlevo/vpravo", "Směr pohybu při ponoru na planetě Atlantlis.")
+                + String.format("  %-12s - %s\n", "zadej <kod>", "Zadá servisní kód na planetě Pyros.")
+                + String.format("  %-12s - %s", "stiskni", "Stiskne kamennou desku v chrámu na planetě Cryonis (alias: mackni).");
     }
 }

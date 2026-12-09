@@ -5,6 +5,7 @@ import cz.vse.zachrana.model.GameState;
 import cz.vse.zachrana.model.Item;
 import cz.vse.zachrana.model.WorldDefinition;
 import cz.vse.zachrana.puzzle.AmazonVirusPuzzle;
+import cz.vse.zachrana.puzzle.PlanetPuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
 
 import java.util.List;
@@ -79,12 +80,16 @@ public class UseCommand implements Command {
             return "Lék " + item.getName() + " můžete použít jen pro léčbu kmene na planetě Amazon.";
         }
 
-        boolean hadHealerTalk = state.hasFlag(AmazonVirusPuzzle.FLAG_TALKED_HEALER);
-        String result = puzzles.find(AmazonVirusPuzzle.PLANET_ID)
-                .get()
-                .handleAction("pouzij", item.getId(), state);
+        Optional<PlanetPuzzle> amazonPuzzle = puzzles.find(AmazonVirusPuzzle.PLANET_ID);
+        if (amazonPuzzle.isEmpty()) {
+            return "Lék " + item.getName() + " tady teď nelze použít.";
+        }
 
-        if (hadHealerTalk) {
+        boolean wasAlreadyCured = state.hasFlag(AmazonVirusPuzzle.FLAG_CURED);
+        boolean hadHealerTalk = state.hasFlag(AmazonVirusPuzzle.FLAG_TALKED_HEALER);
+        String result = amazonPuzzle.get().handleAction("pouzij", item.getId(), state);
+
+        if (!wasAlreadyCured && hadHealerTalk) {
             state.getInventory().removeItem(item.getId());
             state.markItemConsumed(item.getId());
         }
