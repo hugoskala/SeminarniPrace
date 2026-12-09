@@ -116,7 +116,7 @@ public class GameEngine {
         printIntro(out);
 
         while (state.getStatus() == GameStatus.RUNNING) {
-            out.print("\n" + buildPrompt());
+            out.print("\n> ");
             if (!scanner.hasNextLine()) {
                 state.setStatus(GameStatus.EXITED);
                 break;
@@ -156,8 +156,20 @@ public class GameEngine {
             }
         }
 
+        grantAtlantisCapacitorIfSolved();
         checkStranded();
         return response;
+    }
+
+    private void grantAtlantisCapacitorIfSolved() {
+        if (state.hasFlag(AtlantisDivePuzzle.FLAG_SOLVED)
+                && !state.isItemCollected("kvantovy_kondenzator")
+                && !state.isItemConsumed("kvantovy_kondenzator")) {
+            world.getItem("kvantovy_kondenzator").ifPresent(item -> {
+                state.getInventory().addItem(item);
+                state.markItemCollected(item.getId());
+            });
+        }
     }
 
     private String tryPuzzleAction(CommandParser.ParsedCommand parsed) {
@@ -187,31 +199,6 @@ public class GameEngine {
         }
     }
 
-    private String buildPrompt() {
-        String locName = world.getLocation(state.getCurrentLocationId())
-                .map(Location::getName)
-                .orElse(state.getCurrentLocationId());
-        int invFuel = state.getInventory().getByType(ItemType.FUEL).stream()
-                .mapToInt(i -> Math.max(1, i.getFuelAmount()))
-                .sum();
-        String fuelText = invFuel > 0 ? state.getFuel() + "+" + invFuel : String.valueOf(state.getFuel());
-        String driveText = state.isDriveRepaired()
-                ? "opraven"
-                : state.getInventory().countDriveParts() + "/" + GameState.REQUIRED_DRIVE_PARTS;
-
-        boolean divingOnAtlantis = AtlantisDivePuzzle.PLANET_ID.equals(state.getCurrentLocationId())
-                && puzzles.find(AtlantisDivePuzzle.PLANET_ID)
-                .filter(AtlantisDivePuzzle.class::isInstance)
-                .map(AtlantisDivePuzzle.class::cast)
-                .map(AtlantisDivePuzzle::isDiving)
-                .orElse(false);
-
-        if (divingOnAtlantis) {
-            return "[" + locName + " (pod vodou) | Kyslík: " + state.getOxygen() + "/" + GameState.MAX_OXYGEN + "] > ";
-        }
-        return "[" + locName + " | Palivo: " + fuelText + " | Pohon: " + driveText + "] > ";
-    }
-
     private void printIntro(PrintStream out) {
         out.println("Záchrana z neznámé soustavy");
         out.println("---------------------------");
@@ -229,6 +216,7 @@ public class GameEngine {
         if (startLoc.isPresent()) {
             out.println(InspectCommand.formatLocationOverview(world, startLoc.get(), state));
         }
+        out.println("\n(Přehled příkazů kdykoliv zobrazíš přes 'napoveda', stav lodi přes 'stav'.)");
     }
 
     private void printEnding(PrintStream out) {

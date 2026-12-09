@@ -76,8 +76,7 @@ public class HelpCommand implements Command {
             sb.append("\n\nSpeciální akce na planetě:\n").append(planetActions);
         }
 
-        sb.append("\n\nRada k aktuální situaci: ").append(buildHint(state));
-        sb.append("\n(Pro úplný seznam všech příkazů napiš 'napoveda vse'.)");
+        sb.append("\n\nPro tip k aktuální situaci napiš 'napoveda tip', pro všechny příkazy 'napoveda vse'.");
         return sb.toString();
     }
 

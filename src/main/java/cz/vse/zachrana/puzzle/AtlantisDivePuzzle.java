@@ -43,22 +43,20 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
     @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {
-            if (!state.isItemCollected("kvantovy_kondenzator")) {
-                return "Kvantový kondenzátor jsi vynesl z vraku - seber ho příkazem 'vezmi kondenzator'.";
-            }
-            return "Kvantový kondenzátor už máš u sebe, můžeš se vrátit na loď ('let mustek').";
+            return "Kvantový kondenzátor už máš u sebe, na Atlantis tu nic dalšího nezbývá.";
         }
         if (!state.hasFlag(FLAG_SCHEMA_READ)) {
-            return "Než se ponoříš, prohlédni vyčnívající příď vraku ('prohledni prid') - je na ní schéma chodeb.";
+            return "Než se ponoříš, prohlédni vyčnívající příď vraku - je na ní schéma chodeb.";
         }
-        return "Ponoř se ('ponor') a drž se trasy ze schématu: " + describeRoute() + ".";
+        return "Čitelná část schématu: " + describePartialRoute()
+                + ". Nečitelné odbočky musíš vyzkoušet pod vodou - chyba stojí 1 kyslík a vrátí tě na začátek.";
     }
 
     @Override
     protected String process(String action, String target, GameState state) {
         if (isSolved(state)) {
             if ("prohledni".equals(action)) {
-                return "Zatopenou strojovnu Kormoránu už jsi prohledal. Trasa ze schématu vedla: " + describeRoute() + ".";
+                return "Zatopenou strojovnu Kormoránu už jsi prohledal a Kvantový kondenzátor máš u sebe.";
             }
             return "Ponor do strojovny už máš úspěšně za sebou.";
         }
@@ -70,7 +68,7 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
                 step = 0;
                 return "Zadržel jsi dech a ponořil ses do zatopeného trupu lodi Kormorán (kyslík: "
                         + state.getOxygen() + "/" + GameState.MAX_OXYGEN + ").\n"
-                        + "Před tebou se chodba dělí na dvě větve - pokračuj příkazem 'vlevo' nebo 'vpravo' (případně 'vyplav').";
+                        + "Před tebou se chodba dělí na dvě větve: vlevo a vpravo.";
             case "vyplav":
                 if (!diving) {
                     return "Nejsi pod vodou, stojíš u hladiny vedle přídě vraku.";
@@ -104,9 +102,9 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
     private String inspect(String target, GameState state) {
         if (matches(target, "prid", "lod", "vrak", "schema")) {
             state.addFlag(FLAG_SCHEMA_READ);
-            return "Na rezavém plášti přídě lodi Kormorán je vyryté nouzové schéma zatopených chodeb ke strojovně.\n"
-                    + "Bezpečná trasa: " + describeRoute() + ".\n"
-                    + "Do trupu se ponoříš příkazem 'ponor'.";
+            return "Na rezavém plášti přídě lodi Kormorán je vyryté nouzové schéma zatopených chodeb ke strojovně. "
+                    + "Část rytiny ale rozežrala koroze, takže čitelné zůstaly jen některé odbočky:\n"
+                    + describePartialRoute() + ".";
         }
         return "Nic zajímavého jsi nenašel.";
     }
@@ -122,10 +120,9 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
                 diving = false;
                 state.addFlag(FLAG_SOLVED);
                 return "Vplul jsi do zatopené strojovny Kormoránu! V nouzovém lůžku jsi našel neporušený Kvantový kondenzátor, "
-                        + "uvolnil ho a vyplaval s ním zpět na hladinu.\n"
-                        + "Teď ho seber do inventáře příkazem 'vezmi kondenzator'.";
+                        + "uvolnil ho a vyplaval s ním zpět na hladinu (přidán do inventáře).";
             }
-            return desc + " (úsek " + step + "/" + ROUTE.length() + "). Další rozcestí: 'vlevo' nebo 'vpravo'.";
+            return desc + " (úsek " + step + "/" + ROUTE.length() + "). Před tebou jsou další dvě odbočky: vlevo a vpravo.";
         }
         int oxygen = Math.max(0, state.getOxygen() - 1);
         state.setOxygen(oxygen);
@@ -136,17 +133,20 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
             return "Zabočil jsi do zavalené chodby! Došel ti poslední kyslík a v temnotě zatopeného vraku jsi utonul.";
         }
         return "Slepá zatopená chodba! Musel ses rychle vrátit na začátek trupu k průrvě nad hladinou a ztratil jsi část sil "
-                + "(kyslík: " + oxygen + "/" + GameState.MAX_OXYGEN + ").\n"
-                + "Jsi znovu na prvním rozcestí pod vodou - pokračuj 'vlevo' nebo 'vpravo' (nebo 'vyplav' a zkontroluj příď).";
+                + "(kyslík: " + oxygen + "/" + GameState.MAX_OXYGEN + "). Jsi znovu na prvním rozcestí pod vodou.";
     }
 
-    private static String describeRoute() {
+    private static String describePartialRoute() {
         StringBuilder sb = new StringBuilder();
-        for (char c : ROUTE.toCharArray()) {
+        for (int i = 0; i < ROUTE.length(); i++) {
             if (sb.length() > 0) {
                 sb.append(" -> ");
             }
-            sb.append(c == 'L' ? "vlevo" : "vpravo");
+            if (i == 2 || i == 4) {
+                sb.append("[nečitelné]");
+            } else {
+                sb.append(ROUTE.charAt(i) == 'L' ? "vlevo" : "vpravo");
+            }
         }
         return sb.toString();
     }

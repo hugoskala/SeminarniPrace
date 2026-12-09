@@ -111,22 +111,7 @@ public class TakeCommand implements Command {
         sb.append("Sebral jsi: ").append(String.join(", ", names)).append(".");
 
         if (pickedFuel) {
-            sb.append(" (Palivo můžeš přelít do nádrže příkazem 'pouzij palivo', případně se doplní samo před letem.)");
-        }
-
-        List<Item> remainingEssential = world.getAvailableItemsAt(locationId, state).stream()
-                .filter(TakeCommand::isEssentialItem)
-                .toList();
-        if (!GameState.START_LOCATION_ID.equals(locationId)
-                && !AmazonVirusPuzzle.PLANET_ID.equals(locationId)
-                && remainingEssential.isEmpty()) {
-            sb.append("\nVše důležité z této planety už máš u sebe - na loď se vrátíš příkazem 'let mustek'.");
-        } else if (remainingEssential.stream().anyMatch(i -> getItemLockMessage(i.getId(), state) == null)) {
-            String left = remainingEssential.stream()
-                    .filter(i -> getItemLockMessage(i.getId(), state) == null)
-                    .map(Item::getName)
-                    .collect(Collectors.joining(", "));
-            sb.append("\nNa místě ještě zůstává: ").append(left).append(" (můžeš použít 'vezmi vse').");
+            sb.append(" Palivo můžeš přelít do nádrže příkazem 'pouzij palivo'.");
         }
 
         return sb.toString();
@@ -143,7 +128,7 @@ public class TakeCommand implements Command {
             case "kvantovy_kondenzator":
                 return state.hasFlag(AtlantisDivePuzzle.FLAG_SOLVED)
                         ? null
-                        : "Kvantový kondenzátor leží až v zatopené strojovně vraku. Nejdřív prohlédni příď ('prohledni prid') a ponoř se ('ponor').";
+                        : "Kvantový kondenzátor leží až v zatopené strojovně vraku. Nejdřív se k němu musíš potopit.";
             case "termoizolacni_plast":
                 return state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)
                         ? null
@@ -153,17 +138,17 @@ public class TakeCommand implements Command {
             case "opravna_sada":
                 return state.hasFlag(PyrosDronePuzzle.FLAG_DRONE_DIVERTED)
                         ? null
-                        : "Vstup do skladu blokuje ozbrojený strážný dron. Domluv se s Jarmilou ('mluv jarmila') a odstav ho servisním kódem.";
+                        : "Vstup do skladu blokuje ozbrojený strážný dron. Nejdřív ho musíš odstavit servisním kódem.";
             case "tepelny_regulator":
                 return state.hasFlag(CryonisTemplePuzzle.FLAG_DOOR_OPEN)
                         ? null
-                        : "Tepelný regulátor je zamčený za kamennými dveřmi svatyně. Promluv s golemem Nixem ('mluv nix') a vyřeš desky na zdi.";
+                        : "Tepelný regulátor je zamčený za kamennými dveřmi svatyně. Nejprve musíš otevřít zámek desek.";
             case "fazovy_stabilizator":
             case "palivo_brrakis_1":
             case "palivo_brrakis_2":
                 return state.hasFlag(BrrakisDesertPuzzle.FLAG_WRECK_REACHED)
                         ? null
-                        : "Vrak tankeru leží daleko za otevřeným pískem. Nejdřív se od Spargara nauč písečnou chůzi ('mluv spargar') a pak vyraz ('jdi vrak').";
+                        : "Vrak tankeru leží až za otevřeným pískem. Nejdřív se k němu musíš bezpečně dostat.";
             default:
                 return null;
         }

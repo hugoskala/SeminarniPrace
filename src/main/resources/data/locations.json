@@ -27,7 +27,7 @@
     "initialItemIds": ["kvantovy_kondenzator"],
     "npcIds": [],
     "inspectables": {
-      "prid": "Na rezavém plášti přídě někdo z posádky Kormoránu vyryl nouzové schéma zatopených chodeb ke strojovně. Šipky ukazují pět odboček za sebou: vlevo -> vpravo -> vpravo -> vlevo -> vpravo.",
+      "prid": "Na rezavém plášti přídě někdo z posádky Kormoránu vyryl nouzové schéma zatopených chodeb ke strojovně. Část rytiny ale zničila koroze - přečteš jen: vlevo -> vpravo -> [nečitelné] -> vlevo -> [nečitelné].",
       "vrak": "Zásobovací loď Kormorán se při nouzovém přistání rozlomila. Chodby pod hladinou jsou zatopené a bez skafandru s dýchacím přístrojem je musíš proplavat na jeden nádech. Před ponorem se vyplatí prohlédnout příď."
     },
     "aliases": ["atlantis", "vodni planeta"]
@@ -76,7 +76,7 @@
     "npcIds": ["nix"],
     "inspectables": {
       "chram": "Vstup do vnitřní svatyně s Tepelným regulátorem uzavírají těžké kamenné dveře. U vchodu stojí nehybný kamenný golem Nix a do stěny jsou zasazené čtyři pohyblivé desky.",
-      "desky": "Čtyři kamenné desky nesou rytiny nebeských těles: měsíc, slunce, hvězda a kometa. Desku zatlačíš příkazem 'stiskni <název>' (např. 'stiskni mesic'). Správné pořadí zná strážce chrámu Nix.",
+      "desky": "Čtyři kamenné desky nesou rytiny nebeských těles: měsíc, slunce, hvězda a kometa. Správné pořadí jejich stisknutí zná strážce chrámu Nix.",
       "symboly": "Reliéfy na stěnách zachycují cizí lodě přitahované k planetě gravitačním majákem a čtveřici nebeských znamení, která otevírají cestu k srdci chrámového chlazení."
     },
     "aliases": ["cryonis", "ledova planeta"]

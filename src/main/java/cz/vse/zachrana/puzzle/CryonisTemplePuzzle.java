@@ -76,10 +76,9 @@ public class CryonisTemplePuzzle implements PlanetPuzzle {
                     }
                     state.addFlag(FLAG_HINT_GIVEN);
                     return "Kamenný golem Nix pomalu pozvedl hlavu a zaduněl:\n\"" + RIDDLE + "\"\n"
-                            + "Na stěně vedle dveří vidíš čtyři kamenné desky: měsíc, slunce, hvězda a kometa "
-                            + "(zatlač je postupně příkazem 'stiskni <deska>', např. 'stiskni mesic').";
+                            + "Na stěně vedle dveří vidíš čtyři pohyblivé kamenné desky: měsíc, slunce, hvězda a kometa.";
                 }
-                return "S kým chceš mluvit? Stojí tu jen Kamenný golem Nix ('mluv nix').";
+                return "S kým chceš mluvit? (nix)";
             case "mackni":
             case "stiskni":
                 return press(t, state);
@@ -104,7 +103,7 @@ public class CryonisTemplePuzzle implements PlanetPuzzle {
                 state.addFlag(FLAG_DOOR_OPEN);
                 return "Čtvrtá deska (" + label + ") zapadla do zdi. Ozvalo se hluboké zadunění, gravitační zámek povolil "
                         + "a kamenné dveře svatyně se otevřely!\n"
-                        + "Na podstavci uvnitř spočívá Tepelný regulátor - seber ho příkazem 'vezmi regulator'.";
+                        + "Na podstavci uvnitř spočívá Tepelný regulátor.";
             }
             return "Deska '" + label + "' s cvaknutím zapadla do stěny (" + progress + "/" + ORDER.size() + ").";
         }

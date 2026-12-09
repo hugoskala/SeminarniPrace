@@ -134,7 +134,7 @@ public class FlyCommand implements Command {
         if (AmazonVirusPuzzle.PLANET_ID.equals(currentId)
                 && state.hasFlag(AmazonVirusPuzzle.FLAG_CAPTURED)
                 && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)) {
-            return "Stráže Amazonek ti blokují cestu k lodi. Nejdřív musíš pomoct vyléčit nákazu v osadě ('mluv nacelnice').";
+            return "Stráže Amazonek ti blokují cestu k lodi. Nejdřív musíš pomoct vyléčit nákazu v osadě.";
         }
 
         List<Item> remainingEssential = world.getAvailableItemsAt(currentId, state).stream()
@@ -146,8 +146,7 @@ public class FlyCommand implements Command {
 
         if (!forceLeave && !unlockedEssential.isEmpty()) {
             String names = unlockedEssential.stream().map(Item::getName).collect(Collectors.joining(", "));
-            return "Pozor, na místě jsi nechal ležet důležité zásoby (" + names + ")! "
-                    + "Seber je nejdřív příkazem 'vezmi vse', ať neodlétáš s prázdnou.";
+            return "Pozor, na místě jsi ještě nechal důležité zásoby (" + names + "). Neodlétej s prázdnou.";
         }
 
         String warnFlag = LEAVE_WARN_PREFIX + currentId;

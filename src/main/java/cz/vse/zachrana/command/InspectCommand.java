@@ -155,11 +155,6 @@ public class InspectCommand implements Command {
             sb.append(label).append(itemNames);
         }
 
-        String nextStep = buildNextStepHint(world, location.getId(), unlockedItems, state);
-        if (!nextStep.isEmpty()) {
-            sb.append("\n").append(nextStep);
-        }
-
         return sb.toString();
     }
 
@@ -200,73 +195,5 @@ public class InspectCommand implements Command {
             default:
                 return "";
         }
-    }
-
-    private static String buildNextStepHint(
-            WorldDefinition world,
-            String locationId,
-            List<Item> unlockedItems,
-            GameState state
-    ) {
-        switch (locationId) {
-            case GameState.START_LOCATION_ID:
-                if (state.isDriveRepaired()) {
-                    return "Další krok: odlet";
-                }
-                if (state.getInventory().countDriveParts() >= GameState.REQUIRED_DRIVE_PARTS) {
-                    return "Další krok: oprav";
-                }
-                return "Možné akce: mapa | prohledni pohon | let <planeta> | ukoly";
-            case AtlantisDivePuzzle.PLANET_ID:
-                if (!state.hasFlag(AtlantisDivePuzzle.FLAG_SOLVED)) {
-                    return state.hasFlag(AtlantisDivePuzzle.FLAG_SCHEMA_READ)
-                            ? "Možné akce: ponor (podle schématu z přídě) | prohledni prid | let mustek"
-                            : "Možné akce: prohledni prid | ponor | let mustek";
-                }
-                return !unlockedItems.isEmpty()
-                        ? "Další krok: vezmi kondenzator"
-                        : "Další krok: let mustek";
-            case AmazonVirusPuzzle.PLANET_ID:
-                if (!state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)) {
-                    return state.hasFlag(AmazonVirusPuzzle.FLAG_TALKED_HEALER)
-                            ? "Možné akce: prohledni chyse | pouzij <název léku>"
-                            : "Možné akce: mluv nacelnice | mluv bojovnice | mluv lecitelka | prohledni chyse";
-                }
-                return "Další krok: let mustek";
-            case PyrosDronePuzzle.PLANET_ID:
-                if (!state.hasFlag(PyrosDronePuzzle.FLAG_DRONE_DIVERTED)) {
-                    return state.hasFlag(PyrosDronePuzzle.FLAG_SENSOR_CHECKED)
-                            ? "Možné akce: zadej <kód z čidla> | mluv jarmila"
-                            : "Možné akce: mluv jarmila | prohledni cidlo | zadej <kód>";
-                }
-                return hasEssentialItemsLeft(world, locationId, state)
-                        ? "Další krok: vezmi vse (nebo jednotlivě 'vezmi <předmět>')"
-                        : "Další krok: let mustek";
-            case CryonisTemplePuzzle.PLANET_ID:
-                if (!state.hasFlag(CryonisTemplePuzzle.FLAG_DOOR_OPEN)) {
-                    return state.hasFlag(CryonisTemplePuzzle.FLAG_HINT_GIVEN)
-                            ? "Možné akce: stiskni <deska> (mesic / slunce / hvezda / kometa) | mluv nix"
-                            : "Možné akce: mluv nix | prohledni desky | stiskni <deska>";
-                }
-                return !unlockedItems.isEmpty()
-                        ? "Další krok: vezmi regulator"
-                        : "Další krok: let mustek";
-            case BrrakisDesertPuzzle.PLANET_ID:
-                if (!state.hasFlag(BrrakisDesertPuzzle.FLAG_WRECK_REACHED)) {
-                    return state.isHasSandwalk()
-                            ? "Další krok: jdi vrak"
-                            : "Možné akce: mluv spargar | prohledni pisek | prohledni vrak";
-                }
-                return hasEssentialItemsLeft(world, locationId, state)
-                        ? "Další krok: vezmi vse (nebo jednotlivě 'vezmi <předmět>')"
-                        : "Další krok: let mustek";
-            default:
-                return "";
-        }
-    }
-
-    private static boolean hasEssentialItemsLeft(WorldDefinition world, String locationId, GameState state) {
-        return world.getAvailableItemsAt(locationId, state).stream()
-                .anyMatch(TakeCommand::isEssentialItem);
     }
 }

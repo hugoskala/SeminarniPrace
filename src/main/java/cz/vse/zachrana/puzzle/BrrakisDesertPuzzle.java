@@ -44,10 +44,10 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
                     state.setHasSandwalk(true);
                     return "Domorodec Spargar: Viděl jsem ten váš tanker padat z nebe. Přeživší se rozběhli přes duny ke skalám, "
                             + "jenže pravidelný dusot bot přivolá červy během pár vteřin.\n"
-                            + "Spargar ti na kraji písku ukazuje lámavý, klouzavý krok bez pravidelného rytmu - naučil ses písečnou chůzi!\n"
-                            + "Teď už můžeš bezpečně přejít duny k tankeru příkazem 'jdi vrak' (nebo 'jdi pisek').";
+                            + "Spargar ti na kraji písku ukazuje lámavý, klouzavý krok bez pravidelného rytmu - naučil ses písečnou chůzi! "
+                            + "Teď už můžeš bezpečně přejít přes písek k tankeru.";
                 }
-                return "S kým chceš mluvit? Na skalách stojí Domorodec Spargar ('mluv spargar').";
+                return "S kým chceš mluvit? (spargar)";
             case "prohledni":
                 if (matches(target, "vrak", "tanker")) {
                     if (isSolved(state)) {
@@ -58,8 +58,8 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
                 }
                 return "Písek mezi skalami a tankerem se občas zachvěje, jako by pod ním plavalo něco obrovského. "
                         + (state.isHasSandwalk()
-                        ? "S písečnou chůzí od Spargara už přes něj můžeš bezpečně přejít ('jdi vrak')."
-                        : "Vkročit tam běžným krokem by znamenalo jistou smrt - nejdřív si promluv se Spargarem ('mluv spargar').");
+                        ? "S písečnou chůzí od Spargara už přes něj dokážeš bezpečně přejít."
+                        : "Vkročit tam běžným krokem by znamenalo jistou smrt - raději se nejdřív poraď se Spargarem.");
             case "prejdi":
             case "jdi":
                 return cross(target, state);
@@ -83,7 +83,6 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
         state.addFlag(FLAG_WRECK_REACHED);
         return "Nepravidelným klouzavým krokem písečné chůze jsi překonal otevřené duny. Otřesy pod pískem tě minuly "
                 + "a bezpečně jsi dorazil k rozlomenému tankeru!\n"
-                + "V útrobách vraku leží Fázový stabilizátor a dvě nádrže paliva - seber je příkazem 'vezmi vse' "
-                + "(nebo jednotlivě 'vezmi stabilizator', 'vezmi palivo').";
+                + "V útrobách vraku leží Fázový stabilizátor a dvě nádrže paliva.";
     }
 }

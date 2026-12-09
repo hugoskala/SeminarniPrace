@@ -44,21 +44,20 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
                                 + "Já tu v krytu počkám na evakuační loď - až odletíš ze soustavy, pošli záchranářům moje souřadnice.";
                     }
                     if (state.hasFlag(FLAG_SENSOR_CHECKED)) {
-                        return "Inženýrka Jarmila: Čidlo hlásí 472.1? Výborně, vynech desetinnou tečku a naťukej to do konzole "
-                                + "příkazem 'zadej 4721'. Tím drona odkloníš do doku.";
+                        return "Inženýrka Jarmila: Už jsi viděl hodnotu na čidle? Stačí vynechat desetinnou tečku "
+                                + "a zadat čtyřmístný kód do servisní konzole dronu.";
                     }
                     return "Inženýrka Jarmila: Konečně živý člověk! Po otřesech se náš strážný dron přepnul do karantény "
                             + "a odřízl mě od skladu s náhradním Jádrem i palivem. Můj únikový modul shořel, takže ti zásoby "
                             + "klidně přenechám, když po úniku pošleš záchranářům moje souřadnice.\n"
-                            + "Servisní PIN dronu se bere z hodnoty tlaku na venkovním čidle bez desetinné tečky - mrkni na něj "
-                            + "('prohledni cidlo') a pak kód zadej ('zadej <kód>').";
+                            + "Servisní PIN dronu se bere z hodnoty tlaku na venkovním čidle bez desetinné tečky - zkontroluj ho a zadej kód konzoli.";
                 }
-                return "S kým chceš mluvit? Je tu Inženýrka Jarmila ('mluv jarmila') a Dron ('mluv dron').";
+                return "S kým chceš mluvit? (jarmila / dron)";
             case "prohledni":
                 if (matches(target, "cidl", "senzor")) {
                     state.addFlag(FLAG_SENSOR_CHECKED);
                     return "Venkovní tlakové čidlo stanice ukazuje na displeji hodnotu 472.1.\n"
-                            + "Pod displejem je štítek: Servisní PIN dronu = hodnota tlaku bez desetinné tečky (zadej příkazem 'zadej <kód>').";
+                            + "Pod displejem je štítek: Servisní PIN dronu = hodnota tlaku bez desetinné tečky.";
                 }
                 return "Nic zajímavého jsi nenašel.";
             case "zadej":
@@ -79,8 +78,8 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
         if (digits.equals(CODE)) {
             state.addFlag(FLAG_DRONE_DIVERTED);
             return "Servisní konzole zapípala zeleně! Strážný dron sklopil zbraň, odletěl do nabíjecího doku a vrata skladu se otevřela.\n"
-                    + "Uvnitř leží Jádro, Palivo (Pyros) a Opravná sada - seber je příkazem 'vezmi vse' (nebo jednotlivě 'vezmi <předmět>').";
+                    + "Uvnitř leží Jádro, Palivo (Pyros) a Opravná sada.";
         }
-        return "Konzole zabzučela červeně - neplatný kód. (Hodnotu zjistíš příkazem 'prohledni cidlo'.)";
+        return "Konzole zabzučela červeně - neplatný kód.";
     }
 }

@@ -48,7 +48,7 @@ public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
         if (!state.hasFlag(FLAG_CAPTURED) && !isSolved(state)) {
             state.addFlag(FLAG_CAPTURED);
             return "Sotva se rampa tvé lodi dotkla země, z pralesa vystoupily ozbrojené Amazonky a odvedly tě do osady. "
-                    + "Cestu zpět k lodi hlídají stráže - nejdřív si promluv s Náčelnicí ('mluv nacelnice').";
+                    + "Cestu zpět k lodi hlídají stráže.";
         }
         switch (action) {
             case "pristani":
@@ -86,12 +86,11 @@ public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
                 return "Kmenová léčitelka: Bylinný extrakt zabral přesně na kořen té horečky. Zachránil jsi celou osadu.";
             }
             state.addFlag(FLAG_TALKED_HEALER);
-            return "Kmenová léčitelka: V chýši ('prohledni chyse') mám tři hotové přípravky, ale bojím se vybrat špatně. "
+            return "Kmenová léčitelka: V chýši mám tři hotové přípravky, ale bojím se vybrat špatně. "
                     + "Ohnivý odvar prudce zahřívá krev při podchlazení, takže u vysoké horečky by nemocným jen přitížil. "
-                    + "Stříbrná mast zase léčí výhradně vnější rány na kůži. Vyber ten správný lék a podej ho ('pouzij <lék>').";
+                    + "Stříbrná mast zase léčí výhradně vnější rány na kůži. Vyber z chýše správný lék a podej ho nemocným.";
         }
-        return "S kým chceš mluvit? Jsou tu: Náčelnice ('mluv nacelnice'), Nemocná bojovnice ('mluv bojovnice'), "
-                + "Kmenová léčitelka ('mluv lecitelka').";
+        return "S kým chceš mluvit? (nacelnice / bojovnice / lecitelka)";
     }
 
     private String useMedicine(String target, GameState state) {
@@ -99,15 +98,14 @@ public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
             return "Kmen je už vyléčený.";
         }
         if (!state.hasFlag(FLAG_TALKED_HEALER)) {
-            return "Amazonky ti nedovolí podávat léky naslepo. Nejdřív si promluv s Kmenovou léčitelkou ('mluv lecitelka').";
+            return "Amazonky ti nedovolí podávat léky naslepo. Nejdřív se poraď s Kmenovou léčitelkou.";
         }
         String normalized = target.replace('_', ' ');
         if (normalized.contains("bylinny") || normalized.contains("extrakt") || normalized.contains("bylink")) {
             state.addFlag(FLAG_CURED);
             return "Podal jsi nemocné bojovnici Bylinný extrakt. Během chvíle jí klesla horečka a závrať ustoupila - "
                     + "léčitelka okamžitě začíná rozdávat lék ostatním.\n"
-                    + "Náčelnice ti s úklonou předává Termoizolační plášť (přidán do inventáře) a stráže uvolňují cestu k lodi.\n"
-                    + "Nyní se můžeš vrátit na palubu příkazem 'let mustek' - s pláštěm už přežiješ i na Pyrosu, Cryonisu a Brrakisu.";
+                    + "Náčelnice ti s úklonou předává Termoizolační plášť (přidán do inventáře) a stráže uvolňují cestu zpět k lodi.";
         }
         if (matches(normalized, "ohnivy", "odvar")) {
             return "Podal jsi kapku Ohnivého odvaru, ale bojovnici okamžitě stoupla horečka ještě výš. Tohle není správný lék!";
