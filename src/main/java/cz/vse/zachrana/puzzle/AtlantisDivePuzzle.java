@@ -48,7 +48,7 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
             return "Než se ponoříš, prohlédni vyčnívající příď vraku - je na ní schéma chodeb.";
         }
         return "Čitelná část schématu: " + describePartialRoute()
-                + ". Nečitelné odbočky musíš vyzkoušet pod vodou - chyba stojí 1 kyslík a vrátí tě na začátek.";
+                + ". Nečitelné odbočky musíš vyzkoušet pod vodou. Když zvolíš slepou chodbu, ztratíš 1 dílek kyslíku a vrátíš se na předchozí rozcestí, kde můžeš zkusit druhou odbočku.";
     }
 
     @Override
