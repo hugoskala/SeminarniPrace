@@ -5,7 +5,7 @@
     "description": "Nákaza v osadě Amazonek zasáhla i tebe. Prozkoumej nalezenou lidskou lékárničku, vyslechni náčelnici i léčitelku a vyvoď jedinou bezpečnou ampuli do bio-rozprašovače.",
     "locationId": "amazon",
     "completionFlag": "amazon_cured",
-    "hint": "Prohlédni lékárničku ('prohledni lekarnicka'), promluv s náčelnicí a léčitelkou a spusť jedinou bezpečnou ampuli ('pouzij kryogel' / 'serum' / 'pyroxin').",
+    "hint": "Prohlédni lékárničku ('prozkoumat lekarnicka'), promluv s náčelnicí a léčitelkou a spusť jedinou bezpečnou ampuli ('pouzij kryogel' / 'serum' / 'pyroxin').",
     "rewardItemId": "termoizolacni_plast"
   },
   {
@@ -14,7 +14,7 @@
     "description": "Najdi schéma chodeb na vyčnívající přídi lodi, ponoř se do zatopeného trupu a vyzvedni ze strojovny Kvantový kondenzátor.",
     "locationId": "atlantis",
     "completionFlag": "atlantis_solved",
-    "hint": "Prohlédni příď vraku ('prohledni prid'), ponoř se ('ponor') a drž se pěti směrů ze schématu.",
+    "hint": "Prohlédni příď vraku ('prozkoumat prid'), ponoř se ('ponor') a drž se pěti směrů ze schématu.",
     "rewardItemId": "kvantovy_kondenzator"
   },
   {
@@ -23,7 +23,7 @@
     "description": "Domluv se s inženýrkou Jarmilou, zjisti hodnotu na venkovním čidle a odstav strážného drona kódem, abys získal Jádro a palivo.",
     "locationId": "pyros",
     "completionFlag": "pyros_drone_diverted",
-    "hint": "Prohlédni čidlo ('prohledni cidlo') a zadej čtyřmístné číslo bez desetinné tečky ('zadej <kód>').",
+    "hint": "Prohlédni čidlo ('prozkoumat cidlo') a zadej čtyřmístné číslo bez desetinné tečky ('zadej <kód>').",
     "rewardItemId": "jadro"
   },
   {

@@ -30,17 +30,17 @@ public class InspectCommand implements Command {
 
     @Override
     public String getName() {
-        return "prohledni";
+        return "prozkoumat";
     }
 
     @Override
     public List<String> getAliases() {
-        return List.of("prozkoumej", "rozhlidni", "rozhledni", "koukni");
+        return List.of("prohledni", "prozkoumej", "rozhlidni", "rozhledni", "koukni");
     }
 
     @Override
     public String getDescription() {
-        return "Prohlédne aktuální lokalitu nebo konkrétní objekt, předmět či postavu.";
+        return "Prozkoumá aktuální lokalitu nebo konkrétní objekt, předmět či postavu.";
     }
 
     @Override
@@ -98,7 +98,7 @@ public class InspectCommand implements Command {
         if (AtlantisDivePuzzle.PLANET_ID.equals(locationId)
                 && (norm.contains("prid") || norm.contains("lod") || norm.contains("schema"))) {
             return puzzles.find(locationId)
-                    .map(p -> p.handleAction("prohledni", "pride", state))
+                    .map(p -> p.handleAction("prozkoumat", "pride", state))
                     .orElse(null);
         }
         if (AmazonVirusPuzzle.PLANET_ID.equals(locationId)
@@ -106,19 +106,19 @@ public class InspectCommand implements Command {
                 || norm.contains("skrink") || norm.contains("ampul") || norm.contains("lek")
                 || norm.contains("manual") || norm.contains("rozprasovac"))) {
             return puzzles.find(locationId)
-                    .map(p -> p.handleAction("prohledni", norm, state))
+                    .map(p -> p.handleAction("prozkoumat", norm, state))
                     .orElse(null);
         }
         if (PyrosDronePuzzle.PLANET_ID.equals(locationId)
                 && (norm.contains("cidl") || norm.contains("senzor"))) {
             return puzzles.find(locationId)
-                    .map(p -> p.handleAction("prohledni", norm, state))
+                    .map(p -> p.handleAction("prozkoumat", norm, state))
                     .orElse(null);
         }
         if (BrrakisDesertPuzzle.PLANET_ID.equals(locationId)
                 && (norm.contains("vrak") || norm.contains("tanker") || norm.contains("pisek") || norm.contains("poust"))) {
             return puzzles.find(locationId)
-                    .map(p -> p.handleAction("prohledni", norm, state))
+                    .map(p -> p.handleAction("prozkoumat", norm, state))
                     .orElse(null);
         }
         return null;

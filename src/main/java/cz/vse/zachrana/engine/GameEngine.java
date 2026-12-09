@@ -135,7 +135,7 @@ public class GameEngine {
     public String processLine(String line) {
         CommandParser.ParsedCommand parsed = parser.parse(line);
         if (parsed.isEmpty()) {
-            return "Zadej příkaz (např. 'prohledni', 'mapa' nebo 'napoveda').";
+            return "Zadej příkaz (např. 'prozkoumat', 'mapa' nebo 'napoveda').";
         }
 
         Command command = commands.get(parsed.name());
@@ -153,7 +153,7 @@ public class GameEngine {
             if (puzzleResponse != null) {
                 response = puzzleResponse;
             } else {
-                response = "Příkaz '" + parsed.name() + "' neznám. Zkus 'prohledni' pro přehled místa nebo 'napoveda'.";
+                response = "Příkaz '" + parsed.name() + "' neznám. Zkus 'prozkoumat' pro přehled místa nebo 'napoveda'.";
             }
         }
 

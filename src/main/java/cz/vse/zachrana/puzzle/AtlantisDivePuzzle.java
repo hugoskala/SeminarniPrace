@@ -4,7 +4,7 @@ import cz.vse.zachrana.model.GameState;
 
 /**
  * Atlantis: prohlédnutí přídě odhalí trasu, ponor je série voleb vlevo/vpravo.
- * Akce: prohledni (pride), ponor, vlevo, vpravo (i jako jdi/plav + směr), vyplav.
+ * Akce: prozkoumat (pride), ponor, vlevo, vpravo (i jako jdi/plav + směr), vyplav.
  * Průběh ponoru se nikam neukládá - po načtení hry se ponor začíná znovu.
  */
 public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
@@ -54,12 +54,13 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
     @Override
     protected String process(String action, String target, GameState state) {
         if (isSolved(state)) {
-            if ("prohledni".equals(action)) {
+            if ("prozkoumat".equals(action) || "prohledni".equals(action)) {
                 return "Zatopenou strojovnu Kormoránu už jsi prohledal a Kvantový kondenzátor máš u sebe.";
             }
             return "Ponor do strojovny už máš úspěšně za sebou.";
         }
         switch (action) {
+            case "prozkoumat":
             case "prohledni":
                 return inspect(target, state);
             case "ponor":

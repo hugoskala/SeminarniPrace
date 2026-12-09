@@ -20,7 +20,7 @@
     "locationId": "pyros",
     "role": "Strážný dron",
     "greeting": "KARANTÉNNÍ REŽIM AKTIVNÍ. Vstup do skladu energetického jádra zamítnut. Zadejte čtyřmístný servisní kód na konzoli.",
-    "hint": "Servisní kód zjistíš na venkovním čidle stanice ('prohledni cidlo') po domluvě s Jarmilou.",
+    "hint": "Servisní kód zjistíš na venkovním čidle stanice ('prozkoumat cidlo') po domluvě s Jarmilou.",
     "solvedDialogue": "SERVISNÍ REŽIM POTVRZEN. Dron vyčkává v nabíjecím doku, vstup do skladu je volný.",
     "solvedFlag": "pyros_drone_diverted",
     "grantsFlag": null,

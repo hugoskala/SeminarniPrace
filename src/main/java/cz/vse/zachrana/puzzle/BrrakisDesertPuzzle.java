@@ -5,7 +5,7 @@ import cz.vse.zachrana.model.GameStatus;
 
 /**
  * Brrakis: Spargar naučí písečnou chůzi, bez ní přechod pouště znamená smrt od červů.
- * Akce: mluv (spargar), prohledni, prejdi/jdi (pisek/poust/vrak).
+ * Akce: mluv (spargar), prozkoumat, prejdi/jdi (pisek/poust/vrak).
  */
 public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
 
@@ -48,6 +48,7 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
                             + "Teď už můžeš bezpečně přejít přes písek k tankeru.";
                 }
                 return "S kým chceš mluvit? (spargar)";
+            case "prozkoumat":
             case "prohledni":
                 if (matches(target, "vrak", "tanker")) {
                     if (isSolved(state)) {

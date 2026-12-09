@@ -4,7 +4,7 @@ import cz.vse.zachrana.model.GameState;
 
 /**
  * Pyros: rozhovor s Jarmilou, kontrola čidla (odhalí kód) a zadání kódu pro odklonění drona.
- * Akce: mluv (jarmila), prohledni (cidlo), zadej (kód).
+ * Akce: mluv (jarmila), prozkoumat (cidlo), zadej (kód).
  */
 public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
 
@@ -29,7 +29,7 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
             return "Dron je v doku a sklad je otevřený - nezapomeň sebrat vybavení ('vezmi vse') a vrátit se na loď ('let mustek').";
         }
         if (!state.hasFlag(FLAG_SENSOR_CHECKED)) {
-            return "Promluv s Jarmilou ('mluv jarmila') a zkontroluj venkovní čidlo stanice ('prohledni cidlo').";
+            return "Promluv s Jarmilou ('mluv jarmila') a zkontroluj venkovní čidlo stanice ('prozkoumat cidlo').";
         }
         return "Čidlo ukazovalo 472.1 - zadej čtyřmístný kód bez tečky příkazem 'zadej 4721'.";
     }
@@ -53,6 +53,7 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
                             + "Servisní PIN dronu se bere z hodnoty tlaku na venkovním čidle bez desetinné tečky - zkontroluj ho a zadej kód konzoli.";
                 }
                 return "S kým chceš mluvit? (jarmila / dron)";
+            case "prozkoumat":
             case "prohledni":
                 if (matches(target, "cidl", "senzor")) {
                     state.addFlag(FLAG_SENSOR_CHECKED);

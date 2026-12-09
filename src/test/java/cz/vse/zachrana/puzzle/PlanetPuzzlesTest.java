@@ -20,7 +20,7 @@ class PlanetPuzzlesTest {
     void atlantisCorrectRouteSolves() {
         AtlantisDivePuzzle puzzle = new AtlantisDivePuzzle();
         GameState state = at("atlantis");
-        puzzle.handleAction("prohledni", "pride", state);
+        puzzle.handleAction("prozkoumat", "pride", state);
         assertTrue(state.hasFlag("atlantis_schema_read"));
         puzzle.handleAction("ponor", "", state);
         for (String dir : new String[]{"vlevo", "vpravo", "vpravo", "vlevo", "vpravo"}) {
@@ -70,7 +70,7 @@ class PlanetPuzzlesTest {
         GameState state = at("amazon");
         puzzle.handleAction("pristani", "", state);
         assertTrue(state.hasFlag("amazon_captured"));
-        puzzle.handleAction("prohledni", "lekarnicka", state);
+        puzzle.handleAction("prozkoumat", "lekarnicka", state);
         assertTrue(state.hasFlag("amazon_inspected_kit"));
         puzzle.handleAction("mluv", "Náčelnice", state);
         puzzle.handleAction("mluv", "léčitelka", state);
@@ -86,7 +86,7 @@ class PlanetPuzzlesTest {
         AmazonVirusPuzzle puzzle = new AmazonVirusPuzzle();
         GameState state = at("amazon");
         puzzle.handleAction("pristani", "", state);
-        puzzle.handleAction("prohledni", "lekarnicka", state);
+        puzzle.handleAction("prozkoumat", "lekarnicka", state);
         puzzle.handleAction("pouzij", "kryogel", state);
         assertFalse(puzzle.isSolved(state));
         assertFalse(state.hasFlag("amazon_cured"));
@@ -98,7 +98,7 @@ class PlanetPuzzlesTest {
         AmazonVirusPuzzle puzzle = new AmazonVirusPuzzle();
         GameState state = at("amazon");
         puzzle.handleAction("pristani", "", state);
-        puzzle.handleAction("prohledni", "lekarnicka", state);
+        puzzle.handleAction("prozkoumat", "lekarnicka", state);
         puzzle.handleAction("pouzij", "pyroxin", state);
         assertFalse(puzzle.isSolved(state));
         assertFalse(state.hasFlag("amazon_cured"));
@@ -112,7 +112,7 @@ class PlanetPuzzlesTest {
         PyrosDronePuzzle puzzle = new PyrosDronePuzzle();
         GameState state = at("pyros");
         puzzle.handleAction("mluv", "Jarmila", state);
-        puzzle.handleAction("prohledni", "čidlo", state);
+        puzzle.handleAction("prozkoumat", "čidlo", state);
         assertTrue(state.hasFlag("pyros_sensor_checked"));
         puzzle.handleAction("zadej", "4721", state);
         assertTrue(puzzle.isSolved(state));

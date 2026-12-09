@@ -7,7 +7,7 @@ import cz.vse.zachrana.model.GameStatus;
  * Amazon: po přistání tě Amazonky zadrží a nákaza zasáhne i tebe.
  * Musíš prozkoumat nalezenou lidskou lékárničku, vyslechnout náčelnici a léčitelku
  * a vyvodit jedinou bezpečnou ampuli do bio-rozprašovače. Špatná volba zabije tebe i kmen.
- * Akce: pristani, prohledni (lekarnicka), mluv (nacelnice/lecitelka), pouzij/podej (ampule).
+ * Akce: pristani, prozkoumat (lekarnicka), mluv (nacelnice/lecitelka), pouzij/podej (ampule).
  */
 public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
 
@@ -35,7 +35,7 @@ public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
             return "Nákaza je zažehnána a Termoizolační plášť máš u sebe. Můžeš se vrátit na loď ('let mustek').";
         }
         if (!state.hasFlag(FLAG_INSPECTED_KIT)) {
-            return "Prohlédni lidskou lékárničku ('prohledni lekarnicka'), kterou před tebe Amazonky položily.";
+            return "Prohlédni lidskou lékárničku ('prozkoumat lekarnicka'), kterou před tebe Amazonky položily.";
         }
         if (!state.hasFlag(FLAG_TALKED_CHIEF)) {
             return "Promluv si s Náčelnicí ('mluv nacelnice') a zjisti, odkud se nákaza vzala.";
@@ -62,6 +62,7 @@ public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
         switch (action) {
             case "pristani":
                 return "Už jsi v osadě na Amazonu.";
+            case "prozkoumat":
             case "prohledni":
                 return inspectKit(target, state);
             case "mluv":
@@ -149,7 +150,7 @@ public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
                     + "Špatná ampule zabila tebe i celý kmen.";
         }
         if (!state.hasFlag(FLAG_INSPECTED_KIT)) {
-            return "Nejdřív si prohlédni lékárničku ('prohledni lekarnicka'), ať víš, jaké ampule jsou uvnitř.";
+            return "Nejdřív si prohlédni lékárničku ('prozkoumat lekarnicka'), ať víš, jaké ampule jsou uvnitř.";
         }
         return "Kterou ampuli chceš spustit v rozprašovači? Zadej: 'pouzij kryogel', 'pouzij serum' nebo 'pouzij pyroxin'.";
     }

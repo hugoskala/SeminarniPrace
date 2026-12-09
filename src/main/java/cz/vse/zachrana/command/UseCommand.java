@@ -47,7 +47,7 @@ public class UseCommand implements Command {
         if (raw.isEmpty()) {
             if (onAmazonUncured) {
                 if (!state.hasFlag(AmazonVirusPuzzle.FLAG_INSPECTED_KIT)) {
-                    return "Nejdřív prohlédni lékárničku ('prohledni lekarnicka'), abys věděl, jaké ampule jsou uvnitř.";
+                    return "Nejdřív prohlédni lékárničku ('prozkoumat lekarnicka'), abys věděl, jaké ampule jsou uvnitř.";
                 }
                 return "Kterou ampuli z lékárničky chceš spustit? Zadej: 'pouzij kryogel', 'pouzij serum' nebo 'pouzij pyroxin'.";
             }
