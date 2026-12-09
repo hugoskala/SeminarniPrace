@@ -192,4 +192,66 @@ class FlightAndFuelTest {
         assertEquals(0, state.getFuel());
         assertTrue(state.isItemConsumed("palivo_1"));
     }
+
+    @Test
+    void blockedLastFuelJumpDoesNotConsumeInventoryFuel() {
+        Location pyrosWithFuel = new Location(
+                "pyros", "Pyros", "Vulkanická planeta.", true, true,
+                List.of("palivo_pyros"), List.of(), Map.of(), List.of("pyros")
+        );
+        Location cryonisNoFuel = new Location(
+                "cryonis", "Cryonis", "Ledová planeta.", true, true,
+                List.of(), List.of(), Map.of(), List.of("cryonis")
+        );
+        Location bridge = world.getLocation("lodni_mustek").orElseThrow();
+        Item fuelCanister = new Item(
+                "palivo_pyros", "Palivo (Pyros)", "Kanystr.", ItemType.FUEL, 1, List.of("palivo")
+        );
+        Item invCanister = new Item(
+                "palivo_inv", "Záložní palivo", "Kanystr.", ItemType.FUEL, 1, List.of("palivo")
+        );
+
+        WorldDefinition richWorld = new WorldDefinition(
+                List.of(bridge, pyrosWithFuel, cryonisNoFuel),
+                List.of(protectionCloak, fuelCanister, invCanister),
+                List.of(),
+                List.of()
+        );
+        FlyCommand richFly = new FlyCommand(richWorld, PuzzleRegistry.createDefault());
+        state.getInventory().addItem(protectionCloak);
+        state.getInventory().addItem(invCanister);
+        state.setFuel(0);
+
+        String blocked = richFly.execute(new String[]{"cryonis"}, state);
+        assertEquals("lodni_mustek", state.getCurrentLocationId());
+        assertTrue(blocked.contains("Pyros"));
+        assertEquals(0, state.getFuel());
+        assertTrue(state.getInventory().hasItem("palivo_inv"));
+        assertFalse(state.isItemConsumed("palivo_inv"));
+    }
+
+    @Test
+    void flightToCompletedPlanetIsBlocked() {
+        Location bridge = world.getLocation("lodni_mustek").orElseThrow();
+        Location atlantis = new Location(
+                "atlantis", "Atlantis", "Vodní planeta.", true, false,
+                List.of("kvantovy_kondenzator"), List.of(), Map.of(), List.of("atlantis")
+        );
+        Item condenser = new Item(
+                "kvantovy_kondenzator", "Kvantový kondenzátor", "Součástka.", ItemType.DRIVE_PART, 0, List.of()
+        );
+        WorldDefinition customWorld = new WorldDefinition(
+                List.of(bridge, atlantis),
+                List.of(condenser),
+                List.of(),
+                List.of()
+        );
+        FlyCommand customFly = new FlyCommand(customWorld, PuzzleRegistry.createDefault());
+        state.markItemCollected("kvantovy_kondenzator");
+
+        String response = customFly.execute(new String[]{"atlantis"}, state);
+        assertEquals("lodni_mustek", state.getCurrentLocationId());
+        assertEquals(GameState.INITIAL_FUEL, state.getFuel());
+        assertTrue(response.contains("všechno potřebné získal"));
+    }
 }

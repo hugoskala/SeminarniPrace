@@ -137,8 +137,12 @@ public class GameEngine {
         Command command = commands.get(parsed.name());
         String response;
         if (command != null) {
-            response = command.execute(parsed.args(), state);
+            String[] commandArgs = (command instanceof SaveCommand || command instanceof LoadCommand)
+                    ? CommandParser.extractRawArgs(line)
+                    : parsed.args();
+            response = command.execute(commandArgs, state);
             if (command instanceof LoadCommand && response.startsWith("Hra byla načtena")) {
+                puzzles.resetAll();
                 Optional<Location> loc = world.getLocation(state.getCurrentLocationId());
                 if (loc.isPresent()) {
                     response = response + "\n\n" + InspectCommand.formatLocationOverview(world, loc.get(), state);

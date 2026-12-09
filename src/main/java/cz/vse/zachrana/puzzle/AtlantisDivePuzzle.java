@@ -36,6 +36,12 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
     }
 
     @Override
+    public void resetRuntimeState() {
+        diving = false;
+        step = 0;
+    }
+
+    @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {
             return "Kvantový kondenzátor už máš u sebe, na Atlantis tu nic dalšího nezbývá.";
@@ -60,9 +66,13 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
             case "prohledni":
                 return inspect(target, state);
             case "ponor":
+                if (diving) {
+                    return "Už jsi pod vodou (kyslík: " + state.getOxygen() + "/" + GameState.MAX_OXYGEN
+                            + "). Zvol odbočku 'vlevo' nebo 'vpravo' (případně 'vyplav').";
+                }
                 diving = true;
                 step = 0;
-                return "Zadržel jsi dech a ponořil ses do zatopeného trupu lodi Kormorán (kyslík: "
+                return "Zapnul jsi nouzovou kyslíkovou bombu a ponořil ses do zatopeného trupu lodi Kormorán (kyslík: "
                         + state.getOxygen() + "/" + GameState.MAX_OXYGEN + ").\n"
                         + "Před tebou se chodba dělí na dvě větve: vlevo a vpravo.";
             case "vyplav":
@@ -71,7 +81,8 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
                 }
                 diving = false;
                 step = 0;
-                return "Vyplaval jsi zpět na hladinu a zhluboka se nadechl (zbývající zásoba kyslíku: "
+                state.setOxygen(GameState.MAX_OXYGEN);
+                return "Vyplaval jsi zpět na hladinu a doplnil nouzovou kyslíkovou bombu (kyslík: "
                         + state.getOxygen() + "/" + GameState.MAX_OXYGEN + ").";
             case "zpet":
             case "predchozi":
@@ -126,20 +137,7 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
             return "Jsi už na začátku ponoru.";
         }
         step = 0;
-        return spendOxygenAndDescribe(state, "Vrátil ses na začátek ponoru");
-    }
-
-    private String spendOxygenAndDescribe(GameState state, String action) {
-        int oxygen = Math.max(0, state.getOxygen() - 1);
-        if (oxygen == 0) {
-            step = 0;
-            diving = false;
-            state.setOxygen(GameState.MAX_OXYGEN);
-            return action + ". Došla zásoba kyslíku, takže ses vrátil na hladinu a ponor musíš začít znovu. Přístroj byl doplněn (kyslík: "
-                    + state.getOxygen() + "/" + GameState.MAX_OXYGEN + ").";
-        }
-        state.setOxygen(oxygen);
-        return action + " a spotřeboval jsi jeden dílek kyslíku (zbývá " + oxygen + "/" + GameState.MAX_OXYGEN + ").";
+        return "Vrátil ses na začátek ponoru. Kyslík: " + state.getOxygen() + "/" + GameState.MAX_OXYGEN + ".";
     }
 
     private String inspect(String target, GameState state) {

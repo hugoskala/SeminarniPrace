@@ -16,4 +16,8 @@ public interface PlanetPuzzle {
 
     // Zpracuje akci hráče na planetě
     String handleAction(String action, String target, GameState state);
+
+    // Resetuje rozpracovaný běhový stav hádanky mimo GameState (např. po načtení uložené hry)
+    default void resetRuntimeState() {
+    }
 }

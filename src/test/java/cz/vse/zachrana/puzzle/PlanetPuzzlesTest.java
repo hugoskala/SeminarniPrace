@@ -210,4 +210,32 @@ class PlanetPuzzlesTest {
         }
         assertTrue(registry.find("lodni_mustek").isEmpty());
     }
+
+    @Test
+    void atlantisVyplavRefillsOxygenAndResetsDive() {
+        AtlantisDivePuzzle puzzle = new AtlantisDivePuzzle();
+        GameState state = at("atlantis");
+        puzzle.handleAction("ponor", "", state);
+        puzzle.handleAction("vpravo", "", state); // chyba -> 1/2 kyslíku
+        assertEquals(GameState.MAX_OXYGEN - 1, state.getOxygen());
+
+        String out = puzzle.handleAction("vyplav", "", state);
+        assertTrue(out.contains("doplnil"));
+        assertEquals(GameState.MAX_OXYGEN, state.getOxygen());
+        assertTrue(puzzle.handleAction("vlevo", "", state).contains("ponor"));
+    }
+
+    @Test
+    void pyrosNonFourDigitCodeDoesNotConsumeAttempt() {
+        PyrosDronePuzzle puzzle = new PyrosDronePuzzle();
+        GameState state = at("pyros");
+
+        String shortOut = puzzle.handleAction("zadej", "123", state);
+        assertTrue(shortOut.contains("4 číslice"));
+        assertEquals(PyrosDronePuzzle.MAX_ATTEMPTS, puzzle.getRemainingAttempts());
+
+        String longOut = puzzle.handleAction("zadej", "12345", state);
+        assertTrue(longOut.contains("4 číslice"));
+        assertEquals(PyrosDronePuzzle.MAX_ATTEMPTS, puzzle.getRemainingAttempts());
+    }
 }

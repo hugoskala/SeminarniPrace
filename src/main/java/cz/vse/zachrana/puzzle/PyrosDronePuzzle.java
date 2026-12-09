@@ -31,6 +31,11 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
         return state.hasFlag(FLAG_DRONE_DIVERTED);
     }
 
+    @Override
+    public void resetRuntimeState() {
+        failedAttempts = 0;
+    }
+
     public int getRemainingAttempts() {
         return Math.max(0, MAX_ATTEMPTS - failedAttempts);
     }
@@ -112,8 +117,8 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
             return "Pancéřové dveře krytu už jsou otevřené.";
         }
         String digits = target.replaceAll("\\D", "");
-        if (digits.isEmpty()) {
-            return "Zadej čtyřmístný číselný kód, například: zadej 1234.";
+        if (digits.length() != 4) {
+            return "Kód musí mít přesně 4 číslice (pokus se nepočítá), například: zadej 1234.";
         }
         if (digits.equals(CODE)) {
             failedAttempts = 0;

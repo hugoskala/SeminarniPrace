@@ -24,7 +24,7 @@
     "npcIds": [],
     "inspectables": {
       "prid": "Na rezavém plášti přídě někdo z posádky Kormoránu vyryl nouzové schéma zatopených chodeb ke strojovně. Část rytiny ale zničila koroze - přečteš jen: vlevo -> vpravo -> [nečitelné] -> vlevo -> [nečitelné].",
-      "vrak": "Zásobovací loď Kormorán se při nouzovém přistání rozlomila. Chodby pod hladinou jsou zatopené a bez skafandru s dýchacím přístrojem je musíš proplavat na jeden nádech. Před ponorem se vyplatí prohlédnout příď."
+      "vrak": "Zásobovací loď Kormorán se při nouzovém přistání rozlomila. Chodby pod hladinou jsou zatopené a tvá nouzová kyslíková bomba ze skafandru vystačí jen na jeden ponor — při návratu na hladinu ji ale vždy doplníš. Před ponorem se vyplatí prohlédnout příď."
     },
     "aliases": ["atlantis", "vodni planeta"]
   },

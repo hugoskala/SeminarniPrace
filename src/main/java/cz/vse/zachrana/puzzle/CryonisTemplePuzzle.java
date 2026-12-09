@@ -43,6 +43,11 @@ public class CryonisTemplePuzzle implements PlanetPuzzle {
     }
 
     @Override
+    public void resetRuntimeState() {
+        progress = 0;
+    }
+
+    @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {
             if (!state.isItemCollected("tepelny_regulator")) {

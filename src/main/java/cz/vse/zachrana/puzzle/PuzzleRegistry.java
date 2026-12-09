@@ -35,4 +35,8 @@ public class PuzzleRegistry {
     public Map<String, PlanetPuzzle> getAll() {
         return Collections.unmodifiableMap(puzzles);
     }
+
+    public void resetAll() {
+        puzzles.values().forEach(PlanetPuzzle::resetRuntimeState);
+    }
 }

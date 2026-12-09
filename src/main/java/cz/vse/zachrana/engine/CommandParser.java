@@ -30,4 +30,24 @@ public class CommandParser {
         }
         return String.join(" ", args).trim();
     }
+
+    // Vrátí původní argumenty za názvem příkazu bez odstranění velikosti písmen a diakritiky (pro cesty k souborům)
+    public static String[] extractRawArgs(String line) {
+        if (line == null) {
+            return new String[0];
+        }
+        String trimmed = line.trim();
+        int spaceIdx = -1;
+        for (int i = 0; i < trimmed.length(); i++) {
+            if (Character.isWhitespace(trimmed.charAt(i))) {
+                spaceIdx = i;
+                break;
+            }
+        }
+        if (spaceIdx < 0) {
+            return new String[0];
+        }
+        String rest = trimmed.substring(spaceIdx + 1).trim();
+        return rest.isEmpty() ? new String[0] : new String[]{rest};
+    }
 }

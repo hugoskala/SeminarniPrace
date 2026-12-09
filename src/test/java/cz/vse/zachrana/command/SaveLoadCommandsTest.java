@@ -137,4 +137,31 @@ class SaveLoadCommandsTest {
         String missingOut = engine.processLine("nacti " + tempDir.resolve("neexistuje.json"));
         assertTrue(missingOut.contains("Nepodařilo se načíst hru"));
     }
+
+    @Test
+    void loadResetsRuntimePuzzleStateAndPreservesFilenameDiacritics() throws IOException {
+        WorldDefinition world = new WorldLoader().load();
+        GameState state = new GameState();
+        PuzzleRegistry puzzles = PuzzleRegistry.createDefault();
+        GameEngine engine = new GameEngine(world, puzzles, state);
+
+        Path customSave = tempDir.resolve("MojePozice_Žluťoučký.json");
+        state.setCurrentLocationId("pyros");
+        state.setFuel(2);
+
+        String saveOut = engine.processLine("uloz " + customSave);
+        assertTrue(saveOut.toLowerCase().contains("uložena"));
+        assertTrue(Files.exists(customSave));
+
+        // 2 neplatné pokusy na Pyrosu
+        engine.processLine("zadej 1111");
+        engine.processLine("zadej 2222");
+
+        // Po načtení musí být pokusy resetované zpět na 3
+        String loadOut = engine.processLine("nacti " + customSave);
+        assertTrue(loadOut.toLowerCase().contains("načtena"));
+
+        engine.processLine("zadej 3333");
+        assertEquals(GameStatus.RUNNING, state.getStatus());
+    }
 }

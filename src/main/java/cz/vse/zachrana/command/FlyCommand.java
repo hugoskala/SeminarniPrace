@@ -87,12 +87,23 @@ public class FlyCommand implements Command {
                     + "extrémní teploty na povrchu by tě okamžitě zabily. (Ochrannou výbavu hledej na planetě Amazon.)";
         }
 
+        if (!target.getInitialItemIds().isEmpty() && world.getAvailableItemsAt(target.getId(), state).isEmpty()) {
+            return "Na planetě " + target.getName() + " už jsi všechno potřebné získal. "
+                    + "Další let tam by zbytečně spotřeboval palivo potřebné na zbytek výpravy.";
+        }
+
+        List<Item> fuelItems = state.getInventory().getByType(ItemType.FUEL);
+        if (state.getFuel() < 1 && fuelItems.isEmpty()) {
+            return "Nemáš dostatek paliva k letu na planetu " + target.getName() + ".";
+        }
+
+        String lowFuelWarning = checkSuicidalLastFuelJump(target, state);
+        if (lowFuelWarning != null) {
+            return lowFuelWarning;
+        }
+
         StringBuilder response = new StringBuilder();
         if (state.getFuel() < 1) {
-            List<Item> fuelItems = state.getInventory().getByType(ItemType.FUEL);
-            if (fuelItems.isEmpty()) {
-                return "Nemáš dostatek paliva k letu na planetu " + target.getName() + ".";
-            }
             Item canister = fuelItems.get(0);
             int added = Math.max(1, canister.getFuelAmount());
             state.addFuel(added);
@@ -100,11 +111,6 @@ public class FlyCommand implements Command {
             state.markItemConsumed(canister.getId());
             response.append("Před startem přeléváš ").append(canister.getName())
                     .append(" z inventáře do nádrže (+").append(added).append(" palivo).\n");
-        }
-
-        String lowFuelWarning = checkSuicidalLastFuelJump(target, state);
-        if (lowFuelWarning != null) {
-            return lowFuelWarning;
         }
 
         state.consumeFuel(1);
