@@ -26,7 +26,7 @@ import cz.vse.zachrana.model.GameStatus;
 import cz.vse.zachrana.model.ItemType;
 import cz.vse.zachrana.model.Location;
 import cz.vse.zachrana.model.WorldDefinition;
-import cz.vse.zachrana.puzzle.AtlantisDivePuzzle;
+import cz.vse.zachrana.puzzle.BrrakisDesertPuzzle;
 import cz.vse.zachrana.puzzle.PlanetPuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
 
@@ -157,20 +157,25 @@ public class GameEngine {
             }
         }
 
-        grantAtlantisCapacitorIfSolved();
+        grantPlanetItemsIfSolved();
         checkStranded();
         return response;
     }
 
-    private void grantAtlantisCapacitorIfSolved() {
-        if (state.hasFlag(AtlantisDivePuzzle.FLAG_SOLVED)
-                && !state.isItemCollected("kvantovy_kondenzator")
-                && !state.isItemConsumed("kvantovy_kondenzator")) {
-            world.getItem("kvantovy_kondenzator").ifPresent(item -> {
-                state.getInventory().addItem(item);
-                state.markItemCollected(item.getId());
-            });
-        }
+    private void grantPlanetItemsIfSolved() {
+        puzzles.getAll().values().stream()
+                .filter(puzzle -> puzzle.isSolved(state))
+                .forEach(puzzle -> world.getAvailableItemsAt(puzzle.getPlanetId(), state).forEach(item -> {
+                    if (BrrakisDesertPuzzle.PLANET_ID.equals(puzzle.getPlanetId())
+                            && item.getType() == ItemType.FUEL) {
+                        state.addFuel(Math.max(1, item.getFuelAmount()));
+                        state.markItemCollected(item.getId());
+                        state.markItemConsumed(item.getId());
+                        return;
+                    }
+                    state.getInventory().addItem(item);
+                    state.markItemCollected(item.getId());
+                }));
     }
 
     private String tryPuzzleAction(CommandParser.ParsedCommand parsed) {
