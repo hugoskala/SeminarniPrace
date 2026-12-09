@@ -3,6 +3,7 @@ package cz.vse.zachrana.command;
 import cz.vse.zachrana.engine.CommandParser;
 import cz.vse.zachrana.model.GameState;
 import cz.vse.zachrana.model.Item;
+import cz.vse.zachrana.model.ItemType;
 import cz.vse.zachrana.model.WorldDefinition;
 import cz.vse.zachrana.puzzle.AmazonVirusPuzzle;
 import cz.vse.zachrana.puzzle.AtlantisDivePuzzle;
@@ -58,8 +59,15 @@ public class TakeCommand implements Command {
             return lockMessage;
         }
 
-        state.getInventory().addItem(item);
         state.markItemCollected(item.getId());
+        if (item.getType() == ItemType.FUEL) {
+            int amount = Math.max(1, item.getFuelAmount());
+            state.addFuel(amount);
+            state.markItemConsumed(item.getId());
+            return "Sebrali jste předmět: " + item.getName()
+                    + ". Doplněno " + amount + " paliva (aktuální palivo: " + state.getFuel() + ").";
+        }
+        state.getInventory().addItem(item);
         return "Sebrali jste předmět: " + item.getName() + ".";
     }
 
