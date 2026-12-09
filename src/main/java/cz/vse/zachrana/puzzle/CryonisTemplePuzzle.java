@@ -46,7 +46,7 @@ public class CryonisTemplePuzzle implements PlanetPuzzle {
     public String getHint(GameState state) {
         if (isSolved(state)) {
             if (!state.isItemCollected("tepelny_regulator")) {
-                return "Dveře svatyně jsou otevřené - vezmi Tepelný regulátor příkazem 'vezmi regulator'.";
+                return "Dveře svatyně jsou otevřené - Tepelný regulátor se po nalezení automaticky přidá do inventáře.";
             }
             return "Tepelný regulátor už máš, můžeš se vrátit na loď ('let mustek').";
         }
@@ -103,7 +103,7 @@ public class CryonisTemplePuzzle implements PlanetPuzzle {
                 state.addFlag(FLAG_DOOR_OPEN);
                 return "Čtvrtá deska (" + label + ") zapadla do zdi. Ozvalo se hluboké zadunění, gravitační zámek povolil "
                         + "a kamenné dveře svatyně se otevřely!\n"
-                        + "Na podstavci uvnitř spočívá Tepelný regulátor.";
+                        + "Na podstavci uvnitř spočívá Tepelný regulátor, který se automaticky přidal do inventáře.";
             }
             return "Deska '" + label + "' s cvaknutím zapadla do stěny (" + progress + "/" + ORDER.size() + ").";
         }

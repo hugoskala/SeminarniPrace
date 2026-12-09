@@ -24,7 +24,7 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
     @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {
-            return "Jsi přímo u vraku tankeru - seber vybavení ('vezmi vse') a vrať se na loď ('let mustek').";
+            return "Fázový stabilizátor z vraku máš v inventáři a palivo už je připsané do nádrže - můžeš se vrátit na loď ('let mustek').";
         }
         if (!state.isHasSandwalk()) {
             return "Pod pískem loví pouštní červi. Nejdřív si promluv se Spargarem na skalách ('mluv spargar').";
@@ -84,6 +84,6 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
         state.addFlag(FLAG_WRECK_REACHED);
         return "Nepravidelným klouzavým krokem písečné chůze jsi překonal otevřené duny. Otřesy pod pískem tě minuly "
                 + "a bezpečně jsi dorazil k rozlomenému tankeru!\n"
-                + "V útrobách vraku leží Fázový stabilizátor a dvě nádrže paliva.";
+                + "Fázový stabilizátor byl automaticky přidán do inventáře a dvě nádrže paliva doplnily nádrž o 2 jednotky.";
     }
 }

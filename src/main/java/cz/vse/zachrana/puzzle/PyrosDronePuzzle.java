@@ -38,7 +38,7 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
     @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {
-            return "Dveře krytu jsou otevřené - nezapomeň sebrat vybavení ('vezmi vse') a vrátit se na loď ('let mustek').";
+            return "Dveře krytu jsou otevřené a vybavení ze skladu už máš v inventáři - můžeš se vrátit na loď ('let mustek').";
         }
         if (!state.hasFlag(FLAG_TALKED_JARMILA)) {
             return "Promluv s Jarmilou přes interkom ('mluv jarmila') - zná základní pravidlo nouzového resetu dveří.";
@@ -71,7 +71,7 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
     private String talk(String target, GameState state) {
         if (matches(target, "jarmil", "inzenyr", "interkom")) {
             if (isSolved(state)) {
-                return "Inženýrka Jarmila: Díky, zachránil jsi mi krk! Vezmi si z krytu Jádro, palivo i opravnou sadu. "
+                return "Inženýrka Jarmila: Díky, zachránil jsi mi krk! Vybavení ze skladu už máš u sebe. "
                         + "Já se odsud přes vnitřní servisní tunel dostanu ke svému záchrannému modulu.";
             }
             state.addFlag(FLAG_TALKED_JARMILA);
@@ -119,9 +119,9 @@ public class PyrosDronePuzzle extends AbstractPlanetPuzzle {
             failedAttempts = 0;
             state.addFlag(FLAG_DRONE_DIVERTED);
             return "Klávesnice zapípala zeleně! Těžké západky povolily a pancéřové dveře krytu se se zasyčením otevřely.\n"
-                    + "Inženýrka Jarmila si zhluboka oddechla: \"Díky, zachránil jsi mi krk! Vezmi si ze skladu Jádro, "
-                    + "palivo i opravnou sadu - já se odsud přes vnitřní servisní tunel dostanu ke svému záchrannému modulu.\"\n"
-                    + "Uvnitř krytu leží Jádro, Palivo (Pyros) a Opravná sada (sebereš je příkazem 'vezmi vse').";
+                    + "Inženýrka Jarmila si zhluboka oddechla: \"Díky, zachránil jsi mi krk! Zásoby uvnitř jsou tvoje - "
+                    + "já se odsud přes vnitřní servisní tunel dostanu ke svému záchrannému modulu.\"\n"
+                    + "Jádro, Palivo (Pyros) a Opravná sada byly automaticky přidány do inventáře.";
         }
         failedAttempts++;
         int remaining = getRemainingAttempts();
