@@ -2,17 +2,17 @@
   {
     "id": "termoizolacni_plast",
     "name": "Termoizolační plášť",
-    "description": "Odolný ochranný oblek kmene Amazonek. Automaticky chrání před extrémním žárem i mrazem na planetách Pyros, Cryonis a Brrakis.",
+    "description": "Ochranný plášť z výsadkového skafandru staré výpravy. V inventáři tě automaticky chrání před žárem i mrazem na Pyrosu, Cryonisu a Brrakisu.",
     "type": "PROTECTION",
     "consumable": false,
     "targetId": null,
     "fuelAmount": 0,
-    "aliases": ["plast", "termoizolacni plast"]
+    "aliases": ["plast", "plaste", "termoizolacni plast"]
   },
   {
     "id": "kvantovy_kondenzator",
     "name": "Kvantový kondenzátor",
-    "description": "Klíčová součástka superpohonu ze zatopené strojovny vraku na planetě Atlantis.",
+    "description": "Součástka superpohonu vyproštěná ze zatopené strojovny lodi Kormorán na Atlantis.",
     "type": "DRIVE_PART",
     "consumable": true,
     "targetId": "lodni_mustek",
@@ -22,7 +22,7 @@
   {
     "id": "jadro",
     "name": "Jádro",
-    "description": "Hlavní energetická součástka superpohonu ze stanice v kráteru na planetě Pyros.",
+    "description": "Hlavní energetické jádro superpohonu ze skladu geotermální stanice na Pyrosu.",
     "type": "DRIVE_PART",
     "consumable": true,
     "targetId": "lodni_mustek",
@@ -32,7 +32,7 @@
   {
     "id": "tepelny_regulator",
     "name": "Tepelný regulátor",
-    "description": "Součástka motoru ukrytá za chrámovými dveřmi na ledové planetě Cryonis.",
+    "description": "Prastarý chladicí modul kompatibilní se superpohonem, získaný ze svatyně na Cryonisu.",
     "type": "DRIVE_PART",
     "consumable": true,
     "targetId": "lodni_mustek",
@@ -42,7 +42,7 @@
   {
     "id": "fazovy_stabilizator",
     "name": "Fázový stabilizátor",
-    "description": "Součástka hyperpohonu zachráněná z vraku mezihvězdného tankeru na planetě Brrakis.",
+    "description": "Stabilizační modul hyperpohonu zachráněný z trosek tankeru na planetě Brrakis.",
     "type": "DRIVE_PART",
     "consumable": true,
     "targetId": "lodni_mustek",
@@ -52,47 +52,47 @@
   {
     "id": "palivo_pyros",
     "name": "Palivo (Pyros)",
-    "description": "Kanystr se zkoncentrovaným palivem ze stanice na Pyrosu. Doplní 1 jednotku paliva.",
+    "description": "Kanystr rafinovaného paliva ze skladu na Pyrosu. Doplní 1 jednotku paliva do nádrže.",
     "type": "FUEL",
     "consumable": true,
     "targetId": "lodni_mustek",
     "fuelAmount": 1,
-    "aliases": ["palivo", "kanystr paliva"]
+    "aliases": ["palivo", "kanystr", "kanystr paliva", "palivo pyros"]
   },
   {
     "id": "palivo_brrakis_1",
     "name": "Palivo z tankeru (1)",
-    "description": "První nádrž paliva z vraku mezihvězdného tankeru na planetě Brrakis. Doplní 1 jednotku paliva.",
+    "description": "První přepravní buňka paliva z vraku tankeru na Brrakisu. Doplní 1 jednotku paliva.",
     "type": "FUEL",
     "consumable": true,
     "targetId": "lodni_mustek",
     "fuelAmount": 1,
-    "aliases": ["palivo", "palivo 1"]
+    "aliases": ["palivo", "palivo 1", "nadrz", "palivo z tankeru 1"]
   },
   {
     "id": "palivo_brrakis_2",
     "name": "Palivo z tankeru (2)",
-    "description": "Druhá nádrž paliva z vraku mezihvězdného tankeru na planetě Brrakis. Doplní 1 jednotku paliva.",
+    "description": "Druhá přepravní buňka paliva z vraku tankeru na Brrakisu. Doplní 1 jednotku paliva.",
     "type": "FUEL",
     "consumable": true,
     "targetId": "lodni_mustek",
     "fuelAmount": 1,
-    "aliases": ["palivo", "palivo 2"]
+    "aliases": ["palivo", "palivo 2", "nadrz", "palivo z tankeru 2"]
   },
   {
     "id": "opravna_sada",
     "name": "Opravná sada",
-    "description": "Doplňkový nástroj z vulkanické stanice pro údržbu poškozeného vybavení a pohonu.",
+    "description": "Kufřík s kalibračním nářadím ze stanice na Pyrosu, který usnadní montáž superpohonu.",
     "type": "REPAIR_KIT",
     "consumable": true,
     "targetId": "lodni_mustek",
     "fuelAmount": 0,
-    "aliases": ["sada", "opravna sada"]
+    "aliases": ["sada", "sadu", "opravna sada", "opravnou sadu", "naradi"]
   },
   {
     "id": "ohnivy_odvar",
     "name": "Ohnivý odvar",
-    "description": "Silně hřejivý nápoj z pralesních kořenů používaný proti podchlazení.",
+    "description": "Silně hřejivý vývar z kořenů určený k zahřátí organismu při těžkém podchlazení.",
     "type": "MEDICINE",
     "consumable": true,
     "targetId": "amazon_kmen",
@@ -102,21 +102,21 @@
   {
     "id": "stribrna_mast",
     "name": "Stříbrná mast",
-    "description": "Hustá hojivá mast určená na povrchové rány a popáleniny kůže.",
+    "description": "Hustá hojivá mast určená výhradně k potírání otevřených ran a popálenin kůže.",
     "type": "MEDICINE",
     "consumable": true,
     "targetId": "amazon_kmen",
     "fuelAmount": 0,
-    "aliases": ["mast", "stribrna mast"]
+    "aliases": ["mast", "stribrna mast", "stribrnou mast"]
   },
   {
     "id": "bylinny_extrakt",
     "name": "Bylinný extrakt",
-    "description": "Čistý výtažek z pralesních listů tlumící horečku a záněty nervového systému.",
+    "description": "Čistý výtažek z pralesních listů srážející vysokou vnitřní horečku a závratě.",
     "type": "MEDICINE",
     "consumable": true,
     "targetId": "amazon_kmen",
     "fuelAmount": 0,
-    "aliases": ["extrakt", "bylinny extrakt"]
+    "aliases": ["extrakt", "bylinny extrakt", "bylinky"]
   }
 ]

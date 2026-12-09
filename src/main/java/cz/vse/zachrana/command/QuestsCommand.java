@@ -26,22 +26,26 @@ public class QuestsCommand implements Command {
 
     @Override
     public String getDescription() {
-        return "Zobrazí přehled úkolů a jejich stav.";
+        return "Zobrazí palubní deník s přehledem úkolů a jejich stavem.";
     }
 
     @Override
     public String execute(String[] args, GameState state) {
         if (world.getQuests().isEmpty()) {
-            return "Žádné úkoly nejsou definovány.";
+            return "V palubním deníku nejsou žádné úkoly.";
         }
 
+        String currentLoc = state.getCurrentLocationId();
         String list = world.getQuests().values().stream()
                 .map(quest -> {
-                    String mark = quest.isCompleted(state) ? "[SPLNĚNO]" : "[AKTIVNÍ]";
-                    return "  " + mark + " " + quest.getName() + " - " + quest.getDescription();
+                    String mark = quest.isCompleted(state) ? "[HOTOVO] " : "[AKTIVNÍ]";
+                    String here = currentLoc.equals(quest.getLocationId()) && !quest.isCompleted(state)
+                            ? " (aktuální lokalita)"
+                            : "";
+                    return "  " + mark + " " + quest.getName() + here + "\n            " + quest.getDescription();
                 })
                 .collect(Collectors.joining("\n"));
 
-        return "Přehled úkolů:\n" + list;
+        return "Palubní deník úkolů:\n" + list;
     }
 }

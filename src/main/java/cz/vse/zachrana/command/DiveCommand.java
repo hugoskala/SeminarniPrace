@@ -30,10 +30,10 @@ public class DiveCommand implements Command {
     @Override
     public String execute(String[] args, GameState state) {
         if (!AtlantisDivePuzzle.PLANET_ID.equals(state.getCurrentLocationId())) {
-            return "Ponořit nebo vyplavat se můžete jen na vodní planetě Atlantis.";
+            return "Ponořit nebo vyplavat se můžeš jen v oceánu na planetě Atlantis.";
         }
         return puzzles.find(AtlantisDivePuzzle.PLANET_ID)
                 .map(puzzle -> puzzle.handleAction(actionName, "", state))
-                .orElse("Na této planetě se teď nelze ponořit.");
+                .orElse("Na této planetě se teď ponořit nejde.");
     }
 }

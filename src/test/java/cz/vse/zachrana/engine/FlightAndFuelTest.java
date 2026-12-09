@@ -144,4 +144,53 @@ class FlightAndFuelTest {
         assertEquals(0, state.getFuel());
         assertEquals(GameStatus.DEFEAT_STRANDED, state.getStatus());
     }
+
+    @Test
+    void lastFuelJumpBlocksPlanetWithoutFuelWhenFuelExistsElsewhere() {
+        Location pyrosWithFuel = new Location(
+                "pyros", "Pyros", "Vulkanická planeta.", true, true, "Žár tě zabil.",
+                List.of("lodni_mustek"), List.of("palivo_pyros"), List.of(), Map.of(), List.of("pyros")
+        );
+        Location cryonisNoFuel = new Location(
+                "cryonis", "Cryonis", "Ledová planeta.", true, true, "Mráz tě zabil.",
+                List.of("lodni_mustek"), List.of(), List.of(), Map.of(), List.of("cryonis")
+        );
+        Location bridge = world.getLocation("lodni_mustek").orElseThrow();
+        Item fuelCanister = new Item(
+                "palivo_pyros", "Palivo (Pyros)", "Kanystr.", ItemType.FUEL, true, "lodni_mustek", 1, List.of("palivo")
+        );
+
+        WorldDefinition richWorld = new WorldDefinition(
+                List.of(bridge, pyrosWithFuel, cryonisNoFuel),
+                List.of(protectionCloak, fuelCanister),
+                List.of(),
+                List.of()
+        );
+        FlyCommand richFly = new FlyCommand(richWorld, PuzzleRegistry.createDefault());
+        state.getInventory().addItem(protectionCloak);
+        state.setFuel(1);
+
+        String blocked = richFly.execute(new String[]{"cryonis"}, state);
+        assertEquals("lodni_mustek", state.getCurrentLocationId());
+        assertEquals(1, state.getFuel());
+        assertTrue(blocked.contains("Pyros"));
+
+        richFly.execute(new String[]{"na", "pyros"}, state);
+        assertEquals("pyros", state.getCurrentLocationId());
+        assertEquals(0, state.getFuel());
+    }
+
+    @Test
+    void flightAutomaticallyRefuelsFromInventoryWhenTankIsEmpty() {
+        Item canister = new Item(
+                "palivo_1", "Kanystr paliva", "Doplní palivo.", ItemType.FUEL, true, "lodni_mustek", 1, List.of("palivo")
+        );
+        state.setFuel(0);
+        state.getInventory().addItem(canister);
+
+        flyCommand.execute(new String[]{"na", "atlantis"}, state);
+        assertEquals("atlantis", state.getCurrentLocationId());
+        assertEquals(0, state.getFuel());
+        assertTrue(state.isItemConsumed("palivo_1"));
+    }
 }

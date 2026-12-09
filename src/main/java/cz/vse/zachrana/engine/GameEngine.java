@@ -26,6 +26,7 @@ import cz.vse.zachrana.model.GameStatus;
 import cz.vse.zachrana.model.ItemType;
 import cz.vse.zachrana.model.Location;
 import cz.vse.zachrana.model.WorldDefinition;
+import cz.vse.zachrana.puzzle.AtlantisDivePuzzle;
 import cz.vse.zachrana.puzzle.PlanetPuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
 
@@ -39,7 +40,7 @@ import java.util.Set;
 public class GameEngine {
 
     private static final Set<String> PUZZLE_DIRECT_ACTIONS = Set.of(
-            "zadej", "mackni", "stiskni", "vlevo", "vpravo"
+            "zadej", "mackni", "stiskni", "vlevo", "vpravo", "doleva", "doprava"
     );
 
     private final WorldDefinition world;
@@ -115,7 +116,7 @@ public class GameEngine {
         printIntro(out);
 
         while (state.getStatus() == GameStatus.RUNNING) {
-            out.print("\n> ");
+            out.print("\n" + buildPrompt());
             if (!scanner.hasNextLine()) {
                 state.setStatus(GameStatus.EXITED);
                 break;
@@ -133,19 +134,25 @@ public class GameEngine {
     public String processLine(String line) {
         CommandParser.ParsedCommand parsed = parser.parse(line);
         if (parsed.isEmpty()) {
-            return "Zadejte příkaz. Pro přehled možností napište 'napoveda'.";
+            return "Zadej příkaz (např. 'prohledni', 'mapa' nebo 'napoveda').";
         }
 
         Command command = commands.get(parsed.name());
         String response;
         if (command != null) {
             response = command.execute(parsed.args(), state);
+            if (command instanceof LoadCommand && response.startsWith("Hra byla načtena")) {
+                Optional<Location> loc = world.getLocation(state.getCurrentLocationId());
+                if (loc.isPresent()) {
+                    response = response + "\n\n" + InspectCommand.formatLocationOverview(world, loc.get(), state);
+                }
+            }
         } else {
             String puzzleResponse = tryPuzzleAction(parsed);
             if (puzzleResponse != null) {
                 response = puzzleResponse;
             } else {
-                response = "Neznámý příkaz '" + parsed.name() + "'. Zadejte 'napoveda' pro seznam příkazů.";
+                response = "Příkaz '" + parsed.name() + "' neznám. Zkus 'prohledni' pro přehled místa nebo 'napoveda'.";
             }
         }
 
@@ -180,29 +187,61 @@ public class GameEngine {
         }
     }
 
+    private String buildPrompt() {
+        String locName = world.getLocation(state.getCurrentLocationId())
+                .map(Location::getName)
+                .orElse(state.getCurrentLocationId());
+        int invFuel = state.getInventory().getByType(ItemType.FUEL).stream()
+                .mapToInt(i -> Math.max(1, i.getFuelAmount()))
+                .sum();
+        String fuelText = invFuel > 0 ? state.getFuel() + "+" + invFuel : String.valueOf(state.getFuel());
+        String driveText = state.isDriveRepaired()
+                ? "opraven"
+                : state.getInventory().countDriveParts() + "/" + GameState.REQUIRED_DRIVE_PARTS;
+
+        boolean divingOnAtlantis = AtlantisDivePuzzle.PLANET_ID.equals(state.getCurrentLocationId())
+                && puzzles.find(AtlantisDivePuzzle.PLANET_ID)
+                .filter(AtlantisDivePuzzle.class::isInstance)
+                .map(AtlantisDivePuzzle.class::cast)
+                .map(AtlantisDivePuzzle::isDiving)
+                .orElse(false);
+
+        if (divingOnAtlantis) {
+            return "[" + locName + " (pod vodou) | Kyslík: " + state.getOxygen() + "/" + GameState.MAX_OXYGEN + "] > ";
+        }
+        return "[" + locName + " | Palivo: " + fuelText + " | Pohon: " + driveText + "] > ";
+    }
+
     private void printIntro(PrintStream out) {
         out.println("Záchrana z neznámé soustavy");
+        out.println("---------------------------");
+        out.println("Při průzkumném letu na okraji zmapovaného vesmíru tvou loď zasáhla");
+        out.println("gravitační anomálie a vytrhla ji z hyperprostoru v neznámé soustavě pěti planet.");
+        out.println("Nouzový výstup spálil čtyři klíčové moduly superpohonu a v hlavní nádrži");
+        out.println("zůstaly jen 3 jednotky paliva.");
+        out.println();
+        out.println("Dálkové skenery ale zachytily naději: nejsi první, koho sem anomálie stáhla.");
+        out.println("Na okolních planetách leží trosky starší průzkumné a těžební výpravy,");
+        out.println("ze kterých můžeš získat náhradní díly i palivo na cestu domů.");
+        out.println();
+
         Optional<Location> startLoc = world.getLocation(state.getCurrentLocationId());
         if (startLoc.isPresent()) {
-            out.println(startLoc.get().getDescription());
+            out.println(InspectCommand.formatLocationOverview(world, startLoc.get(), state));
         }
-        out.println("Palivo: " + state.getFuel()
-                + " | Součástky superpohonu: " + state.getInventory().countDriveParts()
-                + "/" + GameState.REQUIRED_DRIVE_PARTS);
-        out.println("Pro seznam příkazů napište 'napoveda'.");
     }
 
     private void printEnding(PrintStream out) {
         out.println();
         switch (state.getStatus()) {
             case VICTORY:
-                out.println("Vítězství! Unikli jste z neznámé soustavy.");
+                out.println("Vítězství! Dokázal jsi opravit loď a uniknout z neznámé soustavy.");
                 break;
             case DEFEAT_DEAD:
-                out.println("Konec hry: Zahynuli jste při průzkumu soustavy.");
+                out.println("Konec hry: Tvůj průzkum neznámé soustavy skončil smrtí.");
                 break;
             case DEFEAT_STRANDED:
-                out.println("Konec hry: Došlo vám palivo a nemáte ho jak doplnit. Zůstáváte uvězněni v soustavě.");
+                out.println("Konec hry: Došlo ti palivo a nemáš ho kde doplnit. Zůstáváš v soustavě uvězněn.");
                 break;
             case EXITED:
                 out.println("Hra ukončena.");

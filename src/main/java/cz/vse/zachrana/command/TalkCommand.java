@@ -7,11 +7,12 @@ import cz.vse.zachrana.model.WorldDefinition;
 import cz.vse.zachrana.puzzle.AmazonVirusPuzzle;
 import cz.vse.zachrana.puzzle.BrrakisDesertPuzzle;
 import cz.vse.zachrana.puzzle.CryonisTemplePuzzle;
-import cz.vse.zachrana.puzzle.PyrosDronePuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
+import cz.vse.zachrana.puzzle.PyrosDronePuzzle;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class TalkCommand implements Command {
 
@@ -30,29 +31,39 @@ public class TalkCommand implements Command {
 
     @Override
     public List<String> getAliases() {
-        return List.of("promluv", "rekni");
+        return List.of("promluv", "rekni", "zeptej");
     }
 
     @Override
     public String getDescription() {
-        return "Zahájí rozhovor s vybranou postavou v aktuální lokalitě.";
+        return "Zahájí rozhovor s postavou v aktuální lokalitě.";
     }
 
     @Override
     public String execute(String[] args, GameState state) {
-        String target = CommandParser.joinArgs(args);
-        if (target.isEmpty()) {
-            return "S kým chcete mluvit? Zadejte jméno postavy.";
-        }
-
         String locationId = state.getCurrentLocationId();
         List<Npc> npcsHere = world.getNpcsAt(locationId);
         if (npcsHere.isEmpty()) {
-            return "Tady není nikdo, s kým byste mohli mluvit.";
+            return "Tady není nikdo, s kým by sis mohl promluvit.";
         }
 
+        List<Npc> talkableHere = npcsHere.stream()
+                .filter(npc -> !npc.isHostile())
+                .toList();
+
+        String target = CommandParser.joinArgs(args);
+        if (target.isEmpty()) {
+            if (talkableHere.size() == 1) {
+                target = talkableHere.get(0).getId();
+            } else {
+                String names = talkableHere.stream().map(Npc::getName).collect(Collectors.joining(", "));
+                return "S kým chceš mluvit? Jsou tu: " + names + ".";
+            }
+        }
+
+        String finalTarget = target;
         Optional<Npc> matchedNpc = npcsHere.stream()
-                .filter(npc -> npc.matchesName(target))
+                .filter(npc -> npc.matchesName(finalTarget))
                 .findFirst();
 
         if (matchedNpc.isPresent()
@@ -64,7 +75,7 @@ public class TalkCommand implements Command {
             String puzzleTarget = matchedNpc.map(Npc::getId).orElse(target);
             return puzzles.find(locationId)
                     .map(puzzle -> puzzle.handleAction("mluv", puzzleTarget, state))
-                    .orElse("S touto postavou teď nelze mluvit.");
+                    .orElse("S touto postavou teď mluvit nejde.");
         }
 
         if (matchedNpc.isPresent()) {
@@ -75,7 +86,8 @@ public class TalkCommand implements Command {
             return npc.getName() + ": " + npc.getDialogueFor(state);
         }
 
-        return "Postava '" + target + "' tady není.";
+        String names = talkableHere.stream().map(Npc::getName).collect(Collectors.joining(", "));
+        return "Postava '" + target + "' tady není. Můžeš oslovit: " + names + ".";
     }
 
     private boolean hasDialoguePuzzle(String locationId) {

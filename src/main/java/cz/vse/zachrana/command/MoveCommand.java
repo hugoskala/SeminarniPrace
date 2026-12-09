@@ -30,17 +30,24 @@ public class MoveCommand implements Command {
 
     @Override
     public String getDescription() {
-        return "Pohyb v rámci lokality nebo úseku (např. jdi vlevo, jdi pisek).";
+        return "Pohyb v rámci lokality nebo úseku (např. jdi vlevo, jdi vrak).";
     }
 
     @Override
     public String execute(String[] args, GameState state) {
         String target = CommandParser.joinArgs(args);
+        String locationId = state.getCurrentLocationId();
+
         if (target.isEmpty()) {
-            return "Kam chcete jít? Zadejte směr nebo cíl (např. jdi vlevo, jdi pisek).";
+            if (AtlantisDivePuzzle.PLANET_ID.equals(locationId)) {
+                return "Při ponoru volíš odbočku příkazem 'vlevo' nebo 'vpravo' (nejdřív se ponoř příkazem 'ponor').";
+            }
+            if (BrrakisDesertPuzzle.PLANET_ID.equals(locationId)) {
+                return "Kam chceš vyrazit? Za dunami leží tanker - napiš 'jdi vrak' (nebo 'jdi pisek').";
+            }
+            return "Mezi lodí a planetami se přesouváš příkazem 'let <cíl>' (např. 'let mustek' nebo 'mapa').";
         }
 
-        String locationId = state.getCurrentLocationId();
         if (AtlantisDivePuzzle.PLANET_ID.equals(locationId)
                 || BrrakisDesertPuzzle.PLANET_ID.equals(locationId)) {
             Optional<PlanetPuzzle> puzzleOpt = puzzles.find(locationId);
@@ -49,6 +56,6 @@ public class MoveCommand implements Command {
             }
         }
 
-        return "Tímto směrem nelze pokračovat. Pro cestování mezi můstkem a planetami použijte příkaz let.";
+        return "Tímto směrem pokračovat nejde. Pro lety mezi můstkem a planetami použij příkaz 'let <cíl>'.";
     }
 }

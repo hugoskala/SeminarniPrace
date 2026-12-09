@@ -76,7 +76,8 @@ public class HelpCommand implements Command {
             sb.append("\n\nSpeciální akce na planetě:\n").append(planetActions);
         }
 
-        sb.append("\n\nPro tip k aktuální překážce napište 'napoveda tip', pro všechny příkazy 'napoveda vse'.");
+        sb.append("\n\nRada k aktuální situaci: ").append(buildHint(state));
+        sb.append("\n(Pro úplný seznam všech příkazů napiš 'napoveda vse'.)");
         return sb.toString();
     }
 
@@ -85,27 +86,29 @@ public class HelpCommand implements Command {
                 .distinct()
                 .map(cmd -> String.format("  %-12s - %s", cmd.getName(), cmd.getDescription()))
                 .collect(Collectors.joining("\n"));
-        return "Dostupné příkazy:\n" + list
+        return "Všechny příkazy ve hře:\n" + list
                 + "\n\nAkce pro překážky na planetách:\n"
                 + String.format("  %-15s - %s\n", "vlevo/vpravo", "Směr pohybu při ponoru na planetě Atlantis.")
-                + String.format("  %-15s - %s\n", "zadej <kod>", "Zadá servisní kód na planetě Pyros.")
+                + String.format("  %-15s - %s\n", "zadej <kod>", "Zadá servisní kód konzole na planetě Pyros.")
                 + String.format("  %-15s - %s", "stiskni <deska>", "Stiskne kamennou desku v chrámu na planetě Cryonis (alias: mackni).");
     }
 
     private String buildHint(GameState state) {
         String locationId = state.getCurrentLocationId();
-        String locationName = getLocationName(locationId);
         Optional<PlanetPuzzle> puzzle = puzzles.find(locationId);
         if (puzzle.isPresent()) {
-            return "Tip (" + locationName + "): " + puzzle.get().getHint(state);
+            return puzzle.get().getHint(state);
         }
         if (state.isDriveRepaired()) {
-            return "Tip (Lodní můstek): Superpohon je opravený. Můžete odletět ze soustavy příkazem 'odlet'.";
+            return "Superpohon běží. Odleť ze soustavy příkazem 'odlet'.";
         }
         if (state.getInventory().countDriveParts() >= GameState.REQUIRED_DRIVE_PARTS) {
-            return "Tip (Lodní můstek): Máte všechny 4 součástky superpohonu. Opravte ho příkazem 'oprav'.";
+            return "Máš všechny 4 součástky superpohonu - namontuj je příkazem 'oprav'.";
         }
-        return "Tip (Lodní můstek): Prozkoumejte planety (příkaz 'mapa' a 'let <planeta>') a získejte všechny 4 součástky superpohonu.";
+        if (!state.getInventory().hasProtection()) {
+            return "Prohlédni mapu ('mapa'). Bez Termoizolačního pláště z Amazonu můžeš zatím bezpečně přistát jen na Atlantis a Amazonu.";
+        }
+        return "Podívej se na 'mapa' - hlídej si zásobu paliva (palivo doplníš na Pyrosu a Brrakisu) a posbírej zbývající součástky.";
     }
 
     private boolean isCommandAvailable(Command cmd, GameState state) {
@@ -119,9 +122,12 @@ public class HelpCommand implements Command {
                     && !isPuzzleSolved(locationId, state);
             case "ponor", "vyplav" -> AtlantisDivePuzzle.PLANET_ID.equals(locationId)
                     && !isPuzzleSolved(locationId, state);
-            case "vezmi" -> !world.getAvailableItemsAt(locationId, state).isEmpty();
-            case "poloz", "pouzij" -> !state.getInventory().isEmpty();
-            case "mluv" -> !world.getNpcsAt(locationId).isEmpty();
+            case "vezmi" -> world.getAvailableItemsAt(locationId, state).stream()
+                    .anyMatch(item -> TakeCommand.getItemLockMessage(item.getId(), state) == null);
+            case "poloz" -> !state.getInventory().isEmpty();
+            case "pouzij" -> !state.getInventory().isEmpty()
+                    || (AmazonVirusPuzzle.PLANET_ID.equals(locationId) && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED));
+            case "mluv" -> world.getNpcsAt(locationId).stream().anyMatch(npc -> !npc.isHostile());
             case "oprav" -> GameState.START_LOCATION_ID.equals(locationId) && !state.isDriveRepaired();
             case "odlet" -> GameState.START_LOCATION_ID.equals(locationId) && state.isDriveRepaired();
             default -> true;
@@ -134,11 +140,11 @@ public class HelpCommand implements Command {
         }
         return switch (locationId) {
             case AtlantisDivePuzzle.PLANET_ID ->
-                    String.format("  %-15s - %s", "vlevo/vpravo", "Směr pohybu při ponoru.");
+                    String.format("  %-15s - %s", "vlevo/vpravo", "Volba odbočky při ponoru ve vraku.");
             case PyrosDronePuzzle.PLANET_ID ->
-                    String.format("  %-15s - %s", "zadej <kod>", "Zadá servisní kód konzole pro odklonění drona.");
+                    String.format("  %-15s - %s", "zadej <kod>", "Zadá servisní kód pro odklonění drona.");
             case CryonisTemplePuzzle.PLANET_ID ->
-                    String.format("  %-15s - %s", "stiskni <deska>", "Stiskne kamennou desku v chrámu (alias: mackni).");
+                    String.format("  %-15s - %s", "stiskni <deska>", "Zatlačí nebeskou desku v chrámu (alias: mackni).");
             default -> "";
         };
     }

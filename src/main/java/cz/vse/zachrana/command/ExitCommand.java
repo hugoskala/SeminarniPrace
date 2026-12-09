@@ -25,6 +25,6 @@ public class ExitCommand implements Command {
     @Override
     public String execute(String[] args, GameState state) {
         state.setStatus(GameStatus.EXITED);
-        return "Hra byla ukončena. Na shledanou, pilote.";
+        return "Ukončuješ palubní systémy. Na shledanou, pilote.";
     }
 }

@@ -19,13 +19,13 @@ public class InventoryCommand implements Command {
 
     @Override
     public String getDescription() {
-        return "Zobrazí obsah vašeho inventáře.";
+        return "Zobrazí obsah tvého inventáře.";
     }
 
     @Override
     public String execute(String[] args, GameState state) {
         if (state.getInventory().isEmpty()) {
-            return "Váš inventář je prázdný.";
+            return "Tvůj inventář je zatím prázdný.";
         }
         String items = state.getInventory().getItems().stream()
                 .map(item -> "  - " + item.getName() + " (" + item.getDescription() + ")")

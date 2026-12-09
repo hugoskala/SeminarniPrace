@@ -12,4 +12,12 @@ class TextNormalizerTest {
         assertEquals("lodni mustek", TextNormalizer.normalize("  Lodní   Můstek "));
         assertEquals("", TextNormalizer.normalize(null));
     }
+
+    @Test
+    void stripPrepositionAndStemHandleInflectedCzechForms() {
+        assertEquals("atlantis", TextNormalizer.stripPreposition("na Atlantis"));
+        assertEquals("jarmilou", TextNormalizer.stripPreposition("s Jarmilou"));
+        assertEquals("stanic", TextNormalizer.stemWord("stanici"));
+        assertEquals(TextNormalizer.stemWord("mapa"), TextNormalizer.stemWord("mapu"));
+    }
 }

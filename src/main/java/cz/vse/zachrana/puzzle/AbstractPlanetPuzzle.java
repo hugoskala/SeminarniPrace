@@ -24,9 +24,9 @@ public abstract class AbstractPlanetPuzzle implements PlanetPuzzle {
             return "Hra už skončila.";
         }
         if (!planetId.equals(state.getCurrentLocationId())) {
-            return "Tuto akci lze provést jen na planetě " + planetId + ".";
+            return "Tuto akci můžeš provést jen na planetě " + planetId + ".";
         }
-        return process(TextNormalizer.normalize(action), TextNormalizer.normalize(target), state);
+        return process(TextNormalizer.normalize(action), TextNormalizer.stripPreposition(target), state);
     }
 
     // action a target jsou už normalizované (bez diakritiky, malá písmena)
@@ -43,6 +43,6 @@ public abstract class AbstractPlanetPuzzle implements PlanetPuzzle {
     }
 
     protected static String unknownAction(String action) {
-        return "Akci '" + action + "' tady nelze takto použít.";
+        return "Akci '" + action + "' tady takto použít nejde.";
     }
 }

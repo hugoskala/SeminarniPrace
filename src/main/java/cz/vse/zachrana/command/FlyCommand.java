@@ -3,6 +3,8 @@ package cz.vse.zachrana.command;
 import cz.vse.zachrana.engine.CommandParser;
 import cz.vse.zachrana.engine.TextNormalizer;
 import cz.vse.zachrana.model.GameState;
+import cz.vse.zachrana.model.Item;
+import cz.vse.zachrana.model.ItemType;
 import cz.vse.zachrana.model.Location;
 import cz.vse.zachrana.model.WorldDefinition;
 import cz.vse.zachrana.puzzle.AmazonVirusPuzzle;
@@ -12,8 +14,11 @@ import cz.vse.zachrana.puzzle.PuzzleRegistry;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class FlyCommand implements Command {
+
+    private static final String LEAVE_WARN_PREFIX = "warn_leave_";
 
     private final WorldDefinition world;
     private final PuzzleRegistry puzzles;
@@ -40,72 +45,166 @@ public class FlyCommand implements Command {
 
     @Override
     public String execute(String[] args, GameState state) {
-        String targetQuery = CommandParser.joinArgs(args);
-        if (targetQuery.isEmpty()) {
-            return "Kam chcete letět? Použijte například: let atlantis nebo let mustek.";
+        String rawQuery = CommandParser.joinArgs(args);
+        String currentId = state.getCurrentLocationId();
+
+        if (rawQuery.isEmpty()) {
+            if (!GameState.START_LOCATION_ID.equals(currentId)) {
+                return "Z planety se můžeš vrátit pouze na loď: napiš 'let mustek'.";
+            }
+            boolean hasProtection = state.getInventory().hasProtection();
+            String accessible = world.getPlanets().stream()
+                    .filter(p -> !p.isRequiresProtection() || hasProtection)
+                    .map(Location::getName)
+                    .collect(Collectors.joining(", "));
+            return "Kam chceš letět? Dostupné planety: " + accessible + " (např. 'let atlantis').";
         }
+
+        boolean forceLeave = rawQuery.endsWith(" potvrdit") || rawQuery.endsWith(" hned");
+        String targetQuery = forceLeave
+                ? rawQuery.replaceFirst("\\s+(potvrdit|hned)$", "").trim()
+                : rawQuery;
 
         Optional<Location> targetOpt = resolveLocation(targetQuery);
         if (targetOpt.isEmpty()) {
-            return "Neznámý cíl letu: " + targetQuery + ". Použijte příkaz mapa pro přehled planet.";
+            return "Neznámý cíl letu '" + targetQuery + "'. Zadej 'mapa' pro přehled planet (nebo 'let mustek' pro návrat na loď).";
         }
 
         Location target = targetOpt.get();
-        String currentId = state.getCurrentLocationId();
-
         if (currentId.equals(target.getId())) {
-            return "Už se nacházíte v lokalitě " + target.getName() + ".";
+            return "Už se nacházíš v lokalitě " + target.getName() + ".";
         }
 
         if (GameState.START_LOCATION_ID.equals(target.getId())) {
-            if (AmazonVirusPuzzle.PLANET_ID.equals(currentId)
-                    && state.hasFlag(AmazonVirusPuzzle.FLAG_CAPTURED)
-                    && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)) {
-                return "Kmen Amazonek vás drží v zajetí. Nejprve musíte vyléčit nákazu, než vás pustí zpět na loď.";
-            }
-            if (AtlantisDivePuzzle.PLANET_ID.equals(currentId)) {
-                puzzles.find(AtlantisDivePuzzle.PLANET_ID)
-                        .ifPresent(puzzle -> puzzle.handleAction("vyplav", "", state));
-            }
-            state.setCurrentLocationId(GameState.START_LOCATION_ID);
-            state.setOxygen(GameState.MAX_OXYGEN);
-            return "Vrátili jste se zpět na " + target.getName() + ".\n"
-                    + target.getDescription()
-                    + "\nPalivo: " + state.getFuel();
+            return flyBackToBridge(currentId, target, forceLeave, state);
         }
 
         if (!GameState.START_LOCATION_ID.equals(currentId)) {
-            return "Přímý let mezi planetami není možný. Nejprve se vraťte na Lodní můstek (let mustek).";
+            return "Přímý přelet mezi planetami není možný. Nejdřív se vrať na Lodní můstek ('let mustek').";
         }
 
         if (target.isRequiresProtection() && !state.getInventory().hasProtection()) {
-            return "Na planetu " + target.getName() + " nelze přistát bez Termoizolačního pláště. "
-                    + "Extrémní podmínky by vás okamžitě zabily.";
+            return "Na planetu " + target.getName() + " nemůžeš přistát bez Termoizolačního pláště - "
+                    + "extrémní teploty na povrchu by tě okamžitě zabily. (Ochrannou výbavu hledej na planetě Amazon.)";
         }
 
+        StringBuilder response = new StringBuilder();
         if (state.getFuel() < 1) {
-            return "Nemáte dostatek paliva k letu na planetu " + target.getName() + ".";
+            List<Item> fuelItems = state.getInventory().getByType(ItemType.FUEL);
+            if (fuelItems.isEmpty()) {
+                return "Nemáš dostatek paliva k letu na planetu " + target.getName() + ".";
+            }
+            Item canister = fuelItems.get(0);
+            int added = Math.max(1, canister.getFuelAmount());
+            state.addFuel(added);
+            state.getInventory().removeItem(canister.getId());
+            state.markItemConsumed(canister.getId());
+            response.append("Před startem přeléváš ").append(canister.getName())
+                    .append(" z inventáře do nádrže (+").append(added).append(" palivo).\n");
+        }
+
+        String lowFuelWarning = checkSuicidalLastFuelJump(target, state);
+        if (lowFuelWarning != null) {
+            return lowFuelWarning;
         }
 
         state.consumeFuel(1);
         state.setCurrentLocationId(target.getId());
         state.setOxygen(GameState.MAX_OXYGEN);
 
-        StringBuilder response = new StringBuilder();
-        response.append("Přelétáte na planetu ").append(target.getName()).append(".\n")
-                .append(target.getDescription())
-                .append("\nZbývající palivo: ").append(state.getFuel());
+        response.append("Přelétáš na planetu ").append(target.getName())
+                .append(" (-1 palivo, v nádrži zbývá: ").append(state.getFuel()).append(").\n\n");
 
+        String captureEvent = "";
         if (AmazonVirusPuzzle.PLANET_ID.equals(target.getId())
                 && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)
                 && !state.hasFlag(AmazonVirusPuzzle.FLAG_CAPTURED)) {
             Optional<PlanetPuzzle> amazonPuzzle = puzzles.find(AmazonVirusPuzzle.PLANET_ID);
             if (amazonPuzzle.isPresent()) {
-                response.append("\n").append(amazonPuzzle.get().handleAction("pristani", "", state));
+                captureEvent = amazonPuzzle.get().handleAction("pristani", "", state) + "\n\n";
             }
         }
 
+        response.append(captureEvent);
+        response.append(InspectCommand.formatLocationOverview(world, target, state));
         return response.toString();
+    }
+
+    private String flyBackToBridge(String currentId, Location bridge, boolean forceLeave, GameState state) {
+        if (AmazonVirusPuzzle.PLANET_ID.equals(currentId)
+                && state.hasFlag(AmazonVirusPuzzle.FLAG_CAPTURED)
+                && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)) {
+            return "Stráže Amazonek ti blokují cestu k lodi. Nejdřív musíš pomoct vyléčit nákazu v osadě ('mluv nacelnice').";
+        }
+
+        List<Item> remainingEssential = world.getAvailableItemsAt(currentId, state).stream()
+                .filter(TakeCommand::isEssentialItem)
+                .toList();
+        List<Item> unlockedEssential = remainingEssential.stream()
+                .filter(item -> TakeCommand.getItemLockMessage(item.getId(), state) == null)
+                .toList();
+
+        if (!forceLeave && !unlockedEssential.isEmpty()) {
+            String names = unlockedEssential.stream().map(Item::getName).collect(Collectors.joining(", "));
+            return "Pozor, na místě jsi nechal ležet důležité zásoby (" + names + ")! "
+                    + "Seber je nejdřív příkazem 'vezmi vse', ať neodlétáš s prázdnou.";
+        }
+
+        String warnFlag = LEAVE_WARN_PREFIX + currentId;
+        if (!forceLeave && !remainingEssential.isEmpty() && !state.hasFlag(warnFlag)) {
+            state.addFlag(warnFlag);
+            return "Varování palubního počítače: Zásoby paliva jsou velmi těsné. Pokud z planety odletíš bez místní součástky, "
+                    + "další let sem tě bude stát další palivo a nemusí ti zbýt na únik ze soustavy.\n"
+                    + "(Jestli chceš přesto odletět, zadej 'let mustek' ještě jednou.)";
+        }
+        state.removeFlag(warnFlag);
+
+        if (AtlantisDivePuzzle.PLANET_ID.equals(currentId)) {
+            puzzles.find(AtlantisDivePuzzle.PLANET_ID)
+                    .ifPresent(puzzle -> puzzle.handleAction("vyplav", "", state));
+        }
+
+        state.setCurrentLocationId(GameState.START_LOCATION_ID);
+        state.setOxygen(GameState.MAX_OXYGEN);
+        int invFuel = state.getInventory().getByType(ItemType.FUEL).stream()
+                .mapToInt(item -> Math.max(1, item.getFuelAmount()))
+                .sum();
+        String fuelNote = invFuel > 0
+                ? state.getFuel() + " (+" + invFuel + " v inventáři)"
+                : String.valueOf(state.getFuel());
+        return "Vrátil ses zpět na " + bridge.getName() + " (palivo v nádrži: " + fuelNote + ").\n\n"
+                + InspectCommand.formatLocationOverview(world, bridge, state);
+    }
+
+    // Zabrání nechtěnému softlocku, kdy má hráč poslední 1 palivo a letěl by na planetu bez paliva, ačkoliv jinde palivo je
+    private String checkSuicidalLastFuelJump(Location target, GameState state) {
+        int reserveFuel = state.getInventory().getByType(ItemType.FUEL).stream()
+                .mapToInt(item -> Math.max(1, item.getFuelAmount()))
+                .sum();
+        if (state.getFuel() + reserveFuel > 1) {
+            return null;
+        }
+        if (planetHasAvailableFuel(target.getId(), state)) {
+            return null;
+        }
+        boolean hasProtection = state.getInventory().hasProtection();
+        List<String> fuelPlanets = world.getPlanets().stream()
+                .filter(planet -> !planet.getId().equals(target.getId()))
+                .filter(planet -> !planet.isRequiresProtection() || hasProtection)
+                .filter(planet -> planetHasAvailableFuel(planet.getId(), state))
+                .map(Location::getName)
+                .toList();
+        if (fuelPlanets.isEmpty()) {
+            return null;
+        }
+        return "Varování navigace: V nádrži máš poslední 1 jednotku paliva a na planetě " + target.getName()
+                + " skenery nedetekují žádné palivo - po přistání bys v soustavě navždy uvízl.\n"
+                + "Nejdřív doplň zásoby na planetě s palivem: " + String.join(", ", fuelPlanets) + ".";
+    }
+
+    private boolean planetHasAvailableFuel(String locationId, GameState state) {
+        return world.getAvailableItemsAt(locationId, state).stream()
+                .anyMatch(item -> item.getType() == ItemType.FUEL);
     }
 
     private Optional<Location> resolveLocation(String query) {
@@ -113,7 +212,7 @@ public class FlyCommand implements Command {
         if (direct.isPresent()) {
             return direct;
         }
-        String normalized = TextNormalizer.normalize(query);
+        String normalized = TextNormalizer.stripPreposition(query);
         if ("atlantis".equals(normalized)) {
             return world.getLocation("atlantis");
         }

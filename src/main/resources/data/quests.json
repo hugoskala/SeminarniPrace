@@ -1,56 +1,56 @@
 [
   {
     "id": "amazon_lecba",
-    "name": "Vyléčení kmene Amazonek",
-    "description": "Vyslechni všechny tři ženy v osadě, urči diagnózu a aplikuj správný lék z chýše, abys získal Termoizolační plášť.",
+    "name": "Záchrana kmene na Amazonu",
+    "description": "Vyslechni náčelnici, nemocnou bojovnici i léčitelku, odvoď z příznaků správný lék z chýše a získej Termoizolační plášť.",
     "locationId": "amazon",
     "completionFlag": "amazon_cured",
-    "hint": "Mluv s náčelnicí, nemocnou bojovnicí i léčitelkou a pak použij správný lék.",
+    "hint": "Promluv s ženami v osadě, prohlédni chýši a použij přípravek tlumící horečku a závratě.",
     "rewardItemId": "termoizolacni_plast"
   },
   {
     "id": "atlantis_ponor",
-    "name": "Ponor ve vraku na Atlantis",
-    "description": "Prohlédni schéma na vyčnívající přídi lodi, ponoř se do zatopeného vraku a získej ze strojovny Kvantový kondenzátor.",
+    "name": "Vrak Kormoránu na Atlantis",
+    "description": "Najdi schéma chodeb na vyčnívající přídi lodi, ponoř se do zatopeného trupu a vyzvedni ze strojovny Kvantový kondenzátor.",
     "locationId": "atlantis",
     "completionFlag": "atlantis_solved",
-    "hint": "Nejprve prozkoumej příď vraku pro nápovědu k trase pod vodou.",
+    "hint": "Prohlédni příď vraku ('prohledni prid'), ponoř se ('ponor') a drž se pěti směrů ze schématu.",
     "rewardItemId": "kvantovy_kondenzator"
   },
   {
     "id": "pyros_dron",
-    "name": "Odklonění dronu na Pyrosu",
-    "description": "Promluv s inženýrkou Jarmilou, ověř stav čidla a zadej dronu správný kód, abys získal Jádro a zásoby.",
+    "name": "Karanténní sklad na Pyrosu",
+    "description": "Domluv se s inženýrkou Jarmilou, zjisti hodnotu na venkovním čidle a odstav strážného drona kódem, abys získal Jádro a palivo.",
     "locationId": "pyros",
     "completionFlag": "pyros_drone_diverted",
-    "hint": "Prohlédni čidlo na stanici a získej kód od Jarmily.",
+    "hint": "Prohlédni čidlo ('prohledni cidlo') a zadej čtyřmístné číslo bez desetinné tečky ('zadej <kód>').",
     "rewardItemId": "jadro"
   },
   {
     "id": "cryonis_chram",
-    "name": "Hádanka chrámu na Cryonisu",
-    "description": "Promluv s golemem Nixem a stiskni kamenné desky ve správném pořadí, aby se otevřely dveře k Tepelnému regulátoru.",
+    "name": "Chrám nebes na Cryonisu",
+    "description": "Vyslechni hádanku kamenného golema Nixe a zatlač čtyři nebeské desky ve správném pořadí pro přístup k Tepelnému regulátoru.",
     "locationId": "cryonis",
     "completionFlag": "cryonis_door_open",
-    "hint": "Požádej golema Nixe o nápovědu k pořadí kamenných desek.",
+    "hint": "Promluv s Nixem a postupně stiskni čtyři desky ('stiskni mesic', 'slunce', 'hvezda', 'kometa').",
     "rewardItemId": "tepelny_regulator"
   },
   {
     "id": "brrakis_pisek",
-    "name": "Přechod pouště na Brrakisu",
-    "description": "Nauč se od Spargara písečnou chůzi, vyhni se pouštním červům a prozkoumej vrak tankeru pro Fázový stabilizátor a palivo.",
+    "name": "Cesta k tankeru na Brrakisu",
+    "description": "Nauč se od poutníka Spargara písečnou chůzi, přejdi přes duny s červy a vyzvedni z vraku tankeru Fázový stabilizátor i palivo.",
     "locationId": "brrakis",
     "completionFlag": "brrakis_wreck_reached",
-    "hint": "Promluv se Spargarem dřív, než vstoupíš na písek.",
+    "hint": "Nejdřív promluv se Spargarem ('mluv spargar') a teprve pak vyraz k tankeru ('jdi vrak').",
     "rewardItemId": "fazovy_stabilizator"
   },
   {
     "id": "oprava_pohonu",
     "name": "Oprava superpohonu a únik",
-    "description": "Shromáždi všechny čtyři součástky superpohonu, vrať se na Lodní můstek, oprav pohon a odleť ze soustavy.",
+    "description": "Shromáždi všechny čtyři moduly superpohonu, namontuj je na Lodním můstku a s rezervou paliva odleť ze soustavy.",
     "locationId": "lodni_mustek",
     "completionFlag": "drive_repaired",
-    "hint": "Potřebuješ Kvantový kondenzátor, Jádro, Tepelný regulátor, Fázový stabilizátor a dostatek paliva.",
+    "hint": "Na Lodním můstku použij se čtyřmi součástkami příkaz 'oprav' a poté s alespoň 1 palivem 'odlet'.",
     "rewardItemId": null
   }
 ]

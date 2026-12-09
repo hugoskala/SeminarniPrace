@@ -59,7 +59,7 @@ public class Item extends GameEntity {
 
     // Porovná zadaný název s ID, názvem nebo aliasy bez ohledu na diakritiku
     public boolean matchesName(String query) {
-        String norm = TextNormalizer.normalize(query);
+        String norm = TextNormalizer.stripPreposition(query);
         if (norm.isEmpty()) {
             return false;
         }

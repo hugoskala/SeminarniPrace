@@ -30,21 +30,24 @@ public class DropCommand implements Command {
     public String execute(String[] args, GameState state) {
         String target = CommandParser.joinArgs(args);
         if (target.isEmpty()) {
-            return "Který předmět chcete položit?";
+            if (state.getInventory().isEmpty()) {
+                return "Tvůj inventář je prázdný, nemáš co odložit.";
+            }
+            return "Který předmět chceš odložit? V inventáři máš: " + state.getInventory().formatContents() + ".";
         }
 
         Optional<Item> itemOpt = state.getInventory().findByName(target);
         if (itemOpt.isEmpty()) {
-            return "Předmět '" + target + "' nemáte v inventáři.";
+            return "Předmět '" + target + "' nemáš v inventáři.";
         }
 
         Item item = itemOpt.get();
         if (isEssentialItem(item, state)) {
-            return "Předmět " + item.getName() + " je klíčový pro dokončení mise, nemůžete ho zahodit.";
+            return "Předmět " + item.getName() + " je klíčový pro přežití a opravu lodě, nemůžeš ho zahodit.";
         }
 
         state.getInventory().removeItem(item.getId());
-        return "Odložili jste předmět: " + item.getName() + ".";
+        return "Odložil jsi předmět: " + item.getName() + ".";
     }
 
     private boolean isEssentialItem(Item item, GameState state) {

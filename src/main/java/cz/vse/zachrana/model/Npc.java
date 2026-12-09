@@ -91,12 +91,16 @@ public class Npc extends GameEntity {
     }
 
     public boolean matchesName(String query) {
-        String norm = TextNormalizer.normalize(query);
+        String norm = TextNormalizer.stripPreposition(query);
         if (norm.isEmpty()) {
             return false;
         }
         if (TextNormalizer.normalize(getId()).equals(norm)
                 || TextNormalizer.normalize(getName()).equals(norm)) {
+            return true;
+        }
+        String queryStem = TextNormalizer.stemWord(norm);
+        if (!norm.contains(" ") && TextNormalizer.stemWord(getName()).equals(queryStem)) {
             return true;
         }
         return aliases.stream().anyMatch(a -> TextNormalizer.normalize(a).equals(norm));
