@@ -79,7 +79,7 @@
     "planet": true,
     "requiresProtection": true,
     "initialItemIds": ["fazovy_stabilizator", "palivo_brrakis_1", "palivo_brrakis_2"],
-    "npcIds": ["spargar", "poustni_cervi"],
+    "npcIds": ["spargar"],
     "inspectables": {
       "vrak": "Dalekohledem z výběžku vidíš rozlomený trup mezihvězdného tankeru staré výpravy. Skener v něm hlásí Fázový stabilizátor a dvě neporušené nádrže paliva. Mezi skalami a vrakem ale leží otevřený písek.",
       "pisek": "Písek mezi skalami a tankerem se občas zachvěje, jako by pod ním plavalo něco obrovského. Vkročit tam bez přípravy by znamenalo jistou smrt - raději se nejdřív poraď se Spargarem na skalách."

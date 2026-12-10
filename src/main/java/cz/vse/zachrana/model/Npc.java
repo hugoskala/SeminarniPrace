@@ -6,14 +6,10 @@ import cz.vse.zachrana.engine.TextNormalizer;
 
 import java.util.List;
 
-/** Nehráčská postava nebo nepřítel v lokalitě. */
+/** Nehráčská postava v lokalitě. */
 public class Npc extends GameEntity {
 
     private final String locationId;
-    private final String greeting;
-    private final String solvedDialogue;
-    private final String solvedFlag;
-    private final boolean hostile;
     private final List<String> aliases;
 
     @JsonCreator
@@ -22,35 +18,15 @@ public class Npc extends GameEntity {
             @JsonProperty("name") String name,
             @JsonProperty("description") String description,
             @JsonProperty("locationId") String locationId,
-            @JsonProperty("greeting") String greeting,
-            @JsonProperty("solvedDialogue") String solvedDialogue,
-            @JsonProperty("solvedFlag") String solvedFlag,
-            @JsonProperty("hostile") boolean hostile,
             @JsonProperty("aliases") List<String> aliases
     ) {
         super(id, name, description);
         this.locationId = locationId != null ? locationId : "";
-        this.greeting = greeting != null ? greeting : "";
-        this.solvedDialogue = solvedDialogue != null ? solvedDialogue : "";
-        this.solvedFlag = solvedFlag;
-        this.hostile = hostile;
         this.aliases = aliases != null ? List.copyOf(aliases) : List.of();
     }
 
     public String getLocationId() {
         return locationId;
-    }
-
-    public boolean isHostile() {
-        return hostile;
-    }
-
-    // Podle stavu hry vybere běžnou repliku nebo text po vyřešení úkolu
-    public String getDialogueFor(GameState state) {
-        if (state != null && solvedFlag != null && state.hasFlag(solvedFlag) && !solvedDialogue.isBlank()) {
-            return solvedDialogue;
-        }
-        return greeting;
     }
 
     public boolean matchesName(String query) {

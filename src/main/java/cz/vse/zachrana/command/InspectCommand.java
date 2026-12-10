@@ -190,11 +190,9 @@ public class InspectCommand implements Command {
             sb.append("\n").append(statusNote);
         }
 
-        List<Npc> talkableNpcs = world.getNpcsAt(location.getId()).stream()
-                .filter(npc -> !npc.isHostile())
-                .toList();
-        if (!talkableNpcs.isEmpty()) {
-            String npcNames = talkableNpcs.stream()
+        List<Npc> npcsHere = world.getNpcsAt(location.getId());
+        if (!npcsHere.isEmpty()) {
+            String npcNames = npcsHere.stream()
                     .map(Npc::getName)
                     .collect(Collectors.joining(", "));
             sb.append("\nPostavy: ").append(npcNames);

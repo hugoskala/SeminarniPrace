@@ -15,18 +15,15 @@ public class WorldDefinition {
     private final Map<String, Location> locations;
     private final Map<String, Item> items;
     private final Map<String, Npc> npcs;
-    private final Map<String, Quest> quests;
 
     public WorldDefinition(
             List<Location> locations,
             List<Item> items,
-            List<Npc> npcs,
-            List<Quest> quests
+            List<Npc> npcs
     ) {
         this.locations = indexById(locations);
         this.items = indexById(items);
         this.npcs = indexById(npcs);
-        this.quests = indexById(quests);
     }
 
     private static <T extends GameEntity> Map<String, T> indexById(List<T> entities) {
@@ -65,10 +62,6 @@ public class WorldDefinition {
 
     public Map<String, Npc> getNpcs() {
         return npcs;
-    }
-
-    public Map<String, Quest> getQuests() {
-        return quests;
     }
 
     public Optional<Location> findLocationByName(String query) {

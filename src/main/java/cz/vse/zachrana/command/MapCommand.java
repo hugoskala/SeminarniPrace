@@ -51,18 +51,11 @@ public class MapCommand implements Command {
                 .map(Location::getName)
                 .orElse(state.getCurrentLocationId());
 
-        int inventoryFuel = state.getInventory().getByType(ItemType.FUEL).stream()
-                .mapToInt(item -> Math.max(1, item.getFuelAmount()))
-                .sum();
-
         StringBuilder sb = new StringBuilder();
         sb.append("Galaktická mapa soustavy:\n");
         sb.append("Aktuální poloha: ").append(currentName)
-                .append(" | Palivo v nádrži: ").append(state.getFuel());
-        if (inventoryFuel > 0) {
-            sb.append(" (+").append(inventoryFuel).append(" v inventáři)");
-        }
-        sb.append(" | Součástky: ").append(state.getInventory().countDriveParts())
+                .append(" | Palivo v nádrži: ").append(state.getFuel())
+                .append(" | Součástky: ").append(state.getInventory().countDriveParts())
                 .append("/").append(GameState.REQUIRED_DRIVE_PARTS).append("\n\n");
 
         sb.append("Dostupné planety:");

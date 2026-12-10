@@ -1,7 +1,6 @@
 package cz.vse.zachrana.command;
 
 import cz.vse.zachrana.model.GameState;
-import cz.vse.zachrana.model.ItemType;
 import cz.vse.zachrana.model.Location;
 import cz.vse.zachrana.model.WorldDefinition;
 
@@ -41,15 +40,8 @@ public class StatusCommand implements Command {
                 ? "Opravený"
                 : "Poškozený (" + driveParts + "/" + GameState.REQUIRED_DRIVE_PARTS + " součástek)";
 
-        int inventoryFuel = state.getInventory().getByType(ItemType.FUEL).stream()
-                .mapToInt(item -> Math.max(1, item.getFuelAmount()))
-                .sum();
-        String fuelText = inventoryFuel > 0
-                ? state.getFuel() + " (+" + inventoryFuel + " v inventáři)"
-                : String.valueOf(state.getFuel());
-
         return "Lokalita: " + locationName
-                + "\nPalivo: " + fuelText
+                + "\nPalivo: " + state.getFuel()
                 + " | Kyslík: " + state.getOxygen() + "/" + GameState.MAX_OXYGEN
                 + "\nSuperpohon: " + driveStatus
                 + "\nTermoizolační plášť: " + (state.getInventory().hasProtection() ? "Ano" : "Ne")

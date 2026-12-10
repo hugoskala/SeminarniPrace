@@ -59,14 +59,9 @@ public class FlyCommand implements Command {
             return "Kam chceš letět? Dostupné planety: " + accessible + " (např. 'let atlantis').";
         }
 
-        boolean forceLeave = rawQuery.endsWith(" potvrdit") || rawQuery.endsWith(" hned");
-        String targetQuery = forceLeave
-                ? rawQuery.replaceFirst("\\s+(potvrdit|hned)$", "").trim()
-                : rawQuery;
-
-        Optional<Location> targetOpt = world.findLocationByName(targetQuery);
+        Optional<Location> targetOpt = world.findLocationByName(rawQuery);
         if (targetOpt.isEmpty()) {
-            return "Neznámý cíl letu '" + targetQuery + "'. Zadej 'mapa' pro přehled planet (nebo 'let mustek' pro návrat na loď).";
+            return "Neznámý cíl letu '" + rawQuery + "'. Zadej 'mapa' pro přehled planet (nebo 'let mustek' pro návrat na loď).";
         }
 
         Location target = targetOpt.get();
@@ -75,7 +70,7 @@ public class FlyCommand implements Command {
         }
 
         if (GameState.START_LOCATION_ID.equals(target.getId())) {
-            return flyBackToBridge(currentId, target, forceLeave, state);
+            return flyBackToBridge(currentId, target, state);
         }
 
         if (!GameState.START_LOCATION_ID.equals(currentId)) {
@@ -92,8 +87,7 @@ public class FlyCommand implements Command {
                     + "Další let tam by zbytečně spotřeboval palivo potřebné na zbytek výpravy.";
         }
 
-        List<Item> fuelItems = state.getInventory().getByType(ItemType.FUEL);
-        if (state.getFuel() < 1 && fuelItems.isEmpty()) {
+        if (state.getFuel() < 1) {
             return "Nemáš dostatek paliva k letu na planetu " + target.getName() + ".";
         }
 
@@ -103,15 +97,6 @@ public class FlyCommand implements Command {
         }
 
         StringBuilder response = new StringBuilder();
-        if (state.getFuel() < 1) {
-            Item canister = fuelItems.get(0);
-            int added = Math.max(1, canister.getFuelAmount());
-            state.addFuel(added);
-            state.getInventory().removeItem(canister.getId());
-            state.markItemConsumed(canister.getId());
-            response.append("Před startem přeléváš ").append(canister.getName())
-                    .append(" z inventáře do nádrže (+").append(added).append(" palivo).\n");
-        }
 
         state.consumeFuel(1);
         state.setCurrentLocationId(target.getId());
@@ -135,7 +120,7 @@ public class FlyCommand implements Command {
         return response.toString();
     }
 
-    private String flyBackToBridge(String currentId, Location bridge, boolean forceLeave, GameState state) {
+    private String flyBackToBridge(String currentId, Location bridge, GameState state) {
         if (AmazonVirusPuzzle.PLANET_ID.equals(currentId)
                 && state.hasFlag(AmazonVirusPuzzle.FLAG_CAPTURED)
                 && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)) {
@@ -159,7 +144,7 @@ public class FlyCommand implements Command {
                 .toList();
 
         String warnFlag = LEAVE_WARN_PREFIX + currentId;
-        if (!forceLeave && !remainingEssential.isEmpty() && !state.hasFlag(warnFlag)) {
+        if (!remainingEssential.isEmpty() && !state.hasFlag(warnFlag)) {
             state.addFlag(warnFlag);
             return "Varování palubního počítače: Zásoby paliva jsou velmi těsné. Pokud z planety odletíš bez místní součástky, "
                     + "další let sem tě bude stát další palivo a nemusí ti zbýt na únik ze soustavy.\n"
@@ -169,22 +154,13 @@ public class FlyCommand implements Command {
 
         state.setCurrentLocationId(GameState.START_LOCATION_ID);
         state.setOxygen(GameState.MAX_OXYGEN);
-        int invFuel = state.getInventory().getByType(ItemType.FUEL).stream()
-                .mapToInt(item -> Math.max(1, item.getFuelAmount()))
-                .sum();
-        String fuelNote = invFuel > 0
-                ? state.getFuel() + " (+" + invFuel + " v inventáři)"
-                : String.valueOf(state.getFuel());
-        return "Vrátil ses zpět na " + bridge.getName() + " (palivo v nádrži: " + fuelNote + ").\n\n"
+        return "Vrátil ses zpět na " + bridge.getName() + " (palivo v nádrži: " + state.getFuel() + ").\n\n"
                 + InspectCommand.formatLocationOverview(world, bridge, state);
     }
 
     // Zabrání nechtěnému softlocku, kdy má hráč poslední 1 palivo a letěl by na planetu bez paliva, ačkoliv jinde palivo je
     private String checkSuicidalLastFuelJump(Location target, GameState state) {
-        int reserveFuel = state.getInventory().getByType(ItemType.FUEL).stream()
-                .mapToInt(item -> Math.max(1, item.getFuelAmount()))
-                .sum();
-        if (state.getFuel() + reserveFuel > 1) {
+        if (state.getFuel() > 1) {
             return null;
         }
         if (planetHasAvailableFuel(target.getId(), state)) {

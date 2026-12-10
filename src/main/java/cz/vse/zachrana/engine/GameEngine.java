@@ -1,7 +1,6 @@
 package cz.vse.zachrana.engine;
 
 import cz.vse.zachrana.command.Command;
-import cz.vse.zachrana.command.DiveCommand;
 import cz.vse.zachrana.command.EscapeCommand;
 import cz.vse.zachrana.command.ExitCommand;
 import cz.vse.zachrana.command.FlyCommand;
@@ -10,13 +9,10 @@ import cz.vse.zachrana.command.InspectCommand;
 import cz.vse.zachrana.command.InventoryCommand;
 import cz.vse.zachrana.command.LoadCommand;
 import cz.vse.zachrana.command.MapCommand;
-import cz.vse.zachrana.command.MoveCommand;
-import cz.vse.zachrana.command.QuestsCommand;
 import cz.vse.zachrana.command.RepairCommand;
 import cz.vse.zachrana.command.SaveCommand;
 import cz.vse.zachrana.command.StatusCommand;
 import cz.vse.zachrana.command.TalkCommand;
-import cz.vse.zachrana.command.UseCommand;
 import cz.vse.zachrana.io.GameStorage;
 import cz.vse.zachrana.io.JsonSaveManager;
 import cz.vse.zachrana.model.GameState;
@@ -43,8 +39,8 @@ public class GameEngine {
     private static final Pattern LIST_PREFIX_PATTERN = Pattern.compile("^(\\s*(?:-|\\d+\\))\\s+)");
 
     private static final Set<String> PUZZLE_DIRECT_ACTIONS = Set.of(
-            "zadej", "mackni", "stiskni", "vlevo", "vpravo", "doleva", "doprava",
-            "zpet", "predchozi", "zacatek", "restart"
+            "ponor", "vyplav", "jdi", "prejdi", "pouzij", "podej",
+            "zadej", "mackni", "stiskni", "vlevo", "vpravo", "doleva", "doprava"
     );
 
     private final WorldDefinition world;
@@ -76,13 +72,8 @@ public class GameEngine {
         registerCommand(new InspectCommand(world, puzzles));
         registerCommand(new MapCommand(world));
         registerCommand(new FlyCommand(world, puzzles));
-        registerCommand(new MoveCommand(puzzles));
-        registerCommand(new DiveCommand("ponor", puzzles));
-        registerCommand(new DiveCommand("vyplav", puzzles));
-        registerCommand(new UseCommand(puzzles));
         registerCommand(new InventoryCommand());
         registerCommand(new TalkCommand(world, puzzles));
-        registerCommand(new QuestsCommand(world));
         registerCommand(new RepairCommand());
         registerCommand(new EscapeCommand());
         registerCommand(new SaveCommand(storage));
@@ -195,10 +186,6 @@ public class GameEngine {
 
     private void checkStranded() {
         if (state.getStatus() != GameStatus.RUNNING || state.getFuel() > 0) {
-            return;
-        }
-        boolean hasFuelInInventory = !state.getInventory().getByType(ItemType.FUEL).isEmpty();
-        if (hasFuelInInventory) {
             return;
         }
         boolean fuelAvailableHere = world.getAvailableItemsAt(state.getCurrentLocationId(), state)

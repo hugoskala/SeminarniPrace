@@ -21,8 +21,7 @@ class WorldLoaderTest {
         assertEquals(6, world.getLocations().size());
         assertEquals(5, world.getPlanets().size());
         assertEquals(9, world.getItems().size());
-        assertEquals(6, world.getNpcs().size());
-        assertEquals(6, world.getQuests().size());
+        assertEquals(5, world.getNpcs().size());
         assertTrue(world.getLocation("atlantis").isPresent());
         assertTrue(world.getItem("kvantovy_kondenzator").isPresent());
     }
@@ -33,8 +32,7 @@ class WorldLoaderTest {
         IOException ex = assertThrows(IOException.class, () -> loader.load(
                 "data/nonexistent.json",
                 WorldLoader.ITEMS_RESOURCE,
-                WorldLoader.NPCS_RESOURCE,
-                WorldLoader.QUESTS_RESOURCE
+                WorldLoader.NPCS_RESOURCE
         ));
         assertTrue(ex.getMessage().contains("nonexistent.json"));
     }
@@ -55,8 +53,7 @@ class WorldLoaderTest {
         assertThrows(IOException.class, () -> loader.load(
                 "broken/locations.json",
                 WorldLoader.ITEMS_RESOURCE,
-                WorldLoader.NPCS_RESOURCE,
-                WorldLoader.QUESTS_RESOURCE
+                WorldLoader.NPCS_RESOURCE
         ));
     }
 }

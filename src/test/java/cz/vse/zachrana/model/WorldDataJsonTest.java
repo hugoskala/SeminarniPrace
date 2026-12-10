@@ -25,15 +25,13 @@ class WorldDataJsonTest {
         List<Location> locations = loadList("data/locations.json", new TypeReference<>() {});
         List<Item> items = loadList("data/items.json", new TypeReference<>() {});
         List<Npc> npcs = loadList("data/npcs.json", new TypeReference<>() {});
-        List<Quest> quests = loadList("data/quests.json", new TypeReference<>() {});
 
-        WorldDefinition world = new WorldDefinition(locations, items, npcs, quests);
+        WorldDefinition world = new WorldDefinition(locations, items, npcs);
 
         assertEquals(6, world.getLocations().size());
         assertEquals(5, world.getPlanets().size());
         assertEquals(9, world.getItems().size());
-        assertEquals(6, world.getNpcs().size());
-        assertEquals(6, world.getQuests().size());
+        assertEquals(5, world.getNpcs().size());
 
         long drivePartsCount = items.stream().filter(i -> i.getType() == ItemType.DRIVE_PART).count();
         int totalFuel = items.stream().filter(i -> i.getType() == ItemType.FUEL).mapToInt(Item::getFuelAmount).sum();
@@ -51,10 +49,6 @@ class WorldDataJsonTest {
 
         for (Npc npc : npcs) {
             assertTrue(world.getLocation(npc.getLocationId()).isPresent(), "Neplatná lokalita NPC: " + npc.getId());
-        }
-
-        for (Quest quest : quests) {
-            assertTrue(world.getLocation(quest.getLocationId()).isPresent(), "Neplatná lokalita úkolu: " + quest.getId());
         }
     }
 }

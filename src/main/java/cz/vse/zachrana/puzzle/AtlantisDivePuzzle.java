@@ -5,7 +5,7 @@ import cz.vse.zachrana.model.GameStatus;
 
 /**
  * Atlantis: prohlédnutí přídě odhalí trasu, ponor je série voleb vlevo/vpravo.
- * Akce: prozkoumat (pride), ponor, vlevo, vpravo (i jako jdi/plav + směr), vyplav.
+ * Akce: prozkoumat (pride), ponor, vlevo, vpravo.
  * Průběh ponoru se nikam neukládá - po načtení hry se ponor začíná znovu.
  */
 public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
@@ -62,7 +62,7 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
         }
         return "Původní schéma z přídě: " + describeBlueprintRoute()
                 + ". Pozor: vrak Kormoránu leží pod vodou převrácený kýlem vzhůru, takže vlevo a vpravo ze schématu jsou pod vodou zrcadlově obrácené! "
-                + "Při 0/" + GameState.MAX_OXYGEN + " kyslíku se utopíš (vyplavat jde jen na samém začátku ponoru).";
+                + "Při 0/" + GameState.MAX_OXYGEN + " kyslíku se utopíš.";
     }
 
     @Override
@@ -79,7 +79,7 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
                 return inspect(target, state);
             case "ponor":
                 if (diving) {
-                    String surfaceHint = (!committed && step == 0) ? " (případně 'vyplav')" : "";
+                    String surfaceHint = canSurface() ? " (případně 'vyplav')" : "";
                     return "Už jsi pod vodou (kyslík: " + state.getOxygen() + "/" + GameState.MAX_OXYGEN
                             + "). Zvol odbočku 'vlevo' nebo 'vpravo'" + surfaceHint + ".";
                 }
@@ -91,15 +91,13 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
                 diveMsg.append("Zapnul jsi nouzovou kyslíkovou bombu a ponořil ses ke vstupu do zatopeného trupu\n")
                         .append("lodi Kormorán (kyslík: ").append(state.getOxygen()).append("/").append(GameState.MAX_OXYGEN).append(").\n\n")
                         .append("Je ti úplně jasné, že ponor je nebezpečný — zatopený trup může být hotové bludiště\n")
-                        .append("plné slepých uliček a s tak malou zásobou kyslíku nemáš moc šancí udělat chybu.\n")
-                        .append("Jakmile vpluješ hlouběji do vraku, zpět na hladinu už vyplavat nestihneš.\n");
+                        .append("plné slepých uliček a s tak malou zásobou kyslíku nemáš moc šancí udělat chybu.\n");
                 if (!state.hasFlag(FLAG_SCHEMA_READ)) {
                     diveMsg.append("\nVAROVÁNÍ: Neznáš ani část trasy — vydat se dovnitř naslepo bez prohlédnutí přídě\n")
-                            .append("je extrémně nebezpečné! Tady u vstupu se ještě můžeš vrátit. ('vyplav')\n");
-                } else {
-                    diveMsg.append("Tady na začátku můžeš ponor ještě přerušit. ('vyplav')\n");
+                            .append("je extrémně nebezpečné!\n");
                 }
-                diveMsg.append("\nPřed tebou se chodba větví - vyber směr 'vlevo' nebo 'vpravo'.");
+                diveMsg.append("\nVíš, že teď máš poslední šanci na to vyplavat, potom už je to otázka života a smrti. ('vyplav')\n")
+                        .append("\nPřed tebou se chodba větví - vyber směr 'vlevo' nebo 'vpravo'.");
                 return diveMsg.toString();
             case "vyplav":
                 if (!diving) {
@@ -112,60 +110,15 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
                 committed = false;
                 step = 0;
                 return "Vyplaval jsi zpět na hladinu k vyčnívající přídi vraku.";
-            case "zpet":
-            case "predchozi":
-                return moveBack(state);
-            case "zacatek":
-            case "restart":
-                return returnToStart(state);
             case "vlevo":
             case "doleva":
                 return choose('L', state);
             case "vpravo":
             case "doprava":
                 return choose('P', state);
-            case "jdi":
-            case "plav":
-                if (target.equals("vlevo") || target.equals("doleva")) {
-                    return choose('L', state);
-                }
-                if (target.equals("vpravo") || target.equals("doprava")) {
-                    return choose('P', state);
-                }
-                if (target.equals("zpet") || target.equals("predchozi")) {
-                    return moveBack(state);
-                }
-                if (target.equals("zacatek") || target.equals("start")) {
-                    return returnToStart(state);
-                }
-                return diving
-                        ? "Pod vodou můžeš zvolit 'vlevo', 'vpravo', 'zpet' nebo 'zacatek'" + ((!committed && step == 0) ? " (případně 'vyplav')." : ".")
-                        : "Nejdřív se musíš ponořit do vraku příkazem 'ponor'.";
             default:
                 return unknownAction(action);
         }
-    }
-
-    private String moveBack(GameState state) {
-        if (!diving) {
-            return "Nejdřív se musíš ponořit do vraku příkazem 'ponor'.";
-        }
-        if (step == 0) {
-            return "Jsi už na začátku ponoru; můžeš pokračovat vlevo/vpravo nebo vyplavat.";
-        }
-        step--;
-        return "Vrátil ses o jeden úsek zpět. Kyslík: " + state.getOxygen() + "/" + GameState.MAX_OXYGEN + ".";
-    }
-
-    private String returnToStart(GameState state) {
-        if (!diving) {
-            return "Nejdřív se musíš ponořit do vraku příkazem 'ponor'.";
-        }
-        if (step == 0) {
-            return "Jsi už na začátku ponoru.";
-        }
-        step = 0;
-        return "Vrátil ses na začátek ponoru. Kyslík: " + state.getOxygen() + "/" + GameState.MAX_OXYGEN + ".";
     }
 
     private String inspect(String target, GameState state) {

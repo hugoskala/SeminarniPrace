@@ -60,7 +60,6 @@ class FlightAndFuelTest {
         world = new WorldDefinition(
                 List.of(bridge, atlantis, amazon, pyros, cryonis, brrakis),
                 List.of(protectionCloak),
-                List.of(),
                 List.of()
         );
         flyCommand = new FlyCommand(world, PuzzleRegistry.createDefault());
@@ -162,7 +161,6 @@ class FlightAndFuelTest {
         WorldDefinition richWorld = new WorldDefinition(
                 List.of(bridge, pyrosWithFuel, cryonisNoFuel),
                 List.of(protectionCloak, fuelCanister),
-                List.of(),
                 List.of()
         );
         FlyCommand richFly = new FlyCommand(richWorld, PuzzleRegistry.createDefault());
@@ -180,57 +178,6 @@ class FlightAndFuelTest {
     }
 
     @Test
-    void flightAutomaticallyRefuelsFromInventoryWhenTankIsEmpty() {
-        Item canister = new Item(
-                "palivo_1", "Kanystr paliva", "Doplní palivo.", ItemType.FUEL, 1, List.of("palivo")
-        );
-        state.setFuel(0);
-        state.getInventory().addItem(canister);
-
-        flyCommand.execute(new String[]{"na", "atlantis"}, state);
-        assertEquals("atlantis", state.getCurrentLocationId());
-        assertEquals(0, state.getFuel());
-        assertTrue(state.isItemConsumed("palivo_1"));
-    }
-
-    @Test
-    void blockedLastFuelJumpDoesNotConsumeInventoryFuel() {
-        Location pyrosWithFuel = new Location(
-                "pyros", "Pyros", "Vulkanická planeta.", true, true,
-                List.of("palivo_pyros"), List.of(), Map.of(), List.of("pyros")
-        );
-        Location cryonisNoFuel = new Location(
-                "cryonis", "Cryonis", "Ledová planeta.", true, true,
-                List.of(), List.of(), Map.of(), List.of("cryonis")
-        );
-        Location bridge = world.getLocation("lodni_mustek").orElseThrow();
-        Item fuelCanister = new Item(
-                "palivo_pyros", "Palivo (Pyros)", "Kanystr.", ItemType.FUEL, 1, List.of("palivo")
-        );
-        Item invCanister = new Item(
-                "palivo_inv", "Záložní palivo", "Kanystr.", ItemType.FUEL, 1, List.of("palivo")
-        );
-
-        WorldDefinition richWorld = new WorldDefinition(
-                List.of(bridge, pyrosWithFuel, cryonisNoFuel),
-                List.of(protectionCloak, fuelCanister, invCanister),
-                List.of(),
-                List.of()
-        );
-        FlyCommand richFly = new FlyCommand(richWorld, PuzzleRegistry.createDefault());
-        state.getInventory().addItem(protectionCloak);
-        state.getInventory().addItem(invCanister);
-        state.setFuel(0);
-
-        String blocked = richFly.execute(new String[]{"cryonis"}, state);
-        assertEquals("lodni_mustek", state.getCurrentLocationId());
-        assertTrue(blocked.contains("Pyros"));
-        assertEquals(0, state.getFuel());
-        assertTrue(state.getInventory().hasItem("palivo_inv"));
-        assertFalse(state.isItemConsumed("palivo_inv"));
-    }
-
-    @Test
     void flightToCompletedPlanetIsBlocked() {
         Location bridge = world.getLocation("lodni_mustek").orElseThrow();
         Location atlantis = new Location(
@@ -243,7 +190,6 @@ class FlightAndFuelTest {
         WorldDefinition customWorld = new WorldDefinition(
                 List.of(bridge, atlantis),
                 List.of(condenser),
-                List.of(),
                 List.of()
         );
         FlyCommand customFly = new FlyCommand(customWorld, PuzzleRegistry.createDefault());

@@ -24,14 +24,13 @@ class WorldDefinitionTest {
         Item fuel = new Item("palivo_pyros", "Palivo (Pyros)", "", ItemType.FUEL, 1, List.of());
         Npc jarmila = new Npc(
                 "jarmila", "Inženýrka Jarmila", "", "pyros",
-                "Ahoj", "Hotovo", "pyros_shelter_open", false, List.of("jarmila")
+                List.of("jarmila")
         );
 
         WorldDefinition world = new WorldDefinition(
                 List.of(bridge, pyros),
                 List.of(core, fuel),
-                List.of(jarmila),
-                List.of()
+                List.of(jarmila)
         );
 
         assertEquals(1, world.getPlanets().size());

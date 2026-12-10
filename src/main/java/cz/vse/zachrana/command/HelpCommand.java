@@ -2,7 +2,6 @@ package cz.vse.zachrana.command;
 
 import cz.vse.zachrana.engine.TextNormalizer;
 import cz.vse.zachrana.model.GameState;
-import cz.vse.zachrana.model.ItemType;
 import cz.vse.zachrana.model.Location;
 import cz.vse.zachrana.model.WorldDefinition;
 import cz.vse.zachrana.puzzle.AmazonVirusPuzzle;
@@ -88,9 +87,12 @@ public class HelpCommand implements Command {
                 .collect(Collectors.joining("\n"));
         return "Všechny příkazy ve hře:\n" + list
                 + "\n\nAkce pro překážky na planetách:\n"
+                + String.format("  %-15s - %s\n", "ponor / vyplav", "Ponoří se do vraku na planetě Atlantis (na začátku lze ještě vyplavat).")
                 + String.format("  %-15s - %s\n", "vlevo/vpravo", "Směr pohybu při ponoru na planetě Atlantis.")
+                + String.format("  %-15s - %s\n", "pouzij <ampule>", "Spustí vybranou ampuli z lékárničky na planetě Amazon.")
                 + String.format("  %-15s - %s\n", "zadej <kod>", "Zadá 4místný kód nouzového resetu dveří krytu na planetě Pyros.")
-                + String.format("  %-15s - %s", "stiskni <deska>", "Stiskne kamennou desku v chrámu na planetě Cryonis (alias: mackni).");
+                + String.format("  %-15s - %s\n", "stiskni <deska>", "Stiskne kamennou desku v chrámu na planetě Cryonis (alias: mackni).")
+                + String.format("  %-15s - %s", "jdi <cil>", "Překoná pouštní duny k vraku tankeru na planetě Brrakis.");
     }
 
     private String buildHint(GameState state) {
@@ -122,16 +124,7 @@ public class HelpCommand implements Command {
                     && state.hasFlag(AmazonVirusPuzzle.FLAG_CAPTURED)
                     && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED));
             case "prozkoumat" -> !diving && !isPuzzleSolved(locationId, state);
-            case "jdi" -> (AtlantisDivePuzzle.PLANET_ID.equals(locationId)
-                    || BrrakisDesertPuzzle.PLANET_ID.equals(locationId))
-                    && !isPuzzleSolved(locationId, state);
-            case "ponor" -> AtlantisDivePuzzle.PLANET_ID.equals(locationId)
-                    && !isPuzzleSolved(locationId, state)
-                    && !diving;
-            case "vyplav" -> diving && activeDive.get().canSurface();
-            case "pouzij" -> !state.getInventory().getByType(ItemType.FUEL).isEmpty()
-                    || (AmazonVirusPuzzle.PLANET_ID.equals(locationId) && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED));
-            case "mluv" -> world.getNpcsAt(locationId).stream().anyMatch(npc -> !npc.isHostile());
+            case "mluv" -> !world.getNpcsAt(locationId).isEmpty();
             case "oprav" -> GameState.START_LOCATION_ID.equals(locationId) && !state.isDriveRepaired();
             case "odlet" -> GameState.START_LOCATION_ID.equals(locationId) && state.isDriveRepaired();
             default -> true;
@@ -153,14 +146,25 @@ public class HelpCommand implements Command {
             return "";
         }
         return switch (locationId) {
-            case AtlantisDivePuzzle.PLANET_ID ->
-                    String.format("  %-15s - %s", "vlevo/vpravo", "Volba odbočky při ponoru ve vraku.");
+            case AtlantisDivePuzzle.PLANET_ID -> {
+                Optional<AtlantisDivePuzzle> dive = getActiveAtlantisDive(locationId);
+                if (dive.isPresent()) {
+                    yield dive.get().canSurface()
+                            ? String.format("  %-15s - %s\n", "vlevo/vpravo", "Volba odbočky při ponoru ve vraku.")
+                            + String.format("  %-15s - %s", "vyplav", "Vyplave zpět na hladinu (pouze na začátku ponoru).")
+                            : String.format("  %-15s - %s", "vlevo/vpravo", "Volba odbočky při ponoru ve vraku.");
+                }
+                yield String.format("  %-15s - %s\n", "ponor", "Ponoří se do zatopeného vraku.")
+                        + String.format("  %-15s - %s", "vlevo/vpravo", "Volba odbočky při ponoru ve vraku.");
+            }
             case AmazonVirusPuzzle.PLANET_ID ->
                     String.format("  %-15s - %s", "pouzij <ampule>", "Spustí vybranou ampuli z lékárničky (kryogel / serum / pyroxin).");
             case PyrosShelterPuzzle.PLANET_ID ->
                     String.format("  %-15s - %s", "zadej <kod>", "Zadá 4místný kód do klávesnice dveří krytu (max. 3 pokusy).");
             case CryonisTemplePuzzle.PLANET_ID ->
                     String.format("  %-15s - %s", "stiskni <deska>", "Zatlačí nebeskou desku v chrámu (alias: mackni).");
+            case BrrakisDesertPuzzle.PLANET_ID ->
+                    String.format("  %-15s - %s", "jdi vrak", "Vyrazí přes pouštní duny k vraku tankeru.");
             default -> "";
         };
     }

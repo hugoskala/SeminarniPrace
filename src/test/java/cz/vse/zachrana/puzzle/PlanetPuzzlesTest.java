@@ -218,7 +218,9 @@ class PlanetPuzzlesTest {
     void atlantisVyplavWorksOnlyAtStartOfDive() {
         AtlantisDivePuzzle puzzle = new AtlantisDivePuzzle();
         GameState state = at("atlantis");
-        puzzle.handleAction("ponor", "", state);
+        String diveOut = puzzle.handleAction("ponor", "", state);
+        assertTrue(diveOut.contains("poslední šanci na to vyplavat"));
+        assertTrue(diveOut.contains("('vyplav')"));
 
         // Na samém začátku ponoru lze vyplavat zpět na hladinu
         String surfaceOut = puzzle.handleAction("vyplav", "", state);

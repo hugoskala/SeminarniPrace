@@ -43,16 +43,12 @@ public class TalkCommand implements Command {
             return "Tady není nikdo, s kým by sis mohl promluvit.";
         }
 
-        List<Npc> talkableHere = npcsHere.stream()
-                .filter(npc -> !npc.isHostile())
-                .toList();
-
         String target = CommandParser.joinArgs(args);
         if (target.isEmpty()) {
-            if (talkableHere.size() == 1) {
-                target = talkableHere.get(0).getId();
+            if (npcsHere.size() == 1) {
+                target = npcsHere.get(0).getId();
             } else {
-                String names = talkableHere.stream().map(Npc::getName).collect(Collectors.joining(", "));
+                String names = npcsHere.stream().map(Npc::getName).collect(Collectors.joining(", "));
                 return "S kým chceš mluvit? Jsou tu: " + names + ".";
             }
         }
@@ -61,10 +57,6 @@ public class TalkCommand implements Command {
         Optional<Npc> matchedNpc = npcsHere.stream()
                 .filter(npc -> npc.matchesName(finalTarget))
                 .findFirst();
-
-        if (matchedNpc.isPresent() && matchedNpc.get().isHostile()) {
-            return matchedNpc.get().getName() + ": " + matchedNpc.get().getDialogueFor(state);
-        }
 
         String puzzleTarget = matchedNpc.map(Npc::getId).orElse(target);
         return puzzles.find(locationId)
