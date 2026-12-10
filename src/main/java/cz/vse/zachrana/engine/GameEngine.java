@@ -39,7 +39,7 @@ public class GameEngine {
     private static final Pattern LIST_PREFIX_PATTERN = Pattern.compile("^(\\s*(?:-|\\d+\\))\\s+)");
 
     private static final Set<String> PUZZLE_DIRECT_ACTIONS = Set.of(
-            "ponor", "vyplav", "jdi", "prejdi", "pouzij", "podej",
+            "ponor", "vyplav", "jdi", "prejdi", "krok", "stuj", "pouzij", "podej",
             "zadej", "mackni", "stiskni", "vlevo", "vpravo", "doleva", "doprava"
     );
 

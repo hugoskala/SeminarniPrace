@@ -68,6 +68,13 @@ public class InspectCommand implements Command {
                     + surfaceNote + ".";
         }
 
+        Optional<BrrakisDesertPuzzle> activeCrossing = getActiveBrrakisCrossing(locationId);
+        if (activeCrossing.isPresent()) {
+            return activeCrossing.get().isShaking()
+                    ? "Jsi uprostřed dun a ZEMĚ SE KLEPE — teď nic nezkoumej a okamžitě napiš 'stuj'!"
+                    : "Jsi uprostřed otevřených dun a teď nemůžeš nic zkoumat — pokračuj písečnou chůzí příkazem 'krok'.";
+        }
+
         if (target.isEmpty()) {
             return formatLocationOverview(world, location, state);
         }
@@ -166,6 +173,16 @@ public class InspectCommand implements Command {
                 .filter(AtlantisDivePuzzle.class::isInstance)
                 .map(AtlantisDivePuzzle.class::cast)
                 .filter(AtlantisDivePuzzle::isDiving);
+    }
+
+    private Optional<BrrakisDesertPuzzle> getActiveBrrakisCrossing(String locationId) {
+        if (!BrrakisDesertPuzzle.PLANET_ID.equals(locationId)) {
+            return Optional.empty();
+        }
+        return puzzles.find(BrrakisDesertPuzzle.PLANET_ID)
+                .filter(BrrakisDesertPuzzle.class::isInstance)
+                .map(BrrakisDesertPuzzle.class::cast)
+                .filter(BrrakisDesertPuzzle::isCrossing);
     }
 
     // Vytvoří přehledný popis aktuální scény s postavami, objekty, předměty a doporučeným dalším krokem

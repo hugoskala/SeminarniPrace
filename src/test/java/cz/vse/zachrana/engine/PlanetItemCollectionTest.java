@@ -3,11 +3,13 @@ package cz.vse.zachrana.engine;
 import cz.vse.zachrana.io.WorldLoader;
 import cz.vse.zachrana.model.GameState;
 import cz.vse.zachrana.model.WorldDefinition;
+import cz.vse.zachrana.puzzle.BrrakisDesertPuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -46,12 +48,28 @@ class PlanetItemCollectionTest {
 
     @Test
     void reachingBrrakisWreckAutomaticallyAddsItsCargoAndRefuels() throws IOException {
+        long[] now = {5_000L};
+        BrrakisDesertPuzzle desertPuzzle = new BrrakisDesertPuzzle(List.of(), new Random(0), () -> now[0]);
+        WorldDefinition world = new WorldLoader().load();
+        PuzzleRegistry registry = PuzzleRegistry.createDefault(world);
+        registry.register(desertPuzzle);
+
         GameState state = new GameState();
         state.setCurrentLocationId("brrakis");
         state.setHasSandwalk(true);
-        GameEngine engine = engineFor(state);
+        GameEngine engine = new GameEngine(world, registry, state);
 
         engine.processLine("jdi vrak");
+        engine.processLine("krok");
+        while (!desertPuzzle.isSolved(state)) {
+            if (desertPuzzle.isShaking()) {
+                now[0] += 1_000L;
+                engine.processLine("stuj");
+            } else {
+                now[0] += 2_000L;
+                engine.processLine("krok");
+            }
+        }
 
         assertCollected(state, "fazovy_stabilizator");
         assertEquals(GameState.INITIAL_FUEL + 2, state.getFuel());

@@ -8,6 +8,7 @@ import cz.vse.zachrana.model.Location;
 import cz.vse.zachrana.model.WorldDefinition;
 import cz.vse.zachrana.puzzle.AmazonVirusPuzzle;
 import cz.vse.zachrana.puzzle.AtlantisDivePuzzle;
+import cz.vse.zachrana.puzzle.BrrakisDesertPuzzle;
 import cz.vse.zachrana.puzzle.PlanetPuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
 
@@ -136,6 +137,17 @@ public class FlyCommand implements Command {
                     return "Jsi pod vodou u vstupu do vraku — k lodi se musíš nejdřív vrátit na hladinu ('vyplav').";
                 }
                 return "Jsi hluboko v zatopeném vraku a k lodi se odsud nedostaneš — musíš proplavat dál ('vlevo' nebo 'vpravo').";
+            }
+        }
+
+        if (BrrakisDesertPuzzle.PLANET_ID.equals(currentId)) {
+            Optional<BrrakisDesertPuzzle> desertOpt = puzzles.find(BrrakisDesertPuzzle.PLANET_ID)
+                    .filter(BrrakisDesertPuzzle.class::isInstance)
+                    .map(BrrakisDesertPuzzle.class::cast);
+            if (desertOpt.isPresent() && desertOpt.get().isCrossing()) {
+                return desertOpt.get().isShaking()
+                        ? "Jsi uprostřed otevřených dun a ZEMĚ SE KLEPE — okamžitě napiš 'stuj'!"
+                        : "Jsi uprostřed otevřených dun a k lodi se odsud nedostaneš — pokračuj písečnou chůzí ('krok' / 'stuj').";
             }
         }
 

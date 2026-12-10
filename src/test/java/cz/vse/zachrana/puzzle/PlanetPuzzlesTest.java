@@ -190,14 +190,92 @@ class PlanetPuzzlesTest {
     }
 
     @Test
-    void brrakisWithSandwalkReachesWreck() {
-        BrrakisDesertPuzzle puzzle = new BrrakisDesertPuzzle();
+    void brrakisWithSandwalkReachesWreckInRhythmAndSurvivesTremor() {
+        long[] now = {10_000L};
+        Random alwaysTremor = new Random() {
+            @Override
+            public int nextInt(int bound) {
+                return 0; // < 45 -> spustí otřes, kdykoliv je povolený
+            }
+        };
+        BrrakisDesertPuzzle puzzle = new BrrakisDesertPuzzle(List.of(), alwaysTremor, () -> now[0]);
         GameState state = at("brrakis");
         puzzle.handleAction("mluv", "Spargar", state);
         assertTrue(state.isHasSandwalk());
-        puzzle.handleAction("prejdi", "písek", state);
+
+        String start = puzzle.handleAction("prejdi", "písek", state);
+        assertTrue(puzzle.isCrossing());
+        assertTrue(start.contains("PRAVIDLA PÍSEČNÉ CHŮZE"));
+        assertFalse(puzzle.isSolved(state));
+
+        // 1. krok zahájí odpočet bez penalizace
+        puzzle.handleAction("krok", "", state);
+        assertEquals(1, puzzle.getStep());
+
+        boolean sawTremor = false;
+        while (!puzzle.isSolved(state)) {
+            if (puzzle.isShaking()) {
+                sawTremor = true;
+                now[0] += 1_200L; // v limitu 2,5 s
+                String stopped = puzzle.handleAction("stuj", "", state);
+                assertTrue(stopped.contains("Znehybněl jsi včas"));
+                assertFalse(puzzle.isShaking());
+            } else {
+                now[0] += 1_800L; // v rytmu 1,0 - 3,5 s
+                puzzle.handleAction("krok", "", state);
+            }
+        }
+
+        assertTrue(sawTremor);
         assertTrue(puzzle.isSolved(state));
+        assertFalse(puzzle.isCrossing());
+        assertEquals(0, puzzle.getWormThreat());
         assertEquals(GameStatus.RUNNING, state.getStatus());
+    }
+
+    @Test
+    void brrakisThreeRhythmOrTremorMistakesKillPlayer() {
+        long[] now = {10_000L};
+        Random alwaysTremor = new Random() {
+            @Override
+            public int nextInt(int bound) {
+                return 0;
+            }
+        };
+        BrrakisDesertPuzzle puzzle = new BrrakisDesertPuzzle(List.of(), alwaysTremor, () -> now[0]);
+        GameState state = at("brrakis");
+        state.setHasSandwalk(true);
+
+        puzzle.handleAction("jdi", "vrak", state);
+        puzzle.handleAction("krok", "", state); // krok 1
+
+        // 1. chyba: příliš rychlý krok (< 1,0 s)
+        now[0] += 400L;
+        String tooFast = puzzle.handleAction("krok", "", state);
+        assertTrue(tooFast.contains("Příliš rychle"));
+        assertEquals(1, puzzle.getWormThreat());
+        assertEquals(GameStatus.RUNNING, state.getStatus());
+
+        // 2. chyba: příliš pomalý krok (> 3,5 s)
+        now[0] += 4_200L;
+        String tooSlow = puzzle.handleAction("krok", "", state);
+        assertTrue(tooSlow.contains("Příliš pomalu"));
+        assertEquals(2, puzzle.getWormThreat());
+        assertEquals(GameStatus.RUNNING, state.getStatus());
+
+        // Dobrý 2. krok spustí otřes
+        now[0] += 1_800L;
+        String tremor = puzzle.handleAction("krok", "", state);
+        assertTrue(puzzle.isShaking());
+        assertTrue(tremor.contains("ZEMĚ SE KLEPE"));
+
+        // 3. chyba: pozdě napsané 'stuj' (> 2,5 s) -> smrt
+        now[0] += 3_000L;
+        String fatal = puzzle.handleAction("stuj", "", state);
+        assertTrue(fatal.contains("Třetí chyba"));
+        assertEquals(GameStatus.DEFEAT_DEAD, state.getStatus());
+        assertFalse(puzzle.isSolved(state));
+        assertFalse(puzzle.isCrossing());
     }
 
     @Test
@@ -212,7 +290,8 @@ class PlanetPuzzlesTest {
                 return 0;
             }
         };
-        BrrakisDesertPuzzle puzzle = new BrrakisDesertPuzzle(riddles, fixedZero);
+        long[] now = {1_000L};
+        BrrakisDesertPuzzle puzzle = new BrrakisDesertPuzzle(riddles, fixedZero, () -> now[0]);
         GameState state = at("brrakis");
 
         // Před rozhovorem se Spargarem volný vstup hádanka nezachycuje
@@ -237,12 +316,22 @@ class PlanetPuzzlesTest {
         Optional<String> correct = puzzle.handleFreeInput("  POUSTNI CERV! ", state);
         assertTrue(correct.isPresent());
         assertTrue(state.isHasSandwalk());
-        assertTrue(correct.get().contains("písečnou chůzi"));
+        assertTrue(correct.get().contains("písečné chůze"));
 
-        // Po vyřešení už volný vstup nezachycuje
+        // Po vyřešení hádanky (před vstupem do písku) už volný vstup nezachycuje
         assertTrue(puzzle.handleFreeInput("neco", state).isEmpty());
 
         puzzle.handleAction("jdi", "vrak", state);
+        puzzle.handleAction("krok", "", state);
+        while (!puzzle.isSolved(state)) {
+            if (puzzle.isShaking()) {
+                now[0] += 1_000L;
+                puzzle.handleAction("stuj", "", state);
+            } else {
+                now[0] += 2_000L;
+                puzzle.handleAction("krok", "", state);
+            }
+        }
         assertTrue(puzzle.isSolved(state));
     }
 

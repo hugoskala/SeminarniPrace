@@ -92,7 +92,8 @@ public class HelpCommand implements Command {
                 + String.format("  %-15s - %s\n", "pouzij <ampule>", "Spustí vybranou ampuli z lékárničky na planetě Amazon.")
                 + String.format("  %-15s - %s\n", "zadej <kod>", "Zadá 4místný kód nouzového resetu dveří krytu na planetě Pyros.")
                 + String.format("  %-15s - %s\n", "stiskni <deska>", "Stiskne kamennou desku v chrámu na planetě Cryonis (alias: mackni).")
-                + String.format("  %-15s - %s", "jdi <cil>", "Překoná pouštní duny k vraku tankeru na planetě Brrakis.");
+                + String.format("  %-15s - %s\n", "jdi <cil>", "Vyrazí přes pouštní duny k vraku tankeru na planetě Brrakis.")
+                + String.format("  %-15s - %s", "krok / stuj", "Písečná chůze do rytmu (1,0 - 3,5 s) a zastavení při otřesu na Brrakisu.");
     }
 
     private String buildHint(GameState state) {
@@ -115,16 +116,17 @@ public class HelpCommand implements Command {
 
     private boolean isCommandAvailable(Command cmd, GameState state) {
         String locationId = state.getCurrentLocationId();
-        Optional<AtlantisDivePuzzle> activeDive = getActiveAtlantisDive(locationId);
-        boolean diving = activeDive.isPresent();
+        boolean diving = getActiveAtlantisDive(locationId).isPresent();
+        boolean crossing = getActiveBrrakisCrossing(locationId).isPresent();
+        boolean inHazard = diving || crossing;
 
         return switch (cmd.getName()) {
-            case "let" -> !diving
+            case "let" -> !inHazard
                     && !(AmazonVirusPuzzle.PLANET_ID.equals(locationId)
                     && state.hasFlag(AmazonVirusPuzzle.FLAG_CAPTURED)
                     && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED));
-            case "prozkoumat" -> !diving && !isPuzzleSolved(locationId, state);
-            case "mluv" -> !world.getNpcsAt(locationId).isEmpty();
+            case "prozkoumat" -> !inHazard && !isPuzzleSolved(locationId, state);
+            case "mluv" -> !crossing && !world.getNpcsAt(locationId).isEmpty();
             case "oprav" -> GameState.START_LOCATION_ID.equals(locationId) && !state.isDriveRepaired();
             case "odlet" -> GameState.START_LOCATION_ID.equals(locationId) && state.isDriveRepaired();
             default -> true;
@@ -139,6 +141,16 @@ public class HelpCommand implements Command {
                 .filter(AtlantisDivePuzzle.class::isInstance)
                 .map(AtlantisDivePuzzle.class::cast)
                 .filter(AtlantisDivePuzzle::isDiving);
+    }
+
+    private Optional<BrrakisDesertPuzzle> getActiveBrrakisCrossing(String locationId) {
+        if (!BrrakisDesertPuzzle.PLANET_ID.equals(locationId)) {
+            return Optional.empty();
+        }
+        return puzzles.find(BrrakisDesertPuzzle.PLANET_ID)
+                .filter(BrrakisDesertPuzzle.class::isInstance)
+                .map(BrrakisDesertPuzzle.class::cast)
+                .filter(BrrakisDesertPuzzle::isCrossing);
     }
 
     private String buildPlanetActions(String locationId, GameState state) {
@@ -163,8 +175,13 @@ public class HelpCommand implements Command {
                     String.format("  %-15s - %s", "zadej <kod>", "Zadá 4místný kód do klávesnice dveří krytu (max. 3 pokusy).");
             case CryonisTemplePuzzle.PLANET_ID ->
                     String.format("  %-15s - %s", "stiskni <deska>", "Zatlačí nebeskou desku v chrámu (alias: mackni).");
-            case BrrakisDesertPuzzle.PLANET_ID ->
-                    String.format("  %-15s - %s", "jdi vrak", "Vyrazí přes pouštní duny k vraku tankeru.");
+            case BrrakisDesertPuzzle.PLANET_ID -> {
+                if (getActiveBrrakisCrossing(locationId).isPresent()) {
+                    yield String.format("  %-15s - %s\n", "krok", "Udělá krok písečné chůze v rytmu (1,0 - 3,5 s).")
+                            + String.format("  %-15s - %s", "stuj", "Okamžitě znehybní při otřesu písku (do 2,5 s).");
+                }
+                yield String.format("  %-15s - %s", "jdi vrak", "Vyrazí přes pouštní duny k vraku tankeru.");
+            }
             default -> "";
         };
     }
