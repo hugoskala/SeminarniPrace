@@ -126,7 +126,7 @@ public class PyrosShelterPuzzle extends AbstractPlanetPuzzle {
             return "Klávesnice zapípala zeleně! Těžké západky povolily a pancéřové dveře krytu se se zasyčením otevřely.\n"
                     + "Inženýrka Jarmila si zhluboka oddechla: \"Díky, zachránil jsi mi krk! Zásoby uvnitř jsou tvoje - "
                     + "já se odsud přes vnitřní servisní tunel dostanu ke svému záchrannému modulu.\"\n"
-                    + "Jádro, Palivo (Pyros) a Opravná sada byly automaticky přidány do inventáře.";
+                    + "Jádro, Palivo a Opravná sada byly automaticky přidány do inventáře.";
         }
         failedAttempts++;
         int remaining = getRemainingAttempts();

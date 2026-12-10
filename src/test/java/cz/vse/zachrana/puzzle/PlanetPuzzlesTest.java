@@ -120,8 +120,10 @@ class PlanetPuzzlesTest {
         assertTrue(state.hasFlag("pyros_talked_jarmila"));
         assertTrue(state.hasFlag("pyros_sensor_checked"));
         assertTrue(state.hasFlag("pyros_door_checked"));
-        puzzle.handleAction("zadej", "7652", state);
+        String response = puzzle.handleAction("zadej", "7652", state);
         assertTrue(puzzle.isSolved(state));
+        assertTrue(response.contains("Jádro, Palivo a Opravná sada"));
+        assertFalse(response.contains("Palivo (Pyros)"));
         assertEquals(GameStatus.RUNNING, state.getStatus());
     }
 

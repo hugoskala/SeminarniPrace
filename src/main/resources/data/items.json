@@ -41,7 +41,7 @@
   },
   {
     "id": "palivo_pyros",
-    "name": "Palivo (Pyros)",
+    "name": "Palivo",
     "description": "Kanystr rafinovaného paliva ze skladu na Pyrosu. Doplní 1 jednotku paliva do nádrže.",
     "type": "FUEL",
     "fuelAmount": 1,
