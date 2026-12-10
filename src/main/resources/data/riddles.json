@@ -1,0 +1,37 @@
+[
+  {
+    "id": "ticho",
+    "question": "Kdo mě jen vysloví, ten mě hned zničí. Na otevřeném písku Brrakisu ti ale zachráním život – jakmile mě porušíš, probudíš to, co číhá pod dunami. Co jsem?",
+    "answers": ["ticho"]
+  },
+  {
+    "id": "cerv",
+    "question": "Nemám oči, přesto vím o každém tvém pohybu. Nemám uši, přesto slyším tlukot tvého srdce. Plavu v moři bez jediné kapky vody a trestám každého, kdo kráčí v pravidelném tempu. Kdo jsem?",
+    "answers": ["červ", "pouštní červ"]
+  },
+  {
+    "id": "rytmus",
+    "question": "Rodím se pokaždé, když se tvá noha dotkne země. Pokud jsem pravidelný jako tikot hodin, přivolám tvou smrt. Pokud mě ale dokážeš rozbít a zamaskovat, daruji ti život. Co jsem?",
+    "answers": ["rytmus", "krok", "vibrace"]
+  },
+  {
+    "id": "stin",
+    "question": "Provázím tě po rozpálených dunách od svítání do soumraku. V pravé poledne se schovám přímo pod tvé nohy, v noci zmizím docela a žádný žár mě nespálí. Co jsem?",
+    "answers": ["stín"]
+  },
+  {
+    "id": "vitr",
+    "question": "Nikdy nejdu dvakrát stejnou cestou. Hladím duny, zametám stopy a obři z hlubin si mě nikdy nevšimnou. Uč se ode mě, chceš-li přejít na druhou stranu. Kdo jsem?",
+    "answers": ["vítr"]
+  },
+  {
+    "id": "palivo",
+    "question": "Spím v kovových žilách padlého obra. Jsem tekutý oheň a krev hvězdných lodí. Beze mě se tvůj stroj nikdy neodlepí od tohoto žhnoucího pekla. Co jsem?",
+    "answers": ["palivo"]
+  },
+  {
+    "id": "ohen",
+    "question": "Když mě nakrmíš, rostu a sílím, ale jakmile mi dáš napít, okamžitě zemřu. V mrazivé pouštní noci tě zahřeju, přesto se mě nesmíš dotknout. Co jsem?",
+    "answers": ["oheň"]
+  }
+]
