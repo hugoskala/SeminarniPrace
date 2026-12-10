@@ -3,7 +3,7 @@ package cz.vse.zachrana.engine;
 import java.text.Normalizer;
 import java.util.Locale;
 
-/** Pomocná třída pro sjednocení textových vstupů od hráče. */
+/** Pomocná třída pro sjednocení textových vstupů od hráče... */
 public final class TextNormalizer {
 
     private static final String[] PREPOSITIONS = {
