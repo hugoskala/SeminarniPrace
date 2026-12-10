@@ -142,6 +142,18 @@ public class FlyCommand implements Command {
             return "Stráže Amazonek ti blokují cestu k lodi - a bez léku bys navíc sám nepřežil. Nejdřív vyléč sebe i osadu pomocí lékárničky.";
         }
 
+        if (AtlantisDivePuzzle.PLANET_ID.equals(currentId)) {
+            Optional<AtlantisDivePuzzle> diveOpt = puzzles.find(AtlantisDivePuzzle.PLANET_ID)
+                    .filter(AtlantisDivePuzzle.class::isInstance)
+                    .map(AtlantisDivePuzzle.class::cast);
+            if (diveOpt.isPresent() && diveOpt.get().isDiving()) {
+                if (diveOpt.get().canSurface()) {
+                    return "Jsi pod vodou u vstupu do vraku — k lodi se musíš nejdřív vrátit na hladinu ('vyplav').";
+                }
+                return "Jsi hluboko v zatopeném vraku a k lodi se odsud nedostaneš — musíš proplavat dál ('vlevo' nebo 'vpravo').";
+            }
+        }
+
         List<Item> remainingEssential = world.getAvailableItemsAt(currentId, state).stream()
                 .filter(FlyCommand::isEssentialItem)
                 .toList();
@@ -154,11 +166,6 @@ public class FlyCommand implements Command {
                     + "(Jestli chceš přesto odletět, zadej 'let mustek' ještě jednou.)";
         }
         state.removeFlag(warnFlag);
-
-        if (AtlantisDivePuzzle.PLANET_ID.equals(currentId)) {
-            puzzles.find(AtlantisDivePuzzle.PLANET_ID)
-                    .ifPresent(PlanetPuzzle::resetRuntimeState);
-        }
 
         state.setCurrentLocationId(GameState.START_LOCATION_ID);
         state.setOxygen(GameState.MAX_OXYGEN);

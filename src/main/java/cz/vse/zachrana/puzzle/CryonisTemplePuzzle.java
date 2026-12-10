@@ -71,8 +71,8 @@ public class CryonisTemplePuzzle extends AbstractPlanetPuzzle {
             case "mluv":
                 if (matches(target, "nix", "golem")) {
                     if (isSolved(state)) {
-                        return "Kamenný golem Nix: Nebeský řád byl naplněn. Vstoupit do komnaty a vzít si Tepelný regulátor "
-                                + "je ti dovoleno.";
+                        return "Kamenný golem Nix: Nebeský řád byl naplněn. Tepelný regulátor ze svatyně ti právem náleží "
+                                + "— ať tě bezpečně dovede domů.";
                     }
                     state.addFlag(FLAG_HINT_GIVEN);
                     return "Kamenný golem Nix pomalu pozvedl hlavu a zaduněl:\n\"" + RIDDLE + "\"\n"

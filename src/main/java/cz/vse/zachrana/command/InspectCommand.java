@@ -53,6 +53,21 @@ public class InspectCommand implements Command {
         Location location = locationOpt.get();
         String target = CommandParser.joinArgs(args);
 
+        Optional<AtlantisDivePuzzle> activeDive = getActiveAtlantisDive(locationId);
+        if (activeDive.isPresent()) {
+            String surfaceNote = activeDive.get().canSurface()
+                    ? " (tady na začátku se ještě můžeš vrátit příkazem 'vyplav')"
+                    : "";
+            if (target.isEmpty()) {
+                return "Jsi pod vodou v zatopeném trupu lodi Kormorán (kyslík: "
+                        + state.getOxygen() + "/" + GameState.MAX_OXYGEN + ").\n"
+                        + "Kolem tebe je jen temná voda a rozvětvená zatopená chodba — zvol směr 'vlevo' nebo 'vpravo'"
+                        + surfaceNote + ".";
+            }
+            return "Pod vodou v zatopeném vraku teď nemůžeš nic zkoumat — zvol odbočku 'vlevo' nebo 'vpravo'"
+                    + surfaceNote + ".";
+        }
+
         if (target.isEmpty()) {
             return formatLocationOverview(world, location, state);
         }
@@ -65,6 +80,18 @@ public class InspectCommand implements Command {
         if (isPlanetSolved(locationId, state)) {
             return "Na planetě " + location.getName() + " už jsi všechno potřebné vyřešil — "
                     + "nic dalšího tu zkoumat nemusíš. Můžeš se vrátit na loď ('let mustek').";
+        }
+
+        if (GameState.START_LOCATION_ID.equals(locationId) && state.isDriveRepaired()) {
+            String normTarget = TextNormalizer.stripPreposition(target);
+            if (normTarget.contains("pohon")) {
+                return "Všechny čtyři moduly superpohonu jsou namontované a diagnostika hlásí zelenou. "
+                        + "Loď je připravena opustit soustavu příkazem 'odlet'.";
+            }
+            if (normTarget.contains("paliv")) {
+                return "V nádrži máš " + state.getFuel() + " jednotek paliva. "
+                        + "Na závěrečný skok ze soustavy stačí 1 jednotka paliva ('odlet').";
+            }
         }
 
         String puzzleResult = tryPuzzleInspect(locationId, target, state);
@@ -131,11 +158,27 @@ public class InspectCommand implements Command {
         return null;
     }
 
+    private Optional<AtlantisDivePuzzle> getActiveAtlantisDive(String locationId) {
+        if (!AtlantisDivePuzzle.PLANET_ID.equals(locationId)) {
+            return Optional.empty();
+        }
+        return puzzles.find(AtlantisDivePuzzle.PLANET_ID)
+                .filter(AtlantisDivePuzzle.class::isInstance)
+                .map(AtlantisDivePuzzle.class::cast)
+                .filter(AtlantisDivePuzzle::isDiving);
+    }
+
     // Vytvoří přehledný popis aktuální scény s postavami, objekty, předměty a doporučeným dalším krokem
     public static String formatLocationOverview(WorldDefinition world, Location location, GameState state) {
         String solvedOverview = buildSolvedPlanetOverview(location, state);
         if (solvedOverview != null) {
             return solvedOverview;
+        }
+        if (GameState.START_LOCATION_ID.equals(location.getId()) && state.isDriveRepaired()) {
+            return "--- " + location.getName() + " ---\n"
+                    + "Stojíš na můstku své opravené průzkumné lodě. Superpohon tiše hučí v pohotovostním režimu, "
+                    + "diagnostika svítí zeleně a loď je připravena ke skoku ze soustavy ('odlet').\n"
+                    + "Lze prozkoumat: " + String.join(", ", location.getInspectables().keySet());
         }
 
         StringBuilder sb = new StringBuilder();

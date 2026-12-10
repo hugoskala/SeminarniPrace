@@ -59,4 +59,51 @@ class InspectCommandTest {
         String cloak = inspect.execute(new String[]{"plast"}, state);
         assertTrue(cloak.contains("Termoizolační plášť"));
     }
+
+    @Test
+    void underwaterAtlantisBlocksInspectAndFlyBackToBridge() throws IOException {
+        WorldDefinition world = new WorldLoader().load();
+        PuzzleRegistry puzzles = PuzzleRegistry.createDefault();
+        InspectCommand inspect = new InspectCommand(world, puzzles);
+        FlyCommand fly = new FlyCommand(world, puzzles);
+
+        GameState state = new GameState();
+        state.setCurrentLocationId(AtlantisDivePuzzle.PLANET_ID);
+        puzzles.find(AtlantisDivePuzzle.PLANET_ID).orElseThrow().handleAction("ponor", "", state);
+
+        String underwaterOverview = inspect.execute(new String[0], state);
+        assertTrue(underwaterOverview.contains("pod vodou"));
+        assertFalse(underwaterOverview.contains("olověnou oblohou"));
+
+        String underwaterBow = inspect.execute(new String[]{"prid"}, state);
+        assertTrue(underwaterBow.contains("nemůžeš nic zkoumat"));
+        assertFalse(state.hasFlag(AtlantisDivePuzzle.FLAG_SCHEMA_READ));
+
+        String flyAtStart = fly.execute(new String[]{"mustek"}, state);
+        assertTrue(flyAtStart.contains("vyplav"));
+        assertEquals(AtlantisDivePuzzle.PLANET_ID, state.getCurrentLocationId());
+
+        puzzles.find(AtlantisDivePuzzle.PLANET_ID).orElseThrow().handleAction("vlevo", "", state);
+        String flyDeep = fly.execute(new String[]{"mustek"}, state);
+        assertTrue(flyDeep.contains("hluboko"));
+        assertEquals(AtlantisDivePuzzle.PLANET_ID, state.getCurrentLocationId());
+    }
+
+    @Test
+    void repairedBridgeShowsRepairedOverviewAndDriveDescription() throws IOException {
+        WorldDefinition world = new WorldLoader().load();
+        InspectCommand inspect = new InspectCommand(world, PuzzleRegistry.createDefault());
+
+        GameState state = new GameState();
+        state.setDriveRepaired(true);
+
+        String overview = inspect.execute(new String[0], state);
+        assertTrue(overview.contains("opravené"));
+        assertTrue(overview.contains("odlet"));
+        assertFalse(overview.contains("rozbitého"));
+
+        String drive = inspect.execute(new String[]{"pohon"}, state);
+        assertTrue(drive.contains("odlet"));
+        assertFalse(drive.contains("spálil"));
+    }
 }

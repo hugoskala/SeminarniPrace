@@ -2,6 +2,7 @@ package cz.vse.zachrana.command;
 
 import cz.vse.zachrana.engine.TextNormalizer;
 import cz.vse.zachrana.model.GameState;
+import cz.vse.zachrana.model.ItemType;
 import cz.vse.zachrana.model.Location;
 import cz.vse.zachrana.model.WorldDefinition;
 import cz.vse.zachrana.puzzle.AmazonVirusPuzzle;
@@ -112,23 +113,39 @@ public class HelpCommand implements Command {
 
     private boolean isCommandAvailable(Command cmd, GameState state) {
         String locationId = state.getCurrentLocationId();
+        Optional<AtlantisDivePuzzle> activeDive = getActiveAtlantisDive(locationId);
+        boolean diving = activeDive.isPresent();
+
         return switch (cmd.getName()) {
-            case "let" -> !(AmazonVirusPuzzle.PLANET_ID.equals(locationId)
+            case "let" -> !diving
+                    && !(AmazonVirusPuzzle.PLANET_ID.equals(locationId)
                     && state.hasFlag(AmazonVirusPuzzle.FLAG_CAPTURED)
                     && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED));
-            case "prozkoumat" -> !isPuzzleSolved(locationId, state);
+            case "prozkoumat" -> !diving && !isPuzzleSolved(locationId, state);
             case "jdi" -> (AtlantisDivePuzzle.PLANET_ID.equals(locationId)
                     || BrrakisDesertPuzzle.PLANET_ID.equals(locationId))
                     && !isPuzzleSolved(locationId, state);
-            case "ponor", "vyplav" -> AtlantisDivePuzzle.PLANET_ID.equals(locationId)
-                    && !isPuzzleSolved(locationId, state);
-            case "pouzij" -> !state.getInventory().isEmpty()
+            case "ponor" -> AtlantisDivePuzzle.PLANET_ID.equals(locationId)
+                    && !isPuzzleSolved(locationId, state)
+                    && !diving;
+            case "vyplav" -> diving && activeDive.get().canSurface();
+            case "pouzij" -> !state.getInventory().getByType(ItemType.FUEL).isEmpty()
                     || (AmazonVirusPuzzle.PLANET_ID.equals(locationId) && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED));
             case "mluv" -> world.getNpcsAt(locationId).stream().anyMatch(npc -> !npc.isHostile());
             case "oprav" -> GameState.START_LOCATION_ID.equals(locationId) && !state.isDriveRepaired();
             case "odlet" -> GameState.START_LOCATION_ID.equals(locationId) && state.isDriveRepaired();
             default -> true;
         };
+    }
+
+    private Optional<AtlantisDivePuzzle> getActiveAtlantisDive(String locationId) {
+        if (!AtlantisDivePuzzle.PLANET_ID.equals(locationId)) {
+            return Optional.empty();
+        }
+        return puzzles.find(AtlantisDivePuzzle.PLANET_ID)
+                .filter(AtlantisDivePuzzle.class::isInstance)
+                .map(AtlantisDivePuzzle.class::cast)
+                .filter(AtlantisDivePuzzle::isDiving);
     }
 
     private String buildPlanetActions(String locationId, GameState state) {

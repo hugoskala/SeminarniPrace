@@ -38,8 +38,8 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
             case "mluv":
                 if (matches(target, "spargar", "domorod", "poutnik")) {
                     if (isSolved(state)) {
-                        return "Domorodec Spargar: Písečnou chůzi už máš v krvi. Posluž si v troskách tankeru, "
-                                + "mrtvým už to palivo ani stabilizátor nepomůžou.";
+                        return "Domorodec Spargar: Písečnou chůzi už máš v krvi a náklad z tankeru je tvůj. "
+                                + "Mrtvým už to palivo ani stabilizátor nepomůžou — využij je líp než oni.";
                     }
                     state.setHasSandwalk(true);
                     return "Domorodec Spargar: Viděl jsem ten váš tanker padat z nebe. Přeživší se rozběhli přes duny ke skalám, "

@@ -37,6 +37,14 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
         return state.hasFlag(FLAG_SOLVED);
     }
 
+    public boolean isDiving() {
+        return diving;
+    }
+
+    public boolean canSurface() {
+        return diving && !committed && step == 0;
+    }
+
     @Override
     public void resetRuntimeState() {
         diving = false;

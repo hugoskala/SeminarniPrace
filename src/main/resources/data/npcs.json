@@ -5,7 +5,7 @@
     "description": "Poslední technička geotermální stanice uvězněná za pancéřovými dveřmi krytu na Pyrosu.",
     "locationId": "pyros",
     "greeting": "Konečně živý člověk! Při velké lávové bouři jsem se musela schovat do krytu, ale výpadek proudu spustil nouzový reset dveří a nové heslo neznám. První číslice je číslo našeho sektoru (7) a součet všech čtyř číslic dává přesně 20. Zbytek pravidel najdeš na čidle a displeji dveří - pozor, máš jen 3 pokusy, pak se spustí tepelná čistka chodby!",
-    "solvedDialogue": "Díky, zachránil jsi mi krk! Vezmi si z krytu Jádro, palivo i opravnou sadu. Já se přes vnitřní servisní tunel dostanu ke svému záchrannému modulu.",
+    "solvedDialogue": "Díky, zachránil jsi mi krk! Vybavení ze skladu už máš u sebe. Já se přes vnitřní servisní tunel dostanu ke svému záchrannému modulu.",
     "solvedFlag": "pyros_shelter_open",
     "hostile": false,
     "aliases": ["jarmila", "jarmilou", "inzenyrka", "inzenyrkou", "inzenyrka jarmila", "interkom"]
@@ -16,7 +16,7 @@
     "description": "Prastarý mechanický strážce chrámu na ledové planetě Cryonis.",
     "locationId": "cryonis",
     "greeting": "Cizinec z hvězd... Svatyně vydá svůj Tepelný regulátor jen tomu, kdo stiskne čtyři nebeské desky ve správném sledu. Poslouchej: Kometa přeletí až úplně nakonec, po hvězdě. Slunce vychází hned poté, co zhasne měsíc. Hvězda se rozzáří teprve tehdy, když slunce zapadne.",
-    "solvedDialogue": "Nebeský řád byl naplněn. Vstoupit do komnaty a vzít si Tepelný regulátor je ti dovoleno.",
+    "solvedDialogue": "Nebeský řád byl naplněn. Tepelný regulátor ze svatyně ti právem náleží — ať tě bezpečně dovede domů.",
     "solvedFlag": "cryonis_door_open",
     "hostile": false,
     "aliases": ["nix", "nixem", "golem", "golemem", "kamenny golem"]
@@ -27,7 +27,7 @@
     "description": "Zkušený pouštní poutník žijící na skalnatých útesech Brrakisu.",
     "locationId": "brrakis",
     "greeting": "Viděl jsem ten váš velký tanker padat z nebe. Posádka se pak rozběhla přes duny ke skalám... jenže pravidelný dusot bot přivolá pouštní červy během chvilky. Dívej se na moje nohy: naučím tě lámavý, nepravidelný krok písečné chůze.",
-    "solvedDialogue": "Písečnou chůzi už máš v krvi. Posluž si v troskách tankeru, mrtvým už to palivo nepomůže.",
+    "solvedDialogue": "Písečnou chůzi už máš v krvi a náklad z tankeru je tvůj. Mrtvým už to palivo ani stabilizátor nepomůžou — využij je líp než oni.",
     "solvedFlag": "brrakis_wreck_reached",
     "hostile": false,
     "aliases": ["spargar", "spargarem", "domorodec", "domorodcem", "poutnik"]
