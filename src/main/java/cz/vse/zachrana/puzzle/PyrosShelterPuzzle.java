@@ -43,7 +43,7 @@ public class PyrosShelterPuzzle extends AbstractPlanetPuzzle {
     @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {
-            return "Dveře krytu jsou otevřené a vybavení ze skladu už máš v inventáři - můžeš se vrátit na loď ('let mustek').";
+            return "Dveře krytu jsou otevřené, Jádro i opravnou sadu máš v inventáři a palivo už je doplněné v nádrži — můžeš se vrátit na loď ('let mustek').";
         }
         if (!state.hasFlag(FLAG_TALKED_JARMILA)) {
             return "Promluv s Jarmilou přes interkom ('mluv jarmila') - zná základní pravidlo nouzového resetu dveří.";
@@ -126,7 +126,7 @@ public class PyrosShelterPuzzle extends AbstractPlanetPuzzle {
             return "Klávesnice zapípala zeleně! Těžké západky povolily a pancéřové dveře krytu se se zasyčením otevřely.\n"
                     + "Inženýrka Jarmila si zhluboka oddechla: \"Díky, zachránil jsi mi krk! Zásoby uvnitř jsou tvoje - "
                     + "já se odsud přes vnitřní servisní tunel dostanu ke svému záchrannému modulu.\"\n"
-                    + "Jádro, Palivo a Opravná sada byly automaticky přidány do inventáře.";
+                    + "Jádro a Opravná sada byly přidány do inventáře a kanystr paliva rovnou doplnil nádrž lodi o 1 jednotku paliva.";
         }
         failedAttempts++;
         int remaining = getRemainingAttempts();

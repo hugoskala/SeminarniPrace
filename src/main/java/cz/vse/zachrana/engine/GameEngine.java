@@ -24,7 +24,6 @@ import cz.vse.zachrana.model.GameStatus;
 import cz.vse.zachrana.model.ItemType;
 import cz.vse.zachrana.model.Location;
 import cz.vse.zachrana.model.WorldDefinition;
-import cz.vse.zachrana.puzzle.BrrakisDesertPuzzle;
 import cz.vse.zachrana.puzzle.PlanetPuzzle;
 import cz.vse.zachrana.puzzle.PuzzleRegistry;
 
@@ -172,8 +171,7 @@ public class GameEngine {
         puzzles.getAll().values().stream()
                 .filter(puzzle -> puzzle.isSolved(state))
                 .forEach(puzzle -> world.getAvailableItemsAt(puzzle.getPlanetId(), state).forEach(item -> {
-                    if (BrrakisDesertPuzzle.PLANET_ID.equals(puzzle.getPlanetId())
-                            && item.getType() == ItemType.FUEL) {
+                    if (item.getType() == ItemType.FUEL) {
                         state.addFuel(Math.max(1, item.getFuelAmount()));
                         state.markItemCollected(item.getId());
                         state.markItemConsumed(item.getId());

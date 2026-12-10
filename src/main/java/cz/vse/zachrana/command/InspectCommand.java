@@ -228,7 +228,7 @@ public class InspectCommand implements Command {
                     ? "Nákaza ustoupila, Termoizolační plášť máš u sebe a stráže tě volně pouští zpět k lodi."
                     : null;
             case PyrosShelterPuzzle.PLANET_ID -> state.hasFlag(PyrosShelterPuzzle.FLAG_SHELTER_OPEN)
-                    ? "Pancéřové dveře krytu jsou dokořán, Jarmila je v bezpečí a zásoby ze stanice máš u sebe."
+                    ? "Pancéřové dveře krytu jsou dokořán, Jarmila je v bezpečí, vybavení máš u sebe a palivo je v nádrži."
                     : null;
             case CryonisTemplePuzzle.PLANET_ID -> state.hasFlag(CryonisTemplePuzzle.FLAG_DOOR_OPEN)
                     ? "Kamenné dveře vnitřní svatyně jsou otevřené a Tepelný regulátor máš u sebe."

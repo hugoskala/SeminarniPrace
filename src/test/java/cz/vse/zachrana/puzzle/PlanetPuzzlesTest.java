@@ -20,8 +20,9 @@ class PlanetPuzzlesTest {
     void atlantisCorrectRouteSolves() {
         AtlantisDivePuzzle puzzle = new AtlantisDivePuzzle();
         GameState state = at("atlantis");
-        puzzle.handleAction("prozkoumat", "pride", state);
+        String schema = puzzle.handleAction("prozkoumat", "pride", state);
         assertTrue(state.hasFlag("atlantis_schema_read"));
+        assertTrue(schema.contains("vpravo -> vlevo -> vlevo -> vpravo -> vlevo"));
         puzzle.handleAction("ponor", "", state);
         for (String dir : new String[]{"vlevo", "vpravo", "vpravo", "vlevo", "vpravo"}) {
             puzzle.handleAction(dir, "", state);
@@ -122,7 +123,8 @@ class PlanetPuzzlesTest {
         assertTrue(state.hasFlag("pyros_door_checked"));
         String response = puzzle.handleAction("zadej", "7652", state);
         assertTrue(puzzle.isSolved(state));
-        assertTrue(response.contains("Jádro, Palivo a Opravná sada"));
+        assertTrue(response.contains("Jádro a Opravná sada"));
+        assertTrue(response.contains("doplnil nádrž lodi o 1"));
         assertFalse(response.contains("Palivo (Pyros)"));
         assertEquals(GameStatus.RUNNING, state.getStatus());
     }

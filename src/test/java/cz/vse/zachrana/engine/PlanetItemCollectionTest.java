@@ -16,14 +16,19 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class PlanetItemCollectionTest {
 
     @Test
-    void solvingPyrosPuzzleAutomaticallyAddsUnlockedItems() throws IOException {
+    void solvingPyrosPuzzleAutomaticallyAddsUnlockedItemsAndRefuels() throws IOException {
         GameState state = new GameState();
         state.setCurrentLocationId("pyros");
         GameEngine engine = engineFor(state);
 
-        engine.processLine("zadej 7652");
+        String out = engine.processLine("zadej 7652");
 
-        assertCollected(state, "jadro", "palivo_pyros", "opravna_sada");
+        assertTrue(out.contains("doplnil nádrž lodi o 1"));
+        assertCollected(state, "jadro", "opravna_sada");
+        assertEquals(GameState.INITIAL_FUEL + 1, state.getFuel());
+        assertTrue(state.isItemCollected("palivo_pyros"));
+        assertTrue(state.isItemConsumed("palivo_pyros"));
+        assertFalse(state.getInventory().hasItem("palivo_pyros"));
     }
 
     @Test

@@ -84,6 +84,6 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
         state.addFlag(FLAG_WRECK_REACHED);
         return "Nepravidelným klouzavým krokem písečné chůze jsi překonal otevřené duny. Otřesy pod pískem tě minuly "
                 + "a bezpečně jsi dorazil k rozlomenému tankeru!\n"
-                + "Fázový stabilizátor byl automaticky přidán do inventáře a dvě nádrže paliva doplnily nádrž o 2 jednotky.";
+                + "Fázový stabilizátor byl přidán do inventáře a dvě nádrže paliva rovnou doplnily nádrž lodi o 2 jednotky paliva.";
     }
 }

@@ -14,11 +14,11 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
     public static final String FLAG_SCHEMA_READ = "atlantis_schema_read";
     public static final String FLAG_SOLVED = "atlantis_solved";
 
-    // L = vlevo, P = vpravo
+    // Skutečná trasa pod vodou: L = vlevo, P = vpravo (vrak leží převrácený kýlem vzhůru, takže na schématu z přídě jsou směry zrcadlově obrácené)
     private static final String ROUTE = "LPPLP";
 
     private static final String[] SECTION_DESCRIPTIONS = {
-            "Proplaval jsi zatopenou přechodovou komorou k nákladovému prostoru",
+            "Proplaval jsi zatopenou přechodovou komorou, kde nad hlavou visí převrácené podlahové rošty",
             "Minul jsi zborcenou přepážku a pokračuješ podél potrubí chlazení",
             "Protáhl ses kolem kajut posádky až k servisní šachtě",
             "Proplul jsi šachtou přímo před poklop hlavní strojovny"
@@ -60,8 +60,9 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
         if (!state.hasFlag(FLAG_SCHEMA_READ)) {
             return "Než se ponoříš, prohlédni vyčnívající příď vraku - je na ní schéma chodeb.";
         }
-        return "Čitelná část schématu: " + describePartialRoute()
-                + ". Nečitelné odbočky musíš vyzkoušet pod vodou. Když zvolíš slepou chodbu, ztratíš 1 dílek kyslíku a vrátíš se na předchozí rozcestí, kde můžeš zkusit druhou odbočku. Při 0/" + GameState.MAX_OXYGEN + " kyslíku se utopíš (vyplavat jde jen na samém začátku ponoru).";
+        return "Původní schéma z přídě: " + describeBlueprintRoute()
+                + ". Pozor: vrak Kormoránu leží pod vodou převrácený kýlem vzhůru, takže vlevo a vpravo ze schématu jsou pod vodou zrcadlově obrácené! "
+                + "Při 0/" + GameState.MAX_OXYGEN + " kyslíku se utopíš (vyplavat jde jen na samém začátku ponoru).";
     }
 
     @Override
@@ -170,9 +171,9 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
     private String inspect(String target, GameState state) {
         if (matches(target, "prid", "lod", "vrak", "schema")) {
             state.addFlag(FLAG_SCHEMA_READ);
-            return "Na rezavém plášti přídě lodi Kormorán je vyryté nouzové schéma zatopených chodeb ke strojovně. "
-                    + "Část rytiny ale rozežrala koroze, takže čitelné zůstaly jen některé odbočky:\n"
-                    + describePartialRoute() + ".";
+            return "Na rezavém plášti převrácené přídě lodi Kormorán je vzhůru nohama vyryté původní nouzové schéma "
+                    + "chodeb ke strojovně:\n"
+                    + describeBlueprintRoute() + ".";
         }
         return "Nic zajímavého jsi nenašel.";
     }
@@ -204,21 +205,19 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
             return "Slepá zatopená chodba! Došel ti kyslík v nouzové bombě (0/" + GameState.MAX_OXYGEN
                     + ") a v zatopeném vraku ses utopil.";
         }
-        return "Slepá zatopená chodba! Ztratil jsi jeden dílek kyslíku a vrátil ses na poslední rozcestí, kde můžeš zvolit druhou odbočku. Kyslík: "
+        return "Slepá zatopená chodba! Nouzová cedule na přepážce nad tebou visí vzhůru nohama. "
+                + "Ztratil jsi jeden dílek kyslíku a vrátil ses na poslední rozcestí, kde můžeš zvolit druhou odbočku. Kyslík: "
                 + oxygen + "/" + GameState.MAX_OXYGEN + ".";
     }
 
-    private static String describePartialRoute() {
+    // Vrací původní schéma lodi (zrcadlově obrácené oproti převrácenému vraku pod vodou)
+    private static String describeBlueprintRoute() {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < ROUTE.length(); i++) {
             if (sb.length() > 0) {
                 sb.append(" -> ");
             }
-            if (i == 2 || i == 4) {
-                sb.append("[nečitelné]");
-            } else {
-                sb.append(ROUTE.charAt(i) == 'L' ? "vlevo" : "vpravo");
-            }
+            sb.append(ROUTE.charAt(i) == 'L' ? "vpravo" : "vlevo");
         }
         return sb.toString();
     }

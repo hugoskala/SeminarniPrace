@@ -17,14 +17,14 @@
   {
     "id": "atlantis",
     "name": "Atlantis",
-    "description": "Pod olověnou oblohou se do všech stran rozprostírá nekonečný, tichý oceán.\nZ temné hladiny trčí jen rozlomená příď zásobovací lodi Kormorán z minulé výpravy,\nzatímco zbytek trupu mizí šikmo pod vodou.\n\nSkener hlásí neporušený Kvantový kondenzátor hluboko v zatopené strojovně.\nChceš-li se k němu dostat, budeš se muset ponořit do vraku ('ponor').",
+    "description": "Pod olověnou oblohou se do všech stran rozprostírá nekonečný, tichý oceán.\nZ temné hladiny trčí jen převrácená, rozlomená příď zásobovací lodi Kormorán z minulé výpravy,\nzatímco zbytek trupu leží kýlem vzhůru šikmo pod vodou.\n\nSkener hlásí neporušený Kvantový kondenzátor hluboko v zatopené strojovně.\nChceš-li se k němu dostat, budeš se muset ponořit do vraku ('ponor').",
     "planet": true,
     "requiresProtection": false,
     "initialItemIds": ["kvantovy_kondenzator"],
     "npcIds": [],
     "inspectables": {
-      "prid": "Na rezavém plášti přídě někdo z posádky Kormoránu vyryl nouzové schéma zatopených chodeb ke strojovně. Část rytiny ale zničila koroze - přečteš jen: vlevo -> vpravo -> [nečitelné] -> vlevo -> [nečitelné].",
-      "vrak": "Rozlomený trup lodi Kormorán je zatopený a s malou zásobou kyslíku z hloubky nevyplaveš.\nNež se ponoříš, vyplatí se nejprve prohlédnout vyčnívající příď."
+      "prid": "Na rezavém plášti převrácené přídě Kormoránu je vzhůru nohama vyryté původní nouzové schéma chodeb ke strojovně: vpravo -> vlevo -> vlevo -> vpravo -> vlevo.",
+      "vrak": "Rozlomený trup lodi Kormorán leží pod vodou převrácený kýlem vzhůru a s malou zásobou kyslíku z hloubky nevyplaveš.\nNež se ponoříš, vyplatí se nejprve prohlédnout vyčnívající příď."
     },
     "aliases": ["atlantis", "vodni planeta"]
   },
