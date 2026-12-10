@@ -68,7 +68,7 @@ public class GameEngine {
 
     private void registerDefaultCommands() {
         registerCommand(new HelpCommand(commands, world, puzzles));
-        registerCommand(new StatusCommand(world));
+        registerCommand(new StatusCommand(world, puzzles));
         registerCommand(new InspectCommand(world, puzzles));
         registerCommand(new MapCommand(world));
         registerCommand(new FlyCommand(world, puzzles));

@@ -53,10 +53,7 @@ public class CryonisTemplePuzzle extends AbstractPlanetPuzzle {
     @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {
-            if (!state.isItemCollected("tepelny_regulator")) {
-                return "Dveře svatyně jsou otevřené - Tepelný regulátor se po nalezení automaticky přidá do inventáře.";
-            }
-            return "Tepelný regulátor už máš, můžeš se vrátit na loď ('let mustek').";
+            return "Na Cryonisu jsi dokončil vše potřebné — Tepelný regulátor už máš u sebe. Vrať se na Lodní můstek ('let mustek').";
         }
         if (!state.hasFlag(FLAG_HINT_GIVEN)) {
             return "Promluv s kamenným golemem Nixem ('mluv nix'), zná správné pořadí čtyř desek.";
@@ -72,7 +69,7 @@ public class CryonisTemplePuzzle extends AbstractPlanetPuzzle {
                 if (matches(target, "nix", "golem")) {
                     if (isSolved(state)) {
                         return "Kamenný golem Nix: Nebeský řád byl naplněn. Tepelný regulátor ze svatyně ti právem náleží "
-                                + "— ať tě bezpečně dovede domů.";
+                                + "— tady už tě nic nedrží, vrať se na svou loď ('let mustek').";
                     }
                     state.addFlag(FLAG_HINT_GIVEN);
                     return "Kamenný golem Nix pomalu pozvedl hlavu a zaduněl:\n\"" + RIDDLE + "\"\n"
@@ -89,7 +86,8 @@ public class CryonisTemplePuzzle extends AbstractPlanetPuzzle {
 
     private String press(String target, GameState state) {
         if (isSolved(state)) {
-            return "Kamenné dveře svatyně už jsou dokořán.";
+            return "Kamenné dveře svatyně už jsou dokořán a na Cryonisu máš vše hotové. "
+                    + "Můžeš se vrátit na Lodní můstek ('let mustek').";
         }
         String plate = ORDER.stream()
                 .filter(key -> target.contains(PLATE_STEMS.getOrDefault(key, key)))
@@ -106,7 +104,9 @@ public class CryonisTemplePuzzle extends AbstractPlanetPuzzle {
                 state.addFlag(FLAG_DOOR_OPEN);
                 return "Čtvrtá deska (" + label + ") zapadla do zdi. Ozvalo se hluboké zadunění, gravitační zámek povolil "
                         + "a kamenné dveře svatyně se otevřely!\n"
-                        + "Na podstavci uvnitř spočívá Tepelný regulátor, který se automaticky přidal do inventáře.";
+                        + "Na podstavci uvnitř spočívá Tepelný regulátor, který se automaticky přidal do inventáře.\n\n"
+                        + "Chrám ztichl a na Cryonisu už jsi dokončil vše potřebné. "
+                        + "Můžeš se vrátit na Lodní můstek příkazem 'let mustek'.";
             }
             return "Deska '" + label + "' s cvaknutím zapadla do stěny (" + progress + "/" + ORDER.size() + ").";
         }

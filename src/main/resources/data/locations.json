@@ -75,7 +75,7 @@
   {
     "id": "brrakis",
     "name": "Brrakis",
-    "description": "Žár na povrchu je tak ohromný, že je cítit i skrz skafandr. Ze skalnatého výběžku hledíš na nekonečné duny, v dálce z písku trčí vrak tankeru a pod nohama se ozývá hluboké dunění. Na skalách poblíž stojí domorodec, který ti možná poradí, jak duny překonat.",
+    "description": "Žár na povrchu je tak ohromný, že je cítit i skrz skafandr. Ze skalnatého výběžku hledíš na nekonečné duny, v dálce z písku trčí vrak tankeru a pod nohama se ozývá hluboké dunění. Na skalách poblíž tě zpod dlouhého kabátu ostražitě sleduje místní domorodec — jedině on ví, jak duny překonat.",
     "planet": true,
     "requiresProtection": true,
     "initialItemIds": ["fazovy_stabilizator", "palivo_brrakis_1", "palivo_brrakis_2"],

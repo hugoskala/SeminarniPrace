@@ -68,12 +68,19 @@ public class HelpCommand implements Command {
                 .map(cmd -> String.format("  %-12s - %s", cmd.getName(), cmd.getDescription()))
                 .collect(Collectors.joining("\n"));
 
+        boolean solvedHere = isPuzzleSolved(locationId, state);
         StringBuilder sb = new StringBuilder();
-        sb.append("Dostupné příkazy (").append(locationName).append("):\n").append(list);
+        sb.append("Dostupné příkazy (").append(locationName)
+                .append(solvedHere ? " — dokončeno" : "").append("):\n").append(list);
 
-        String planetActions = buildPlanetActions(locationId, state);
-        if (!planetActions.isEmpty()) {
-            sb.append("\n\nSpeciální akce na planetě:\n").append(planetActions);
+        if (solvedHere) {
+            sb.append("\n\nNa planetě ").append(locationName)
+                    .append(" už jsi dokončil vše potřebné — můžeš se vrátit na Lodní můstek příkazem 'let mustek'.");
+        } else {
+            String planetActions = buildPlanetActions(locationId, state);
+            if (!planetActions.isEmpty()) {
+                sb.append("\n\nSpeciální akce na planetě:\n").append(planetActions);
+            }
         }
 
         sb.append("\n\nPro tip k aktuální situaci napiš 'napoveda tip', pro všechny příkazy 'napoveda vse'.");

@@ -307,15 +307,21 @@ class PlanetPuzzlesTest {
         assertTrue(secondTalk.contains("Plavu v moři bez jediné kapky vody."));
         assertTrue(puzzle.getHint(state).contains("Napiš přímo svou odpověď"));
 
-        // Špatná odpověď nedá písečnou chůzi
+        // Špatná odpověď nedá písečnou chůzi, Spargar sáhne po zbrani a varuje hráče
         Optional<String> wrong = puzzle.handleFreeInput("voda", state);
         assertTrue(wrong.isPresent());
         assertFalse(state.isHasSandwalk());
+        assertEquals(GameStatus.RUNNING, state.getStatus());
+        assertTrue(state.hasFlag(BrrakisDesertPuzzle.FLAG_RIDDLE_WARNED));
+        assertTrue(wrong.get().contains("kabát"));
+        assertTrue(puzzle.getHint(state).contains("poslední pokus"));
 
-        // Správná alternativní odpověď bez diakritiky a s velkými písmeny projde
+        // Správná alternativní odpověď na druhý pokus bez diakritiky a s velkými písmeny projde
         Optional<String> correct = puzzle.handleFreeInput("  POUSTNI CERV! ", state);
         assertTrue(correct.isPresent());
         assertTrue(state.isHasSandwalk());
+        assertFalse(state.hasFlag(BrrakisDesertPuzzle.FLAG_RIDDLE_WARNED));
+        assertEquals(GameStatus.RUNNING, state.getStatus());
         assertTrue(correct.get().contains("písečné chůze"));
 
         // Po vyřešení hádanky (před vstupem do písku) už volný vstup nezachycuje
@@ -333,6 +339,35 @@ class PlanetPuzzlesTest {
             }
         }
         assertTrue(puzzle.isSolved(state));
+    }
+
+    @Test
+    void brrakisSpargarShootsPlayerAfterSecondWrongRiddleAnswer() {
+        List<Riddle> riddles = List.of(
+                new Riddle("cerv", "Plavu v moři bez jediné kapky vody. Kdo jsem?", List.of("červ", "pouštní červ"))
+        );
+        BrrakisDesertPuzzle puzzle = new BrrakisDesertPuzzle(riddles, new Random(0));
+        GameState state = at("brrakis");
+
+        puzzle.handleAction("mluv", "Spargar", state);
+
+        // 1. špatný pokus -> varování, ruka pod kabátem na zbrani, hra pokračuje
+        Optional<String> firstWrong = puzzle.handleFreeInput("voda", state);
+        assertTrue(firstWrong.isPresent());
+        assertEquals(GameStatus.RUNNING, state.getStatus());
+        assertFalse(state.isHasSandwalk());
+        assertTrue(state.hasFlag(BrrakisDesertPuzzle.FLAG_RIDDLE_WARNED));
+
+        // Opakovaný rozhovor po varování připomene poslední šanci
+        String warnedTalk = puzzle.handleAction("mluv", "Spargar", state);
+        assertTrue(warnedTalk.contains("Poslední šance"));
+
+        // 2. špatný pokus -> Spargar hráče zastřelí
+        Optional<String> secondWrong = puzzle.handleFreeInput("písek", state);
+        assertTrue(secondWrong.isPresent());
+        assertEquals(GameStatus.DEFEAT_DEAD, state.getStatus());
+        assertFalse(state.isHasSandwalk());
+        assertTrue(secondWrong.get().contains("zastřelil"));
     }
 
     // ---------- Obecné ----------
@@ -428,5 +463,64 @@ class PlanetPuzzlesTest {
         String out = puzzle.handleAction("ponor", "", state);
         assertEquals(GameState.MAX_OXYGEN, state.getOxygen());
         assertTrue(out.contains(GameState.MAX_OXYGEN + "/" + GameState.MAX_OXYGEN));
+    }
+
+    @Test
+    void solvingEveryPlanetAnnouncesCompletionAndReturnToBridge() {
+        // Atlantis
+        AtlantisDivePuzzle atlantis = new AtlantisDivePuzzle();
+        GameState atlantisState = at("atlantis");
+        atlantis.handleAction("ponor", "", atlantisState);
+        String atlantisOut = "";
+        for (String dir : new String[]{"vlevo", "vpravo", "vpravo", "vlevo", "vpravo"}) {
+            atlantisOut = atlantis.handleAction(dir, "", atlantisState);
+        }
+        assertTrue(atlantisOut.contains("let mustek"));
+        assertTrue(atlantis.getHint(atlantisState).contains("let mustek"));
+
+        // Amazon
+        AmazonVirusPuzzle amazon = new AmazonVirusPuzzle();
+        GameState amazonState = at("amazon");
+        amazon.handleAction("pristani", "", amazonState);
+        String amazonOut = amazon.handleAction("pouzij", "serum", amazonState);
+        assertTrue(amazonOut.contains("let mustek"));
+        assertTrue(amazon.getHint(amazonState).contains("let mustek"));
+
+        // Pyros
+        PyrosShelterPuzzle pyros = new PyrosShelterPuzzle();
+        GameState pyrosState = at("pyros");
+        String pyrosOut = pyros.handleAction("zadej", "7652", pyrosState);
+        assertTrue(pyrosOut.contains("let mustek"));
+        assertTrue(pyros.getHint(pyrosState).contains("let mustek"));
+
+        // Cryonis
+        CryonisTemplePuzzle cryonis = new CryonisTemplePuzzle();
+        GameState cryonisState = at("cryonis");
+        String cryonisOut = "";
+        for (String plate : new String[]{"mesic", "slunce", "hvezda", "kometa"}) {
+            cryonisOut = cryonis.handleAction("stiskni", plate, cryonisState);
+        }
+        assertTrue(cryonisOut.contains("let mustek"));
+        assertTrue(cryonis.getHint(cryonisState).contains("let mustek"));
+
+        // Brrakis
+        long[] now = {1_000L};
+        BrrakisDesertPuzzle brrakis = new BrrakisDesertPuzzle(List.of(), new Random(0), () -> now[0]);
+        GameState brrakisState = at("brrakis");
+        brrakisState.setHasSandwalk(true);
+        brrakis.handleAction("jdi", "vrak", brrakisState);
+        brrakis.handleAction("krok", "", brrakisState);
+        String brrakisOut = "";
+        while (!brrakis.isSolved(brrakisState)) {
+            if (brrakis.isShaking()) {
+                now[0] += 1_000L;
+                brrakisOut = brrakis.handleAction("stuj", "", brrakisState);
+            } else {
+                now[0] += 2_000L;
+                brrakisOut = brrakis.handleAction("krok", "", brrakisState);
+            }
+        }
+        assertTrue(brrakisOut.contains("let mustek"));
+        assertTrue(brrakis.getHint(brrakisState).contains("let mustek"));
     }
 }

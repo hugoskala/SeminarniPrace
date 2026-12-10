@@ -30,7 +30,8 @@ public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
     @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {
-            return "Nákaza je zažehnána a Termoizolační plášť máš u sebe. Můžeš se vrátit na loď ('let mustek').";
+            return "Na Amazonu jsi dokončil vše potřebné — nákaza je zažehnána a Termoizolační plášť máš u sebe. "
+                    + "Vrať se na Lodní můstek ('let mustek').";
         }
         if (!state.hasFlag(FLAG_INSPECTED_KIT)) {
             return "Prohlédni lidskou lékárničku ('prozkoumat lekarnicka'), kterou před tebe Amazonky položily.";
@@ -97,7 +98,8 @@ public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
     private String talk(String target, GameState state) {
         if (matches(target, "nacelnic", "velitel")) {
             if (isSolved(state)) {
-                return "Náčelnice: Zachránil jsi náš kmen i sebe, cizinče. Jsi volný a Termoizolační plášť ti patří právem.";
+                return "Náčelnice: Zachránil jsi náš kmen i sebe, cizinče. Termoizolační plášť ti patří právem "
+                        + "a brána k tvé lodi je otevřená — vydej se zpět na můstek ('let mustek').";
             }
             state.addFlag(FLAG_TALKED_CHIEF);
             return "Náčelnice: Před lety tu ztroskotali lidé z nebe a nechali nám tenhle stříbrný plášť do žáru i mrazu "
@@ -110,7 +112,7 @@ public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
         if (matches(target, "lecitel", "kmenov", "bylink")) {
             if (isSolved(state)) {
                 return "Kmenová léčitelka: Ta modrá mlha z vašeho přístroje zastavila zimnici během pár nádechů. "
-                        + "Děkuju za záchranu celé osady!";
+                        + "Děkuju za záchranu celé osady! Šťastnou cestu zpět na tvou loď ('let mustek').";
             }
             state.addFlag(FLAG_TALKED_HEALER);
             return "Kmenová léčitelka: Zkoušela jsem všechny naše odvary, ale nic nezabírá. Tahle nákaza je zákeřná - "
@@ -124,7 +126,8 @@ public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
 
     private String useAmpoule(String target, GameState state) {
         if (isSolved(state)) {
-            return "Bio-rozprašovač už jsi použil a nákaza v osadě i v tobě je zažehnána.";
+            return "Bio-rozprašovač už jsi použil, nákaza je zažehnána a na Amazonu máš vše hotové. "
+                    + "Můžeš se vrátit na Lodní můstek ('let mustek').";
         }
         String normalized = target.replace('_', ' ').replace('-', ' ').trim();
         if (matches(normalized, "serum", "v9", "v 9")) {
@@ -133,7 +136,9 @@ public class AmazonVirusPuzzle extends AbstractPlanetPuzzle {
                     + "Zhluboka ses nadechl - ledové sevření na hrudi během chvíle povolilo a třes v rukou ustal. "
                     + "Kolem tebe se bojovnice konečně zhluboka nadechují a nákaza ustupuje!\n"
                     + "Náčelnice před tebe předstoupí s úklonou, předává ti Termoizolační plášť (přidán do inventáře) "
-                    + "a stráže uvolňují cestu zpět k tvé lodi.";
+                    + "a stráže otevírají bránu palisády zpět k tvé lodi.\n\n"
+                    + "Na Amazonu jsi dokončil vše potřebné — osada je zachráněná a ochranný plášť máš u sebe. "
+                    + "Můžeš se vrátit na Lodní můstek příkazem 'let mustek'.";
         }
         if (matches(normalized, "kryogel", "gel")) {
             state.setStatus(GameStatus.DEFEAT_DEAD);

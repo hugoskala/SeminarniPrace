@@ -106,4 +106,34 @@ class InspectCommandTest {
         assertTrue(drive.contains("odlet"));
         assertFalse(drive.contains("spálil"));
     }
+
+    @Test
+    void statusAndHelpShowCompletedStateAndReturnCueOnSolvedPlanets() throws IOException {
+        WorldDefinition world = new WorldLoader().load();
+        PuzzleRegistry puzzles = PuzzleRegistry.createDefault(world);
+        StatusCommand status = new StatusCommand(world, puzzles);
+        HelpCommand help = new HelpCommand(Map.of("stav", status), world, puzzles);
+
+        Map<String, String> solvedFlags = Map.of(
+                AtlantisDivePuzzle.PLANET_ID, AtlantisDivePuzzle.FLAG_SOLVED,
+                AmazonVirusPuzzle.PLANET_ID, AmazonVirusPuzzle.FLAG_CURED,
+                PyrosShelterPuzzle.PLANET_ID, PyrosShelterPuzzle.FLAG_SHELTER_OPEN,
+                CryonisTemplePuzzle.PLANET_ID, CryonisTemplePuzzle.FLAG_DOOR_OPEN,
+                BrrakisDesertPuzzle.PLANET_ID, BrrakisDesertPuzzle.FLAG_WRECK_REACHED
+        );
+
+        for (Map.Entry<String, String> entry : solvedFlags.entrySet()) {
+            GameState state = new GameState();
+            state.setCurrentLocationId(entry.getKey());
+            state.addFlag(entry.getValue());
+
+            String statusOut = status.execute(new String[0], state);
+            assertTrue(statusOut.contains("dokončeno"), "Stav neoznačuje dokončení pro " + entry.getKey());
+            assertTrue(statusOut.contains("let mustek"), "Stav neuvádí návrat na můstek pro " + entry.getKey());
+
+            String helpOut = help.execute(new String[0], state);
+            assertTrue(helpOut.contains("dokončeno"), "Nápověda neoznačuje dokončení pro " + entry.getKey());
+            assertTrue(helpOut.contains("let mustek"), "Nápověda neuvádí návrat na můstek pro " + entry.getKey());
+        }
+    }
 }

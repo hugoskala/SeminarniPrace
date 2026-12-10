@@ -55,7 +55,7 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
     @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {
-            return "Kvantový kondenzátor už máš u sebe, na Atlantis tu nic dalšího nezbývá.";
+            return "Z vraku Kormoránu už máš Kvantový kondenzátor a na Atlantis nic dalšího není. Vrať se na Lodní můstek ('let mustek').";
         }
         if (!state.hasFlag(FLAG_SCHEMA_READ)) {
             return "Než se ponoříš, prohlédni vyčnívající příď vraku - je na ní schéma chodeb.";
@@ -69,9 +69,11 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
     protected String process(String action, String target, GameState state) {
         if (isSolved(state)) {
             if ("prozkoumat".equals(action) || "prohledni".equals(action)) {
-                return "Zatopenou strojovnu Kormoránu už jsi prohledal a Kvantový kondenzátor máš u sebe.";
+                return "Zatopenou strojovnu Kormoránu už jsi prohledal a Kvantový kondenzátor máš u sebe. "
+                        + "Na Atlantis už nic dalšího není — můžeš se vrátit na Lodní můstek ('let mustek').";
             }
-            return "Ponor do strojovny už máš úspěšně za sebou.";
+            return "Ponor do strojovny už máš úspěšně za sebou a na Atlantis jsi dokončil vše potřebné. "
+                    + "Vrať se na Lodní můstek příkazem 'let mustek'.";
         }
         switch (action) {
             case "prozkoumat":
@@ -144,7 +146,9 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
                 committed = false;
                 state.addFlag(FLAG_SOLVED);
                 return "Vplul jsi do zatopené strojovny Kormoránu! V nouzovém lůžku jsi našel neporušený Kvantový kondenzátor, "
-                        + "uvolnil ho a vyplaval s ním zpět na hladinu (přidán do inventáře).";
+                        + "uvolnil ho a vyplaval s ním zpět na hladinu (přidán do inventáře).\n\n"
+                        + "Skener mlčí — z vraku Kormoránu jsi získal jedinou použitelnou součástku a na Atlantis už nic dalšího není. "
+                        + "Můžeš se vrátit na Lodní můstek příkazem 'let mustek'.";
             }
             return desc + " (úsek " + step + "/" + ROUTE.length() + "). Před tebou se chodba znovu větví - pokračuj 'vlevo' nebo 'vpravo'.";
         }

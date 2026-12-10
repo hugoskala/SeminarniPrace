@@ -13,7 +13,8 @@ import java.util.Random;
 import java.util.function.LongSupplier;
 
 /**
- * Brrakis: Spargar položí náhodnou hádanku a po jejím vyřešení naučí hráče písečnou chůzi.
+ * Brrakis: Spargar si chce ověřit, zda hráč zná poušť — položí náhodnou hádanku se dvěma pokusy
+ * (při první chybě sáhne po zbrani, při druhé hráče zastřelí). Po jejím vyřešení naučí hráče písečnou chůzi.
  * Samotný přechod k vraku je časovaná sekvence kroků v rytmu (1,0 - 3,5 s) s náhlými otřesy,
  * při kterých musí hráč rychle napsat 'stuj' (do 2,5 s). Tři chyby přivolají smrtícího červa.
  * Akce: mluv (spargar), prozkoumat, prejdi/jdi (pisek/vrak), krok, stuj, nebo odpověď na hádanku.
@@ -22,6 +23,7 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
 
     public static final String PLANET_ID = "brrakis";
     public static final String FLAG_WRECK_REACHED = "brrakis_wreck_reached";
+    public static final String FLAG_RIDDLE_WARNED = "brrakis_riddle_warned";
     public static final String RIDDLE_FLAG_PREFIX = "brrakis_riddle:";
 
     public static final int TOTAL_STEPS = 6;
@@ -109,7 +111,8 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
     @Override
     public String getHint(GameState state) {
         if (isSolved(state)) {
-            return "Fázový stabilizátor z vraku máš v inventáři a palivo už je připsané do nádrže - můžeš se vrátit na loď ('let mustek').";
+            return "Na Brrakisu jsi dokončil vše potřebné — Fázový stabilizátor máš v inventáři a palivo je v nádrži. "
+                    + "Vrať se na Lodní můstek ('let mustek').";
         }
         if (crossing) {
             if (shaking) {
@@ -123,8 +126,11 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
         if (!state.isHasSandwalk()) {
             Optional<Riddle> activeRiddle = getActiveRiddle(state);
             if (activeRiddle.isPresent()) {
-                return "Spargar ti dal hádanku: „" + activeRiddle.get().getQuestion()
-                        + "“ Napiš přímo svou odpověď.";
+                String warning = state.hasFlag(FLAG_RIDDLE_WARNED)
+                        ? " Pozor, Spargar drží ruku pod kabátem na zbrani — máš poslední pokus!"
+                        : "";
+                return "Spargar si tě zkouší hádankou: „" + activeRiddle.get().getQuestion()
+                        + "“ Napiš přímo svou odpověď." + warning;
             }
             return "Pod pískem loví pouštní červi. Nejdřív si promluv se Spargarem na skalách ('mluv spargar').";
         }
@@ -165,13 +171,28 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
             return Optional.empty();
         }
         if (activeRiddle.get().matchesAnswer(input)) {
+            boolean wasWarned = state.hasFlag(FLAG_RIDDLE_WARNED);
+            state.removeFlag(FLAG_RIDDLE_WARNED);
             state.setHasSandwalk(true);
-            return Optional.of("Domorodec Spargar uznale pokýval hlavou: „Správně! Poušti rozumíš.“\n"
+            String reaction = wasWarned
+                    ? "Domorodec Spargar pomalu pustil zbraň pod kabátem a napětí v jeho tváři povolilo. "
+                    + "Uznale pokýval hlavou: „Správně! Přece jen poušti rozumíš — máš právo po ní kráčet.“\n"
+                    : "Domorodec Spargar uznale pokýval hlavou: „Správně! Poušti rozumíš — máš právo po ní kráčet.“\n";
+            return Optional.of(reaction
                     + "Spargar ti na kraji písku ukazuje lámavý, klouzavý krok písečné chůze:\n"
                     + "„Drž klidné tempo — ani moc rychle, ani moc pomalu. A jakmile se pod tebou zachvěje země, okamžitě znehybni!“\n"
                     + "Teď už můžeš vyrazit přes duny k tankeru příkazem 'jdi vrak'.");
         }
-        return Optional.of("Domorodec Spargar zavrtěl hlavou: „To není ono. Zkus to znovu, poutníku.“\n"
+        if (state.hasFlag(FLAG_RIDDLE_WARNED)) {
+            state.setStatus(GameStatus.DEFEAT_DEAD);
+            return Optional.of("Domorodec Spargar si pohrdavě odfrkl: „Tak přece. Poušť neznáš — na mé planetě nemáš co dělat.“\n"
+                    + "Jedním plynulým pohybem vytáhl zpod kabátu zbraň a bez váhání tě zastřelil. "
+                    + "Tvé tělo kleslo na rozpálenou skálu a brzy ho zavál horký písek Brrakisu.");
+        }
+        state.addFlag(FLAG_RIDDLE_WARNED);
+        return Optional.of("Domorodec Spargar se temně zamračil a pomalu sáhl pod kabát, kde se zaleskla pažba zbraně.\n"
+                + "„Špatně, cizinče. Kdo nezná poušť, nemá na mé planetě co dělat.“\n"
+                + "Jeho prsty sevřely rukojeť zbraně. „Dám ti ještě jeden poslední pokus — rozmysli si dobře, co řekneš.“\n"
                 + "(Napiš přímo svou odpověď, nebo si hádanku připomeň příkazem 'mluv spargar'.)");
     }
 
@@ -218,7 +239,7 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
     private String talkToSpargar(GameState state) {
         if (isSolved(state)) {
             return "Domorodec Spargar: Písečnou chůzi už máš v krvi a náklad z tankeru je tvůj. "
-                    + "Mrtvým už to palivo ani stabilizátor nepomůžou — využij je líp než oni.";
+                    + "Mrtvým už to palivo ani stabilizátor nepomůžou — využij je líp než oni a vrať se na svou loď ('let mustek').";
         }
         if (state.isHasSandwalk()) {
             return "Domorodec Spargar: Písečnou chůzi už ode mě znáš — drž klidný rytmus (1,0 - 3,5 s) "
@@ -234,18 +255,26 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
 
         Optional<Riddle> existingRiddle = getActiveRiddle(state);
         if (existingRiddle.isPresent()) {
-            return "Domorodec Spargar: Stále čekám na tvou odpověď, poutníku:\n"
+            if (state.hasFlag(FLAG_RIDDLE_WARNED)) {
+                return "Domorodec Spargar stojí napjatě s rukou pod kabátem na zbrani: „Poslední šance, cizinče. "
+                        + "Dokaž mi, že znáš poušť, jinak odsud živý neodejdeš:“\n"
+                        + "„" + existingRiddle.get().getQuestion() + "“\n"
+                        + "(Napiš přímo svou odpověď — je to tvůj poslední pokus!)";
+            }
+            return "Domorodec Spargar: „Stále čekám na tvou odpověď, cizinče. Dokaž mi, že znáš poušť:“\n"
                     + "„" + existingRiddle.get().getQuestion() + "“\n"
                     + "(Napiš přímo svou odpověď.)";
         }
 
         Riddle chosen = riddles.get(random.nextInt(riddles.size()));
         state.addFlag(RIDDLE_FLAG_PREFIX + chosen.getId());
-        return "Domorodec Spargar: Viděl jsem ten váš tanker padat z nebe. Přeživší se rozběhli přes duny ke skalám, "
+        return "Domorodec Spargar si tě podezřívavě přeměří, ruku nenápadně poblíž okraje dlouhého kabátu.\n"
+                + "„Viděl jsem ten váš tanker padat z nebe. Přeživší se rozběhli přes duny ke skalám, "
                 + "jenže pravidelný dusot bot přivolá červy během pár vteřin.\n"
-                + "Naučím tě písečnou chůzi, ale nejdřív mi dokaž, že poušti rozumíš. Uhádni mou hádanku:\n"
+                + "Než tě pustím dál a naučím tě písečnou chůzi, potřebuju si otestovat, jestli vůbec znáš poušť. "
+                + "Ti, co ji neznají, nemají na mé planetě co dělat — a já tu vetřelce nestrpím. Uhádni mou hádanku:“\n"
                 + "„" + chosen.getQuestion() + "“\n"
-                + "(Napiš přímo svou odpověď.)";
+                + "(Napiš přímo svou odpověď — pozor, máš jen dva pokusy.)";
     }
 
     private String cross(String target, GameState state) {
@@ -259,7 +288,7 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
             return "Kam chceš vyrazit? Za dunami leží tanker - napiš 'jdi vrak' nebo 'jdi pisek'.";
         }
         if (isSolved(state)) {
-            return "Už stojíš přímo u vraku tankeru.";
+            return "Už stojíš přímo u vraku tankeru a na Brrakisu máš vše hotové. Můžeš se vrátit na Lodní můstek ('let mustek').";
         }
         if (!state.isHasSandwalk()) {
             state.setStatus(GameStatus.DEFEAT_DEAD);
@@ -280,7 +309,7 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
 
     private String takeStep(GameState state) {
         if (isSolved(state)) {
-            return "Už stojíš u vraku tankeru, přechod pouště máš za sebou.";
+            return "Už stojíš u vraku tankeru, přechod pouště i průzkum Brrakisu máš za sebou. Vrať se na Lodní můstek ('let mustek').";
         }
         if (!crossing) {
             return "Ještě jsi nevstoupil na písek. K vraku vyraz příkazem 'jdi vrak'.";
@@ -318,7 +347,9 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
             state.addFlag(FLAG_WRECK_REACHED);
             return "Posledním klouzavým krokem (" + formatSeconds(elapsed)
                     + " s) jsi doskočil na ocelový trup tankeru! Pod pískem to naposledy zadunělo, ale k vraku se červ nedostane.\n"
-                    + "Fázový stabilizátor byl přidán do inventáře a dvě nádrže paliva rovnou doplnily nádrž lodi o 2 jednotky paliva.";
+                    + "Fázový stabilizátor byl přidán do inventáře a dvě nádrže paliva rovnou doplnily nádrž lodi o 2 jednotky paliva.\n\n"
+                    + "Z vraku tankeru jsi zachránil všechno použitelné a na Brrakisu jsi dokončil vše potřebné. "
+                    + "Vlečný svazek tě odsud bezpečně vytáhne zpět na Lodní můstek příkazem 'let mustek'.";
         }
 
         boolean triggerTremor = !justSurvivedTremor
@@ -343,7 +374,7 @@ public class BrrakisDesertPuzzle extends AbstractPlanetPuzzle {
 
     private String stopForTremor(GameState state) {
         if (isSolved(state)) {
-            return "Už stojíš v bezpečí u vraku tankeru.";
+            return "Už stojíš v bezpečí u vraku tankeru a na Brrakisu máš vše hotové. Můžeš se vrátit na Lodní můstek ('let mustek').";
         }
         if (!crossing) {
             return "Nejsi v otevřeném písku. K vraku vyraz příkazem 'jdi vrak'.";

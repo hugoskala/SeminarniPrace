@@ -85,8 +85,8 @@ public class InspectCommand implements Command {
         }
 
         if (isPlanetSolved(locationId, state)) {
-            return "Na planetě " + location.getName() + " už jsi všechno potřebné vyřešil — "
-                    + "nic dalšího tu zkoumat nemusíš. Můžeš se vrátit na loď ('let mustek').";
+            return "Na planetě " + location.getName() + " už jsi dokončil vše potřebné — "
+                    + "nic dalšího tu zkoumat nemusíš. Můžeš se vrátit na Lodní můstek ('let mustek').";
         }
 
         if (GameState.START_LOCATION_ID.equals(locationId) && state.isDriveRepaired()) {
@@ -256,9 +256,9 @@ public class InspectCommand implements Command {
         if (summary == null) {
             return null;
         }
-        return "--- " + location.getName() + " ---\n"
+        return "--- " + location.getName() + " [dokončeno] ---\n"
                 + summary + "\n"
-                + "Na této planetě už jsi všechno potřebné vyřešil — můžeš se vrátit na loď ('let mustek').";
+                + "Na této planetě už jsi dokončil vše potřebné — můžeš se vrátit na Lodní můstek ('let mustek').";
     }
 
     private static String buildLocationStatusNote(String locationId, GameState state) {
