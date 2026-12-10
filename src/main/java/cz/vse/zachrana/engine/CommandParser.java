@@ -16,7 +16,7 @@ public class CommandParser {
         if (normalized.isEmpty()) {
             return new ParsedCommand("", new String[0]);
         }
-        String[] parts = normalized.split("git");
+        String[] parts = normalized.split(" ");
         String commandName = parts[0];
         String[] args = parts.length > 1
                 ? Arrays.copyOfRange(parts, 1, parts.length)
