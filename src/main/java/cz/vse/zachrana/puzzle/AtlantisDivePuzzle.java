@@ -86,9 +86,9 @@ public class AtlantisDivePuzzle extends AbstractPlanetPuzzle {
                         .append("Jakmile vpluješ hlouběji do vraku, zpět na hladinu už vyplavat nestihneš.\n");
                 if (!state.hasFlag(FLAG_SCHEMA_READ)) {
                     diveMsg.append("\nVAROVÁNÍ: Neznáš ani část trasy — vydat se dovnitř naslepo bez prohlédnutí přídě\n")
-                            .append("je extrémně nebezpečné! Tady u vstupu se ještě můžeš vrátit příkazem 'vyplav'.\n");
+                            .append("je extrémně nebezpečné! Tady u vstupu se ještě můžeš vrátit. ('vyplav')\n");
                 } else {
-                    diveMsg.append("Tady na začátku můžeš ponor ještě přerušit příkazem 'vyplav'.\n");
+                    diveMsg.append("Tady na začátku můžeš ponor ještě přerušit. ('vyplav')\n");
                 }
                 diveMsg.append("\nPřed tebou se chodba větví - vyber směr 'vlevo' nebo 'vpravo'.");
                 return diveMsg.toString();

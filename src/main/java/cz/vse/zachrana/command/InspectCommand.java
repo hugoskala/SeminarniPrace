@@ -57,6 +57,16 @@ public class InspectCommand implements Command {
             return formatLocationOverview(world, location, state);
         }
 
+        Optional<Item> invItem = state.getInventory().findByName(target);
+        if (invItem.isPresent()) {
+            return invItem.get().getName() + ": " + invItem.get().getDescription();
+        }
+
+        if (isPlanetSolved(locationId, state)) {
+            return "Na planetě " + location.getName() + " už jsi všechno potřebné vyřešil — "
+                    + "nic dalšího tu zkoumat nemusíš. Můžeš se vrátit na loď ('let mustek').";
+        }
+
         String puzzleResult = tryPuzzleInspect(locationId, target, state);
         if (puzzleResult != null) {
             return puzzleResult;
@@ -65,11 +75,6 @@ public class InspectCommand implements Command {
         Optional<String> inspectable = location.inspectObject(target);
         if (inspectable.isPresent()) {
             return inspectable.get();
-        }
-
-        Optional<Item> invItem = state.getInventory().findByName(target);
-        if (invItem.isPresent()) {
-            return invItem.get().getName() + ": " + invItem.get().getDescription();
         }
 
         Optional<Item> roomItem = world.getAvailableItemsAt(locationId, state).stream()
@@ -128,6 +133,11 @@ public class InspectCommand implements Command {
 
     // Vytvoří přehledný popis aktuální scény s postavami, objekty, předměty a doporučeným dalším krokem
     public static String formatLocationOverview(WorldDefinition world, Location location, GameState state) {
+        String solvedOverview = buildSolvedPlanetOverview(location, state);
+        if (solvedOverview != null) {
+            return solvedOverview;
+        }
+
         StringBuilder sb = new StringBuilder();
         sb.append("--- ").append(location.getName()).append(" ---\n");
         sb.append(location.getDescription());
@@ -153,6 +163,44 @@ public class InspectCommand implements Command {
         }
 
         return sb.toString();
+    }
+
+    private static boolean isPlanetSolved(String locationId, GameState state) {
+        return switch (locationId) {
+            case AtlantisDivePuzzle.PLANET_ID -> state.hasFlag(AtlantisDivePuzzle.FLAG_SOLVED);
+            case AmazonVirusPuzzle.PLANET_ID -> state.hasFlag(AmazonVirusPuzzle.FLAG_CURED);
+            case PyrosShelterPuzzle.PLANET_ID -> state.hasFlag(PyrosShelterPuzzle.FLAG_SHELTER_OPEN);
+            case CryonisTemplePuzzle.PLANET_ID -> state.hasFlag(CryonisTemplePuzzle.FLAG_DOOR_OPEN);
+            case BrrakisDesertPuzzle.PLANET_ID -> state.hasFlag(BrrakisDesertPuzzle.FLAG_WRECK_REACHED);
+            default -> false;
+        };
+    }
+
+    private static String buildSolvedPlanetOverview(Location location, GameState state) {
+        String summary = switch (location.getId()) {
+            case AtlantisDivePuzzle.PLANET_ID -> state.hasFlag(AtlantisDivePuzzle.FLAG_SOLVED)
+                    ? "Ponor do zatopené strojovny Kormoránu už máš úspěšně za sebou a Kvantový kondenzátor máš u sebe."
+                    : null;
+            case AmazonVirusPuzzle.PLANET_ID -> state.hasFlag(AmazonVirusPuzzle.FLAG_CURED)
+                    ? "Nákaza ustoupila, Termoizolační plášť máš u sebe a stráže tě volně pouští zpět k lodi."
+                    : null;
+            case PyrosShelterPuzzle.PLANET_ID -> state.hasFlag(PyrosShelterPuzzle.FLAG_SHELTER_OPEN)
+                    ? "Pancéřové dveře krytu jsou dokořán, Jarmila je v bezpečí a zásoby ze stanice máš u sebe."
+                    : null;
+            case CryonisTemplePuzzle.PLANET_ID -> state.hasFlag(CryonisTemplePuzzle.FLAG_DOOR_OPEN)
+                    ? "Kamenné dveře vnitřní svatyně jsou otevřené a Tepelný regulátor máš u sebe."
+                    : null;
+            case BrrakisDesertPuzzle.PLANET_ID -> state.hasFlag(BrrakisDesertPuzzle.FLAG_WRECK_REACHED)
+                    ? "Dorazil jsi k rozlomenému tankeru, Fázový stabilizátor máš u sebe a palivo je v nádrži."
+                    : null;
+            default -> null;
+        };
+        if (summary == null) {
+            return null;
+        }
+        return "--- " + location.getName() + " ---\n"
+                + summary + "\n"
+                + "Na této planetě už jsi všechno potřebné vyřešil — můžeš se vrátit na loď ('let mustek').";
     }
 
     private static String buildLocationStatusNote(String locationId, GameState state) {

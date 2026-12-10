@@ -116,6 +116,7 @@ public class HelpCommand implements Command {
             case "let" -> !(AmazonVirusPuzzle.PLANET_ID.equals(locationId)
                     && state.hasFlag(AmazonVirusPuzzle.FLAG_CAPTURED)
                     && !state.hasFlag(AmazonVirusPuzzle.FLAG_CURED));
+            case "prozkoumat" -> !isPuzzleSolved(locationId, state);
             case "jdi" -> (AtlantisDivePuzzle.PLANET_ID.equals(locationId)
                     || BrrakisDesertPuzzle.PLANET_ID.equals(locationId))
                     && !isPuzzleSolved(locationId, state);

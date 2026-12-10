@@ -1,0 +1,62 @@
+package cz.vse.zachrana.command;
+
+import cz.vse.zachrana.io.WorldLoader;
+import cz.vse.zachrana.model.GameState;
+import cz.vse.zachrana.model.WorldDefinition;
+import cz.vse.zachrana.puzzle.AmazonVirusPuzzle;
+import cz.vse.zachrana.puzzle.AtlantisDivePuzzle;
+import cz.vse.zachrana.puzzle.BrrakisDesertPuzzle;
+import cz.vse.zachrana.puzzle.CryonisTemplePuzzle;
+import cz.vse.zachrana.puzzle.PuzzleRegistry;
+import cz.vse.zachrana.puzzle.PyrosShelterPuzzle;
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class InspectCommandTest {
+
+    @Test
+    void inspectOnSolvedPlanetsShowsCompletedSummaryInsteadOfOldDescription() throws IOException {
+        WorldDefinition world = new WorldLoader().load();
+        InspectCommand inspect = new InspectCommand(world, PuzzleRegistry.createDefault());
+
+        Map<String, String> solvedFlags = Map.of(
+                AtlantisDivePuzzle.PLANET_ID, AtlantisDivePuzzle.FLAG_SOLVED,
+                AmazonVirusPuzzle.PLANET_ID, AmazonVirusPuzzle.FLAG_CURED,
+                PyrosShelterPuzzle.PLANET_ID, PyrosShelterPuzzle.FLAG_SHELTER_OPEN,
+                CryonisTemplePuzzle.PLANET_ID, CryonisTemplePuzzle.FLAG_DOOR_OPEN,
+                BrrakisDesertPuzzle.PLANET_ID, BrrakisDesertPuzzle.FLAG_WRECK_REACHED
+        );
+
+        for (Map.Entry<String, String> entry : solvedFlags.entrySet()) {
+            GameState state = new GameState();
+            state.setCurrentLocationId(entry.getKey());
+            state.addFlag(entry.getValue());
+
+            String overview = inspect.execute(new String[0], state);
+            assertTrue(overview.contains("let mustek"), "Chybí výzva k návratu pro " + entry.getKey());
+            assertFalse(overview.contains("Lze prozkoumat:"), "Nemá nabízet staré objekty pro " + entry.getKey());
+        }
+    }
+
+    @Test
+    void inspectObjectOnSolvedAmazonDoesNotShowStaleTextButStillInspectsInventory() throws IOException {
+        WorldDefinition world = new WorldLoader().load();
+        InspectCommand inspect = new InspectCommand(world, PuzzleRegistry.createDefault());
+
+        GameState state = new GameState();
+        state.setCurrentLocationId(AmazonVirusPuzzle.PLANET_ID);
+        state.addFlag(AmazonVirusPuzzle.FLAG_CURED);
+        state.getInventory().addItem(world.getItem("termoizolacni_plast").orElseThrow());
+
+        String village = inspect.execute(new String[]{"osada"}, state);
+        assertTrue(village.contains("let mustek"));
+        assertFalse(village.contains("nepustí tě zpět"));
+
+        String cloak = inspect.execute(new String[]{"plast"}, state);
+        assertTrue(cloak.contains("Termoizolační plášť"));
+    }
+}
