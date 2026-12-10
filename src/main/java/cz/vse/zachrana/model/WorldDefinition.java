@@ -15,15 +15,26 @@ public class WorldDefinition {
     private final Map<String, Location> locations;
     private final Map<String, Item> items;
     private final Map<String, Npc> npcs;
+    private final List<Riddle> riddles;
 
     public WorldDefinition(
             List<Location> locations,
             List<Item> items,
             List<Npc> npcs
     ) {
+        this(locations, items, npcs, List.of());
+    }
+
+    public WorldDefinition(
+            List<Location> locations,
+            List<Item> items,
+            List<Npc> npcs,
+            List<Riddle> riddles
+    ) {
         this.locations = indexById(locations);
         this.items = indexById(items);
         this.npcs = indexById(npcs);
+        this.riddles = riddles != null ? List.copyOf(riddles) : List.of();
     }
 
     private static <T extends GameEntity> Map<String, T> indexById(List<T> entities) {
@@ -62,6 +73,10 @@ public class WorldDefinition {
 
     public Map<String, Npc> getNpcs() {
         return npcs;
+    }
+
+    public List<Riddle> getRiddles() {
+        return riddles;
     }
 
     public Optional<Location> findLocationByName(String query) {

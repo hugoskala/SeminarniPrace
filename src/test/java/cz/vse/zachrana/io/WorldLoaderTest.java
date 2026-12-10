@@ -22,6 +22,7 @@ class WorldLoaderTest {
         assertEquals(5, world.getPlanets().size());
         assertEquals(9, world.getItems().size());
         assertEquals(5, world.getNpcs().size());
+        assertEquals(7, world.getRiddles().size());
         assertTrue(world.getLocation("atlantis").isPresent());
         assertTrue(world.getItem("kvantovy_kondenzator").isPresent());
     }

@@ -1,7 +1,10 @@
 package cz.vse.zachrana.puzzle;
 
+import cz.vse.zachrana.model.WorldDefinition;
+
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -12,12 +15,17 @@ public class PuzzleRegistry {
 
     // Registr se všemi pěti hádankami
     public static PuzzleRegistry createDefault() {
+        return createDefault(null);
+    }
+
+    // Registr se všemi pěti hádankami napojený na definici světa
+    public static PuzzleRegistry createDefault(WorldDefinition world) {
         PuzzleRegistry registry = new PuzzleRegistry();
         registry.register(new AtlantisDivePuzzle());
         registry.register(new AmazonVirusPuzzle());
         registry.register(new PyrosShelterPuzzle());
         registry.register(new CryonisTemplePuzzle());
-        registry.register(new BrrakisDesertPuzzle());
+        registry.register(new BrrakisDesertPuzzle(world != null ? world.getRiddles() : List.of()));
         return registry;
     }
 

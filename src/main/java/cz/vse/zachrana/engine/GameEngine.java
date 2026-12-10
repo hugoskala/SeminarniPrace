@@ -51,7 +51,7 @@ public class GameEngine {
     private final Map<String, Command> commands = new LinkedHashMap<>();
 
     public GameEngine(WorldDefinition world) {
-        this(world, PuzzleRegistry.createDefault(), new GameState());
+        this(world, PuzzleRegistry.createDefault(world), new GameState());
     }
 
     public GameEngine(WorldDefinition world, PuzzleRegistry puzzles, GameState state) {
@@ -145,7 +145,7 @@ public class GameEngine {
                 }
             }
         } else {
-            String puzzleResponse = tryPuzzleAction(parsed);
+            String puzzleResponse = tryPuzzleAction(parsed, line);
             if (puzzleResponse != null) {
                 response = puzzleResponse;
             } else {
@@ -173,15 +173,15 @@ public class GameEngine {
                 }));
     }
 
-    private String tryPuzzleAction(CommandParser.ParsedCommand parsed) {
-        if (!PUZZLE_DIRECT_ACTIONS.contains(parsed.name())) {
-            return null;
-        }
+    private String tryPuzzleAction(CommandParser.ParsedCommand parsed, String rawLine) {
         Optional<PlanetPuzzle> puzzle = puzzles.find(state.getCurrentLocationId());
         if (puzzle.isEmpty()) {
             return null;
         }
-        return puzzle.get().handleAction(parsed.name(), CommandParser.joinArgs(parsed.args()), state);
+        if (PUZZLE_DIRECT_ACTIONS.contains(parsed.name())) {
+            return puzzle.get().handleAction(parsed.name(), CommandParser.joinArgs(parsed.args()), state);
+        }
+        return puzzle.get().handleFreeInput(rawLine, state).orElse(null);
     }
 
     private void checkStranded() {

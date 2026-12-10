@@ -2,7 +2,12 @@ package cz.vse.zachrana.puzzle;
 
 import cz.vse.zachrana.model.GameState;
 import cz.vse.zachrana.model.GameStatus;
+import cz.vse.zachrana.model.Riddle;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -193,6 +198,52 @@ class PlanetPuzzlesTest {
         puzzle.handleAction("prejdi", "písek", state);
         assertTrue(puzzle.isSolved(state));
         assertEquals(GameStatus.RUNNING, state.getStatus());
+    }
+
+    @Test
+    void brrakisSpargarRiddleRequiresCorrectAnswerBeforeSandwalk() {
+        List<Riddle> riddles = List.of(
+                new Riddle("cerv", "Plavu v moři bez jediné kapky vody. Kdo jsem?", List.of("červ", "pouštní červ")),
+                new Riddle("ticho", "Kdo mě jen vysloví, ten mě hned zničí. Co jsem?", List.of("ticho"))
+        );
+        Random fixedZero = new Random() {
+            @Override
+            public int nextInt(int bound) {
+                return 0;
+            }
+        };
+        BrrakisDesertPuzzle puzzle = new BrrakisDesertPuzzle(riddles, fixedZero);
+        GameState state = at("brrakis");
+
+        // Před rozhovorem se Spargarem volný vstup hádanka nezachycuje
+        assertTrue(puzzle.handleFreeInput("červ", state).isEmpty());
+
+        String firstTalk = puzzle.handleAction("mluv", "Spargar", state);
+        assertFalse(state.isHasSandwalk());
+        assertTrue(firstTalk.contains("Plavu v moři bez jediné kapky vody."));
+        assertTrue(firstTalk.contains("Napiš přímo svou odpověď"));
+
+        // Opakovaný rozhovor zopakuje stejnou hádanku
+        String secondTalk = puzzle.handleAction("mluv", "Spargar", state);
+        assertTrue(secondTalk.contains("Plavu v moři bez jediné kapky vody."));
+        assertTrue(puzzle.getHint(state).contains("Napiš přímo svou odpověď"));
+
+        // Špatná odpověď nedá písečnou chůzi
+        Optional<String> wrong = puzzle.handleFreeInput("voda", state);
+        assertTrue(wrong.isPresent());
+        assertFalse(state.isHasSandwalk());
+
+        // Správná alternativní odpověď bez diakritiky a s velkými písmeny projde
+        Optional<String> correct = puzzle.handleFreeInput("  POUSTNI CERV! ", state);
+        assertTrue(correct.isPresent());
+        assertTrue(state.isHasSandwalk());
+        assertTrue(correct.get().contains("písečnou chůzi"));
+
+        // Po vyřešení už volný vstup nezachycuje
+        assertTrue(puzzle.handleFreeInput("neco", state).isEmpty());
+
+        puzzle.handleAction("jdi", "vrak", state);
+        assertTrue(puzzle.isSolved(state));
     }
 
     // ---------- Obecné ----------
